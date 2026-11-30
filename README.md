@@ -59,3 +59,16 @@
 * **Buổi 2:** *(chưa cập nhật)*
 * **Buổi 3:** *(chưa cập nhật)*
 * **Buổi 4:** *(chưa cập nhật)*
+
+---
+
+## 📚 Trang ôn tập tương tác (`OnTap/`)
+
+Mở `OnTap/index.html` bằng trình duyệt (cần Internet để tải KaTeX hiển thị công thức):
+
+* `index.html` – Tóm tắt lý thuyết & công thức (Thầy Trang B1–B5, Thầy Lân B6–B9) + bảng 25 dạng bài từ đề thi thử.
+* `thay_trang.html` – Trắc nghiệm & tự luận: cây quyết định, hồi quy tuyến tính/logistic, regularization, mạng nơ-ron, SVM.
+* `thay_lan.html` – Trắc nghiệm & tự luận: chuỗi Markov, HMM (Forward/Backward/Viterbi/Baum–Welch), ứng dụng POS, MLE, MLP, tối ưu, CNN.
+* `de_thi_thu.html` – Đề thi thử 6101 dạng tương tác.
+
+Làm bài xong bấm **OK** để hiện đáp án và lời giải chi tiết.

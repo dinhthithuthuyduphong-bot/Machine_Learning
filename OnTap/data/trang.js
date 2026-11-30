@@ -1,0 +1,179 @@
+/* Bộ câu hỏi – Thầy Trang (B1–B5). Dùng String.raw để giữ nguyên ký hiệu LaTeX. */
+const R = String.raw;
+window.QUIZ = { sections: [
+/* ------------------------------------------------------------------ */
+{ id: 'dt', short: 'Cây quyết định', title: '1. Cây quyết định (B2)', desc: 'Entropy, Gini, Information Gain, tỉa nhánh.', items: [
+{ t:'mcq', topic:'Entropy', q:R`Một nút có 14 mẫu, trong đó 9 mẫu lớp “Có” và 5 mẫu lớp “Không”. Entropy (cơ số 2) của nút là`,
+  opts:['0.357','0.643','0.940','1.000'], ans:2,
+  exp:R`$i=-\frac{9}{14}\log_2\frac{9}{14}-\frac{5}{14}\log_2\frac{5}{14}=0.4098+0.5305=0.940$. Giá trị 1 chỉ đạt khi hai lớp chia đều.` },
+{ t:'mcq', topic:'Gini', q:R`Nút có 4 mẫu lớp A và 4 mẫu lớp B. Chỉ số Gini và Entropy của nút lần lượt là`,
+  opts:['0 và 0','0.5 và 1','0.25 và 0.5','1 và 0.5'], ans:1,
+  exp:R`Gini $=1-(0.5^2+0.5^2)=0.5$; Entropy $=-2\cdot0.5\log_2 0.5=1$. Đây là giá trị lớn nhất cho bài toán 2 lớp.` },
+{ t:'mcq', topic:'ID3', q:R`Trong thuật toán ID3, thuộc tính được chọn làm nút phân chia là thuộc tính`,
+  opts:['Có entropy kỳ vọng sau khi chia lớn nhất','Có nhiều giá trị nhất','Có độ lợi thông tin (Information Gain) lớn nhất','Xuất hiện đầu tiên trong bảng dữ liệu'], ans:2,
+  exp:R`$\text{Gain}(T,a)=i(T)-\sum_v\frac{|T_v|}{|T|}i(T_v)$. Gain lớn nhất ⇔ entropy kỳ vọng sau khi chia <b>nhỏ</b> nhất. Thuộc tính nhiều giá trị thường được Gain ưu ái quá mức → C4.5 dùng Gain Ratio.` },
+{ t:'mcq', topic:'Tỉa nhánh', q:R`Phát biểu nào đúng về tỉa nhánh (pruning)?`,
+  opts:['Tiền tỉa cho cây phát triển hết rồi mới cắt bỏ nhánh','Hậu tỉa (post-pruning) cho cây phát triển đầy đủ, sau đó thay cây con bằng lá nếu sai số kiểm định không tăng; C4.5 dùng cách này','Tỉa nhánh làm tăng sai số trên tập kiểm định','Tỉa nhánh chỉ dùng cho cây hồi quy'], ans:1,
+  exp:R`Tiền tỉa = dừng sớm (ngưỡng gain, độ sâu, số mẫu tối thiểu). Hậu tỉa = phát triển hết rồi cắt (C4.5, J48) – hiệu quả hơn nhưng tốn chi phí tính toán. Mục tiêu đều là giảm quá khớp.` },
+{ t:'tl', topic:'Information Gain', q:R`Tập huấn luyện có 8 mẫu (4 “Chơi = Có”, 4 “Chơi = Không”). Thống kê theo hai thuộc tính:
+<div class="tbl"><table><tr><th>Thuộc tính</th><th>Giá trị</th><th>Có</th><th>Không</th></tr>
+<tr><td rowspan="2">Thời tiết</td><td>Nắng</td><td>3</td><td>1</td></tr><tr><td>Mưa</td><td>1</td><td>3</td></tr>
+<tr><td rowspan="2">Gió</td><td>Nhẹ</td><td>3</td><td>2</td></tr><tr><td>Mạnh</td><td>1</td><td>2</td></tr></table></div>
+Tính Entropy gốc, Gain(Thời tiết), Gain(Gió) (cơ số 2, 4 chữ số thập phân) và cho biết thuộc tính nào được chọn.`,
+  fields:[{l:'Entropy gốc',a:1},{l:'Gain(Thời tiết)',a:0.1887,tol:0.0006},{l:'Gain(Gió)',a:0.0488,tol:0.0006}],
+  sol:R`<p><b>Gốc:</b> $i(T)=-\frac48\log_2\frac48-\frac48\log_2\frac48=1$.</p>
+<p><b>Thời tiết:</b> Nắng (3,1): $i=-\frac34\log_2\frac34-\frac14\log_2\frac14=0.8113$; Mưa (1,3): cũng $0.8113$.<br>
+$\text{Gain}=1-\frac48(0.8113)-\frac48(0.8113)=0.1887$.</p>
+<p><b>Gió:</b> Nhẹ (3,2): $i=0.9710$; Mạnh (1,2): $i=0.9183$.<br>
+$\text{Gain}=1-\frac58(0.9710)-\frac38(0.9183)=1-0.6068-0.3444=0.0488$.</p>
+<p>⇒ Chọn <b>Thời tiết</b> làm nút gốc (Gain lớn hơn).</p>` },
+{ t:'tl', topic:'Gini', q:R`Với cùng dữ liệu ở câu trên, tính Gini có trọng số sau khi chia theo <b>Thời tiết</b> và theo <b>Gió</b>. Theo tiêu chí Gini, chọn thuộc tính nào?`,
+  fields:[{l:'Gini sau chia – Thời tiết',a:0.375},{l:'Gini sau chia – Gió',a:0.4667,tol:0.0006}],
+  sol:R`<p>Gini gốc $=1-0.5^2-0.5^2=0.5$.</p>
+<p>Thời tiết: Nắng $1-(0.75^2+0.25^2)=0.375$, Mưa $0.375$ ⇒ $\frac48\cdot0.375+\frac48\cdot0.375=0.375$ (giảm $0.125$).</p>
+<p>Gió: Nhẹ $1-(0.6^2+0.4^2)=0.48$, Mạnh $1-(\frac13^2+\frac23^2)=0.4444$ ⇒ $\frac58\cdot0.48+\frac38\cdot0.4444=0.3+0.1667=0.4667$ (giảm $0.0333$).</p>
+<p>⇒ Gini sau chia nhỏ hơn với <b>Thời tiết</b> → vẫn chọn Thời tiết (nhất quán với Information Gain).</p>` },
+]},
+/* ------------------------------------------------------------------ */
+{ id: 'lr', short: 'Hồi quy tuyến tính', title: '2. Hồi quy tuyến tính (B3)', desc: 'Hàm chi phí, gradient descent, feature scaling, normal equation.', items: [
+{ t:'mcq', topic:'Learning rate', q:R`Khi chạy gradient descent, đồ thị $J(\theta)$ theo số vòng lặp <b>tăng dần</b>. Nguyên nhân hợp lý nhất và cách xử lý là`,
+  opts:['$\\alpha$ quá nhỏ – tăng $\\alpha$','$\\alpha$ quá lớn – giảm $\\alpha$','Dữ liệu quá ít – thu thập thêm','Cần thêm đặc trưng đa thức'], ans:1,
+  exp:R`Với $\alpha$ đủ nhỏ, $J$ phải giảm sau mỗi vòng lặp. $J$ tăng hoặc dao động là dấu hiệu bước nhảy vượt qua cực tiểu (overshoot) ⇒ giảm $\alpha$ (thử dãy 0.001, 0.003, 0.01, 0.03, …).` },
+{ t:'mcq', topic:'Feature scaling', q:R`Đặc trưng tuổi có các giá trị 50, 60, 70, 80. Mean normalization với $s=\max-\min$ cho kết quả`,
+  opts:['$(-0.5;\,-0.1667;\,0.1667;\,0.5)$','$(0;\,0.333;\,0.667;\,1)$','$(-1;\,-0.333;\,0.333;\,1)$','$(-15;\,-5;\,5;\,15)$'], ans:0,
+  exp:R`$\mu=65$, $s=80-50=30$. $x'=(x-65)/30$: $-0.5,\,-0.1667,\,0.1667,\,0.5$. Đáp án B là min-max scaling; D chưa chia $s$.` },
+{ t:'mcq', topic:'Normal equation', q:R`Ma trận $X^TX$ trong phương trình chuẩn có thể <b>không khả nghịch</b> khi`,
+  opts:['Dữ liệu chưa được chuẩn hóa','Có đặc trưng phụ thuộc tuyến tính (ví dụ diện tích m² và diện tích feet²) hoặc $m\\le n$','Learning rate quá lớn','Số mẫu $m$ rất lớn'], ans:1,
+  exp:R`$X^TX$ suy biến khi các cột của $X$ phụ thuộc tuyến tính (đặc trưng thừa) hoặc có quá nhiều đặc trưng so với số mẫu. Cách xử lý: bỏ đặc trưng thừa, dùng regularization, hoặc pinv. Phương trình chuẩn không cần $\alpha$ và không cần scaling.` },
+{ t:'mcq', topic:'GD vs Normal eq', q:R`Có $n=10^6$ đặc trưng. Nên dùng phương pháp nào để học hồi quy tuyến tính?`,
+  opts:['Normal equation vì không cần lặp','Gradient descent vì nghịch đảo ma trận $n\\times n$ tốn cỡ $O(n^3)$','Cả hai đều không dùng được','Normal equation vì không cần chọn $\\alpha$'], ans:1,
+  exp:R`Nghịch đảo ma trận $10^6\times10^6$ là quá tốn kém ($\sim n^3$). Gradient descent vẫn chạy tốt khi $n$ lớn.` },
+{ t:'tl', topic:'Hàm chi phí', q:R`Dữ liệu: $(x,y)=(1,2),(2,4),(3,5)$. Tính $J(\theta)=\frac{1}{2m}\sum(h_\theta(x)-y)^2$ với $\theta_0=0,\ \theta_1=2$.`,
+  fields:[{l:'J(θ)',a:1/6,tol:0.0006,show:'0.1667'}],
+  sol:R`<p>Dự đoán: $h=2x$ → $2,4,6$. Sai số: $0,0,1$. Tổng bình phương $=1$.</p><p>$J=\frac{1}{2\cdot3}\cdot1=\frac16\approx0.1667$.</p>` },
+{ t:'tl', topic:'Gradient descent', q:R`Dữ liệu: $(1,1),(2,3),(3,4)$, khởi tạo $\theta_0=\theta_1=0$, $\alpha=0.1$. Thực hiện <b>một</b> bước batch gradient descent (cập nhật đồng thời). Tính $\theta_0,\theta_1$ mới.`,
+  fields:[{l:'θ₀ mới',a:0.26667,tol:0.0006,show:'0.2667'},{l:'θ₁ mới',a:0.63333,tol:0.0006,show:'0.6333'}],
+  sol:R`<p>Với $\theta=0$: $h(x)=0$ ⇒ sai số $h-y=-1,-3,-4$.</p>
+<p>$\frac{\partial J}{\partial\theta_0}=\frac13(-1-3-4)=-\frac83$; $\frac{\partial J}{\partial\theta_1}=\frac13(-1\cdot1-3\cdot2-4\cdot3)=-\frac{19}{3}$.</p>
+<p>$\theta_0=0-0.1(-\frac83)=0.2667$; $\theta_1=0-0.1(-\frac{19}{3})=0.6333$.</p>
+<p class="note">Cập nhật đồng thời: tính cả hai đạo hàm bằng $\theta$ cũ rồi mới gán.</p>` },
+{ t:'tl', topic:'Normal equation', q:R`Dữ liệu $x=(1,2,3)$, $y=(2,3,5)$. Dùng phương trình chuẩn $\theta=(X^TX)^{-1}X^Ty$ (có cột $x_0=1$) tìm $\theta_0,\theta_1$.`,
+  fields:[{l:'θ₀',a:1/3,tol:0.0006,show:'1/3 ≈ 0.3333'},{l:'θ₁',a:1.5,tol:0.0006}],
+  sol:R`<p>$X=\begin{bmatrix}1&1\\1&2\\1&3\end{bmatrix}$, $X^TX=\begin{bmatrix}3&6\\6&14\end{bmatrix}$, $X^Ty=\begin{bmatrix}10\\23\end{bmatrix}$.</p>
+<p>$\det=3\cdot14-36=6$ ⇒ $(X^TX)^{-1}=\frac16\begin{bmatrix}14&-6\\-6&3\end{bmatrix}$.</p>
+<p>$\theta=\frac16\begin{bmatrix}140-138\\-60+69\end{bmatrix}=\begin{bmatrix}1/3\\1.5\end{bmatrix}$. Kiểm tra: $\theta_1=\frac{S_{xy}}{S_{xx}}=\frac{3}{2}$, $\theta_0=\bar y-\theta_1\bar x=\frac{10}{3}-3=\frac13$.</p>` },
+]},
+/* ------------------------------------------------------------------ */
+{ id: 'log', short: 'Hồi quy logistic', title: '3. Hồi quy logistic (B4)', desc: 'Sigmoid, biên quyết định, odds, cross-entropy, one-vs-all.', items: [
+{ t:'mcq', topic:'Biên quyết định', q:R`Cho $h_\theta(x)=g(\theta_0+\theta_1x_1+\theta_2x_2)$ với $\theta=(-3,1,1)$. Mô hình dự đoán $y=1$ khi`,
+  opts:['$x_1+x_2\\ge 3$','$x_1+x_2\\le 3$','$x_1+x_2\\ge 0.5$','$x_1x_2\\ge3$'], ans:0,
+  exp:R`$y=1 \iff h\ge0.5 \iff \theta^Tx\ge0 \iff -3+x_1+x_2\ge0$. Biên quyết định là đường thẳng $x_1+x_2=3$.` },
+{ t:'mcq', topic:'Cost', q:R`Một mẫu có $y=1$, mô hình dự đoán $h_\theta(x)=0.9$. Chi phí cross-entropy (log tự nhiên) của mẫu là`,
+  opts:['0.0100','0.1054','2.3026','0.9000'], ans:1,
+  exp:R`$\text{Cost}=-\log h=-\ln0.9=0.1054$. Nếu $h\to0$ khi $y=1$ thì chi phí $\to\infty$ – mô hình bị phạt rất nặng khi tự tin mà sai.` },
+{ t:'mcq', topic:'Tính lồi', q:R`Vì sao không dùng hàm chi phí bình phương sai số (MSE) cho hồi quy logistic?`,
+  opts:['Vì MSE không khả vi','Vì với $h$ là sigmoid, $J$ dạng MSE không lồi, có nhiều cực tiểu địa phương','Vì MSE luôn bằng 0','Vì MSE chỉ dùng được với normal equation'], ans:1,
+  exp:R`Ghép sigmoid vào bình phương sai số tạo ra hàm không lồi. Cross-entropy $-y\log h-(1-y)\log(1-h)$ lồi theo $\theta$ và xuất phát từ cực đại likelihood.` },
+{ t:'mcq', topic:'One-vs-all', q:R`Bài toán phân loại 5 lớp bằng phương pháp one-vs-all cần huấn luyện bao nhiêu bộ phân lớp logistic, và dự đoán thế nào?`,
+  opts:['4 bộ; chọn lớp có $h$ nhỏ nhất','5 bộ; chọn $\\arg\\max_k h^{(k)}(x)$','10 bộ (mỗi cặp một bộ); bỏ phiếu','1 bộ với 5 ngưỡng'], ans:1,
+  exp:R`Mỗi lớp $k$ một bộ $h^{(k)}(x)=P(y=k\mid x)$ (lớp $k$ là dương, còn lại âm). Dự đoán lớp có $h^{(k)}$ lớn nhất. (10 bộ là one-vs-one.)` },
+{ t:'mcq', topic:'Odds', q:R`Với $z=-1+0.5x$, khi $x$ tăng từ 4 lên 6 thì odds $h/(1-h)$`,
+  opts:['tăng thêm 1','được nhân với $e^{0.5}\\approx1.6487$','được nhân với $e^{1}\\approx2.7183$','được nhân với $g(1)\\approx0.7311$'], ans:2,
+  exp:R`odds $=e^z$. $\Delta z=0.5\cdot2=1$ ⇒ odds mới/odds cũ $=e^{1}=2.7183$. Chú ý $\Delta x=2$ chứ không phải 1.` },
+{ t:'tl', topic:'Dự đoán', q:R`Cho $\theta=(-4,1,2)$, điểm $x=(x_1,x_2)=(1,1)$. Tính $z=\theta^Tx$, $h_\theta(x)$, odds và cho biết nhãn dự đoán (ngưỡng 0.5).`,
+  fields:[{l:'z',a:-1},{l:'h(x)',a:0.2689,tol:0.0006},{l:'odds',a:0.3679,tol:0.0006},{l:'Nhãn dự đoán (0 hoặc 1)',a:0,tol:0}],
+  sol:R`<p>$z=-4+1\cdot1+2\cdot1=-1$. $h=\frac{1}{1+e^{1}}=0.2689$. odds $=e^{-1}=0.3679=\frac{0.2689}{0.7311}$.</p><p>$h\lt0.5$ ⇒ dự đoán $y=0$. Biên quyết định: $x_1+2x_2=4$.</p>` },
+{ t:'tl', topic:'Gradient', q:R`Mô hình logistic trên $m=4$ mẫu cho kết quả: <div class="tbl"><table><tr><th>Mẫu</th><th>$x_1$</th><th>$x_2$</th><th>$h_\theta(x)$</th><th>$y$</th></tr><tr><td>1</td><td>1</td><td>2</td><td>0.7</td><td>1</td></tr><tr><td>2</td><td>3</td><td>0</td><td>0.4</td><td>0</td></tr><tr><td>3</td><td>2</td><td>1</td><td>0.9</td><td>1</td></tr><tr><td>4</td><td>0</td><td>4</td><td>0.2</td><td>1</td></tr></table></div>Tính $\partial J/\partial\theta_0$, $\partial J/\partial\theta_1$, $\partial J/\partial\theta_2$ (cross-entropy trung bình, không regularization).`,
+  fields:[{l:'∂J/∂θ₀',a:-0.2},{l:'∂J/∂θ₁',a:0.175},{l:'∂J/∂θ₂',a:-0.975}],
+  sol:R`<p>$h-y$: $-0.3,\ 0.4,\ -0.1,\ -0.8$.</p>
+<p>$\partial_0=\frac14(-0.3+0.4-0.1-0.8)=\frac{-0.8}{4}=-0.2$</p>
+<p>$\partial_1=\frac14(-0.3\cdot1+0.4\cdot3-0.1\cdot2-0.8\cdot0)=\frac{0.7}{4}=0.175$</p>
+<p>$\partial_2=\frac14(-0.3\cdot2+0.4\cdot0-0.1\cdot1-0.8\cdot4)=\frac{-3.9}{4}=-0.975$</p>` },
+]},
+/* ------------------------------------------------------------------ */
+{ id: 'reg', short: 'Regularization & Bias–Variance', title: '4. Regularization, Bias–Variance, Learning curve (B4)', desc: 'Chẩn đoán mô hình và chọn hành động.', items: [
+{ t:'mcq', topic:'λ lớn', q:R`Trong hồi quy tuyến tính có regularization, nếu chọn $\lambda=10^{10}$ thì`,
+  opts:['Thuật toán vẫn tốt, $\\lambda$ lớn không gây hại','Mô hình bị underfit vì $\\theta_1..\\theta_n\\approx0$, $h\\approx\\theta_0$','Gradient descent chắc chắn phân kỳ','Mô hình overfit nặng hơn'], ans:1,
+  exp:R`Phạt cực mạnh làm mọi $\theta_j$ ($j\ge1$) về gần 0 ⇒ $h_\theta(x)\approx\theta_0$ là đường nằm ngang ⇒ high bias.` },
+{ t:'mcq', topic:'Cập nhật', q:R`Quy tắc cập nhật gradient descent có regularization cho $j\ge1$ là $\theta_j:=\theta_j(1-\alpha\frac{\lambda}{m})-\alpha\frac1m\sum(h-y)x_j$. Phát biểu nào đúng?`,
+  opts:['$\\theta_0$ cũng được nhân với $(1-\\alpha\\lambda/m)$','Hệ số $(1-\\alpha\\lambda/m)$ hơi nhỏ hơn 1 nên mỗi bước $\\theta_j$ bị “co” lại một chút; $\\theta_0$ không bị phạt','Hệ số này lớn hơn 1 nên $\\theta$ tăng dần','Regularization chỉ áp dụng cho normal equation'], ans:1,
+  exp:R`Theo quy ước, $\theta_0$ không bị phạt. Với $\alpha\lambda/m$ nhỏ, $1-\alpha\lambda/m$ (ví dụ 0.99) làm $\theta_j$ co về 0 ở mỗi bước (“weight decay”).` },
+{ t:'mcq', topic:'Chẩn đoán', q:R`$J_{train}=0.02$, $J_{cv}=0.45$, mức mong muốn $0.05$. Hành động nào <b>không</b> giúp cải thiện?`,
+  opts:['Thu thập thêm dữ liệu','Tăng $\\lambda$','Bớt số đặc trưng','Thêm đặc trưng đa thức bậc cao'], ans:3,
+  exp:R`$J_{train}$ rất thấp, $J_{cv}$ cao ⇒ <b>high variance</b> (overfit). Thêm đặc trưng đa thức làm mô hình phức tạp hơn ⇒ càng overfit. Ba hành động còn lại đều giảm variance.` },
+{ t:'mcq', topic:'Learning curve', q:R`Đường cong học: $J_{train}$ thấp và tăng chậm, $J_{cv}$ cao và vẫn đang giảm, giữa hai đường có khoảng cách lớn. Kết luận`,
+  opts:['High bias – thêm dữ liệu không giúp','High variance – thêm dữ liệu nhiều khả năng giúp','Mô hình tối ưu','Learning rate quá lớn'], ans:1,
+  exp:R`Khoảng cách lớn giữa $J_{cv}$ và $J_{train}$ là dấu hiệu high variance; khi $m$ tăng, $J_{cv}$ tiếp tục giảm về gần $J_{train}$.` },
+{ t:'mcq', topic:'Chọn mô hình', q:R`Để chọn bậc đa thức $d$ và $\lambda$, rồi báo cáo sai số tổng quát hóa một cách công bằng, ta`,
+  opts:['Chọn theo $J_{test}$ rồi báo cáo $J_{test}$','Chọn theo $J_{cv}$, báo cáo $J_{test}$','Chọn theo $J_{train}$, báo cáo $J_{cv}$','Chọn theo $J_{train}$, báo cáo $J_{train}$'], ans:1,
+  exp:R`Nếu chọn bằng tập test thì $J_{test}$ trở nên lạc quan (đã “học” trên test). Quy trình đúng: train để học $\theta$, cv để chọn siêu tham số, test để báo cáo.` },
+{ t:'tl', topic:'Cost có λ', q:R`Dữ liệu $(1,2),(2,3),(3,5)$; $\theta_0=1,\theta_1=1$, $\lambda=3$. Tính $J(\theta)=\frac1{2m}\big[\sum(h-y)^2+\lambda\sum_{j\ge1}\theta_j^2\big]$.`,
+  fields:[{l:'J(θ)',a:2/3,tol:0.0006,show:'0.6667'}],
+  sol:R`<p>$h=1+x$: $2,3,4$; sai số $0,0,-1$ ⇒ $\sum=1$.</p><p>Phạt: $\lambda\theta_1^2=3\cdot1=3$ ($\theta_0$ không phạt).</p><p>$J=\frac{1}{6}(1+3)=0.6667$.</p>` },
+{ t:'tl', topic:'Chẩn đoán (tự luận)', q:R`Một mô hình hồi quy đa thức bậc $d$ cho bảng sai số: <div class="tbl"><table><tr><th>$d$</th><th>1</th><th>2</th><th>3</th><th>6</th><th>10</th></tr><tr><td>$J_{train}$</td><td>0.90</td><td>0.30</td><td>0.18</td><td>0.06</td><td>0.01</td></tr><tr><td>$J_{cv}$</td><td>0.95</td><td>0.36</td><td>0.22</td><td>0.40</td><td>1.30</td></tr></table></div>Nên chọn $d$ bằng bao nhiêu? Chẩn đoán với $d=1$ và $d=10$.`,
+  fields:[{l:'d được chọn',a:3,tol:0}],
+  sol:R`<p>Chọn $d$ có $J_{cv}$ nhỏ nhất ⇒ $d=3$ ($J_{cv}=0.22$).</p>
+<p>$d=1$: $J_{train}\approx J_{cv}$ và đều cao ⇒ <b>high bias</b> (underfit) → tăng độ phức tạp, giảm $\lambda$.</p>
+<p>$d=10$: $J_{train}$ rất nhỏ, $J_{cv}\gg J_{train}$ ⇒ <b>high variance</b> (overfit) → thêm dữ liệu, tăng $\lambda$, giảm $d$.</p>` },
+]},
+/* ------------------------------------------------------------------ */
+{ id: 'nn', short: 'Mạng nơ-ron', title: '5. Mạng nơ-ron & Backpropagation (B5)', desc: 'Lan truyền tiến, cổng logic, đếm tham số, lan truyền ngược.', items: [
+{ t:'mcq', topic:'Kích thước Θ', q:R`Lớp $j$ có 3 đơn vị (chưa tính bias), lớp $j+1$ có 5 đơn vị. Kích thước của $\Theta^{(j)}$ là`,
+  opts:['$3\\times5$','$5\\times3$','$5\\times4$','$4\\times5$'], ans:2,
+  exp:R`$\Theta^{(j)}\in\mathbb R^{s_{j+1}\times(s_j+1)}=5\times4$ (thêm 1 cột cho bias).` },
+{ t:'mcq', topic:'Cổng logic', q:R`Một nơ-ron sigmoid với trọng số $(\theta_0,\theta_1,\theta_2)=(-10,20,20)$ thực hiện hàm logic nào trên $x_1,x_2\in\{0,1\}$?`,
+  opts:['AND','OR','XOR','NAND'], ans:1,
+  exp:R`$z$: $(0,0)\to-10$ ($h\approx0$); $(0,1),(1,0)\to10$ ($h\approx1$); $(1,1)\to30$ ($h\approx1$) ⇒ OR. AND là $(-30,20,20)$.` },
+{ t:'mcq', topic:'Khởi tạo', q:R`Nếu khởi tạo mọi trọng số của mạng bằng 0 rồi huấn luyện bằng backpropagation thì`,
+  opts:['Mạng học nhanh hơn','Các nơ-ron ẩn trong cùng lớp luôn tính cùng một hàm (đối xứng) nên mạng gần như vô dụng','Gradient checking sẽ báo lỗi','Không ảnh hưởng gì'], ans:1,
+  exp:R`Các đơn vị ẩn nhận cùng đầu vào và cùng gradient nên sau mỗi bước vẫn bằng nhau. Cần khởi tạo ngẫu nhiên trong $[-\varepsilon_{init},\varepsilon_{init}]$ để phá đối xứng.` },
+{ t:'mcq', topic:'Gradient checking', q:R`Phát biểu nào đúng về gradient checking?`,
+  opts:['Dùng $\\frac{J(\\theta+\\varepsilon)-J(\\theta)}{\\varepsilon}$ với $\\varepsilon=1$','Dùng $\\frac{J(\\theta+\\varepsilon)-J(\\theta-\\varepsilon)}{2\\varepsilon}$, $\\varepsilon\\approx10^{-4}$, để kiểm tra backprop rồi tắt đi khi huấn luyện','Phải bật suốt quá trình huấn luyện','Thay thế được backpropagation vì nhanh hơn'], ans:1,
+  exp:R`Sai phân trung tâm chính xác hơn sai phân một phía. Nó rất chậm (2 lần tính $J$ cho mỗi tham số) nên chỉ dùng để xác nhận cài đặt backprop.` },
+{ t:'mcq', topic:'Không lồi', q:R`Hàm chi phí $J(\Theta)$ của mạng nơ-ron`,
+  opts:['Luôn lồi nên GD tìm được cực tiểu toàn cục','Không lồi; GD/các thuật toán tối ưu có thể dừng ở cực tiểu địa phương, nhưng thường vẫn cho kết quả tốt','Không khả vi nên không dùng GD được','Chỉ có một điểm dừng'], ans:1,
+  exp:R`Khác với hồi quy tuyến tính/logistic, $J(\Theta)$ không lồi. Trong thực tế cực tiểu địa phương tìm được thường đủ tốt.` },
+{ t:'tl', topic:'Đếm tham số', q:R`Mạng kết nối đầy đủ có kiến trúc $10-5-5-3$ (mỗi lớp trừ lớp ra có thêm bias). Tổng số tham số là bao nhiêu?`,
+  fields:[{l:'Số tham số',a:103,tol:0}],
+  sol:R`<p>$\Theta^{(1)}$: $5\times11=55$; $\Theta^{(2)}$: $5\times6=30$; $\Theta^{(3)}$: $3\times6=18$.</p><p>Tổng $=55+30+18=103$.</p>` },
+{ t:'tl', topic:'XNOR', q:R`Mạng 2–2–1 sigmoid: $\Theta^{(1)}=\begin{bmatrix}-30&20&20\\10&-20&-20\end{bmatrix}$, $\Theta^{(2)}=\begin{bmatrix}-10&20&20\end{bmatrix}$. Với $x=(1,0)$ và $x=(1,1)$, đầu ra (xấp xỉ 0/1) là bao nhiêu? Mạng thực hiện hàm gì?`,
+  fields:[{l:'h(1,0)',a:0,tol:0.01},{l:'h(1,1)',a:1,tol:0.01}],
+  sol:R`<p>$a_1=g(-30+20x_1+20x_2)$ = AND; $a_2=g(10-20x_1-20x_2)$ = NOR; đầu ra $g(-10+20a_1+20a_2)$ = OR$(a_1,a_2)$.</p>
+<p>$x=(1,0)$: $a_1=g(-10)\approx0$, $a_2=g(-10)\approx0$ ⇒ $h=g(-10)\approx0$.</p>
+<p>$x=(1,1)$: $a_1=g(10)\approx1$, $a_2=g(-30)\approx0$ ⇒ $h=g(10)\approx1$.</p>
+<p>Bảng đầy đủ: $(0,0)\to1,(0,1)\to0,(1,0)\to0,(1,1)\to1$ ⇒ <b>XNOR</b>.</p>` },
+{ t:'tl', topic:'Forward + Backprop', q:R`Mạng 2–2–1, mọi đơn vị dùng sigmoid, loss cross-entropy, mẫu $x=(1,2)$, $y=0$.
+$$\Theta^{(1)}=\begin{bmatrix}0.1&0.2&-0.1\\-0.3&0.1&0.4\end{bmatrix},\quad\Theta^{(2)}=\begin{bmatrix}0.2&0.5&-0.6\end{bmatrix}$$ (cột đầu là bias). Tính $h_\Theta(x)$, $\delta^{(3)}$, $\delta^{(2)}_1$, $\partial L/\partial\Theta^{(2)}_{11}$ và $\partial L/\partial\Theta^{(1)}_{12}$ (trọng số từ $x_2$ tới nơ-ron ẩn 1).`,
+  fields:[{l:'h(x)',a:0.5188,tol:0.0006},{l:'δ⁽³⁾',a:0.5188,tol:0.0006},{l:'δ₁⁽²⁾',a:0.0647,tol:0.0006},{l:'∂L/∂Θ⁽²⁾₁₁',a:0.2723,tol:0.0006},{l:'∂L/∂Θ⁽¹⁾₁₂',a:0.1294,tol:0.0006}],
+  sol:R`<p><b>Lớp ẩn:</b> $z^{(2)}_1=0.1+0.2(1)-0.1(2)=0.1$ ⇒ $a_1=g(0.1)=0.5250$; $z^{(2)}_2=-0.3+0.1+0.8=0.6$ ⇒ $a_2=g(0.6)=0.6457$.</p>
+<p><b>Đầu ra:</b> $z^{(3)}=0.2+0.5(0.5250)-0.6(0.6457)=0.0751$ ⇒ $h=g(0.0751)=0.5188$.</p>
+<p>$\delta^{(3)}=h-y=0.5188$.</p>
+<p>$\delta^{(2)}_1=\Theta^{(2)}_{11}\delta^{(3)}\,a_1(1-a_1)=0.5\cdot0.5188\cdot0.5250\cdot0.4750=0.0647$.<br>($\delta^{(2)}_2=-0.6\cdot0.5188\cdot0.6457\cdot0.3543=-0.0712$.)</p>
+<p>$\partial L/\partial\Theta^{(2)}_{11}=\delta^{(3)}a^{(2)}_1=0.5188\cdot0.5250=0.2723$.</p>
+<p>$\partial L/\partial\Theta^{(1)}_{12}=\delta^{(2)}_1x_2=0.0647\cdot2=0.1294$.</p>` },
+]},
+/* ------------------------------------------------------------------ */
+{ id: 'svm', short: 'SVM', title: '6. Support Vector Machine (B5 – Lecture 12)', desc: 'Lề lớn, hinge loss, kernel Gaussian, chọn tham số.', items: [
+{ t:'mcq', topic:'Lề', q:R`SVM tuyến tính có $w=(3,4)$, $b=-2$. Độ rộng lề và phân loại điểm $x=(0.5,0.25)$ là`,
+  opts:['Lề 0.4; lớp +1 và nằm ngoài lề','Lề 0.4; lớp +1 nhưng nằm trong lề','Lề 0.2; lớp −1','Lề 5; lớp +1 và nằm ngoài lề'], ans:1,
+  exp:R`$\|w\|=5$ ⇒ lề $=2/5=0.4$. $f=3(0.5)+4(0.25)-2=0.5\gt0$ ⇒ lớp +1, nhưng $|f|=0.5\lt1$ ⇒ nằm <b>trong</b> lề (vi phạm lề trong soft-margin).` },
+{ t:'mcq', topic:'Tham số C', q:R`Trong SVM, tham số $C$ rất lớn tương ứng với`,
+  opts:['$\\lambda$ lớn – bias cao','$\\lambda$ nhỏ – variance cao, nhạy với outlier','Kernel tuyến tính','Lề luôn rộng hơn'], ans:1,
+  exp:R`$C\approx1/\lambda$. $C$ lớn ⇒ phạt nặng mọi vi phạm ⇒ biên quyết định uốn theo outlier ⇒ variance cao.` },
+{ t:'mcq', topic:'σ²', q:R`Với kernel Gaussian, tăng $\sigma^2$ sẽ`,
+  opts:['Làm đặc trưng $f$ biến thiên gắt hơn → variance cao','Làm $f$ biến thiên mượt hơn → bias cao hơn, variance thấp hơn','Không ảnh hưởng','Biến SVM thành hồi quy tuyến tính'], ans:1,
+  exp:R`$f=\exp(-\|x-l\|^2/2\sigma^2)$: $\sigma^2$ lớn ⇒ $f$ giảm chậm theo khoảng cách ⇒ biên mượt ⇒ high bias, low variance.` },
+{ t:'mcq', topic:'Hinge', q:R`Với mẫu $y=1$, chi phí SVM $\text{cost}_1(\theta^Tx)$ bằng 0 khi`,
+  opts:['$\\theta^Tx\\ge0$','$\\theta^Tx\\ge1$','$\\theta^Tx\\le-1$','$\\theta^Tx=0.5$'], ans:1,
+  exp:R`$\text{cost}_1(z)=\max(0,1-z)$ ⇒ bằng 0 khi $z\ge1$. SVM đòi hỏi “an toàn” hơn logistic (không chỉ $z\ge0$).` },
+{ t:'mcq', topic:'Chọn thuật toán', q:R`Có $n=10\,000$ đặc trưng (văn bản) và $m=1\,000$ mẫu. Lựa chọn hợp lý là`,
+  opts:['SVM kernel Gaussian','Logistic regression hoặc SVM tuyến tính (không kernel)','Mạng nơ-ron rất sâu','Normal equation'], ans:1,
+  exp:R`$n\gg m$: dữ liệu đủ “cao chiều”, mô hình tuyến tính đã đủ biểu diễn và ít bị overfit hơn. Gaussian kernel phù hợp khi $n$ nhỏ, $m$ vừa.` },
+{ t:'tl', topic:'Khoảng cách', q:R`SVM có $w=(3,4)$, $b=-2$. Tính $f(x)=w^Tx+b$ và khoảng cách hình học từ $x=(1,1)$ tới siêu phẳng quyết định. Điểm thuộc lớp nào, trong hay ngoài lề?`,
+  fields:[{l:'f(x)',a:5},{l:'Khoảng cách',a:1}],
+  sol:R`<p>$f=3+4-2=5\gt0$ ⇒ lớp +1; $|f|=5\ge1$ ⇒ ngoài lề.</p><p>Khoảng cách $=|f|/\|w\|=5/5=1$ (so với nửa lề $1/\|w\|=0.2$).</p>` },
+{ t:'tl', topic:'Kernel Gaussian', q:R`Cho $x=(1,2)$, landmark $l^{(1)}=(2,4)$, $l^{(2)}=(1,2)$, $\sigma=1$. Tính $f_1,f_2$ bằng kernel Gaussian. Với $\theta=(\theta_0,\theta_1,\theta_2)=(-0.5,1,1)$, tính $\theta^Tf$ và nhãn dự đoán.`,
+  fields:[{l:'f₁',a:0.0821,tol:0.0006},{l:'f₂',a:1},{l:'θᵀf',a:0.5821,tol:0.0006},{l:'Nhãn (0/1)',a:1,tol:0}],
+  sol:R`<p>$\|x-l^{(1)}\|^2=1+4=5$ ⇒ $f_1=e^{-5/2}=0.0821$. $x=l^{(2)}$ ⇒ $f_2=e^0=1$.</p><p>$\theta^Tf=-0.5+0.0821+1=0.5821\ge0$ ⇒ dự đoán $y=1$.</p>` },
+]},
+]};

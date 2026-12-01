@@ -46,12 +46,15 @@
 <section class="part" id="trang">
 <h2>Phần A – Thầy Trang <span class="tag trang">B1 → B5</span></h2>
 
-<details class="topic" open><summary>A1. Tổng quan học máy (B1)</summary><div class="body">
+<details class="topic" open><summary>A1. Tổng quan học máy (B1 – ghi chép buổi 1)</summary><div class="body">
 <ul>
-  <li><b>Học máy</b> (Tom Mitchell): chương trình học từ kinh nghiệm $E$ đối với tác vụ $T$ và độ đo hiệu năng $P$ nếu hiệu năng trên $T$ (đo bằng $P$) tăng theo $E$.</li>
-  <li><b>Học có giám sát</b> (có nhãn $y$): <i>hồi quy</i> (đầu ra liên tục) và <i>phân lớp</i> (đầu ra rời rạc). <b>Học không giám sát</b>: phân cụm, giảm chiều… (không có nhãn).</li>
-  <li>Quy trình: dữ liệu → tiền xử lý / trích đặc trưng → chọn mô hình $h_\theta$ → hàm chi phí $J(\theta)$ → tối ưu → đánh giá trên tập kiểm định / kiểm tra.</li>
-  <li>Chia dữ liệu thường gặp: train / cross-validation / test ≈ 60 / 20 / 20.</li>
+  <li>Nội dung môn phần Thầy Trang: <b>Cây quyết định + SVM</b> (và các mô hình hồi quy, mạng nơ-ron ở các buổi sau). Tài liệu tham khảo: machinelearningcoban.com.</li>
+  <li><b>Machine Learning là gì?</b> Từ dữ liệu nghiên cứu → <b>mô hình</b> (phương thức) → đầu ra: máy được huấn luyện và có <b>knowledge</b>.</li>
+  <li><b>Pattern recognition</b>: mô hình cần knowledge (học qua machine learning) để nhận dạng mẫu. <b>Data mining</b>: xuất phát từ bài toán cần giải, đi sâu vào bài toán và giải quyết nó. <b>Classification</b>: phân loại.</li>
+  <li>Quan hệ các lĩnh vực: Machine Learning, Statistics, Pattern Recognition, Neural Computation, Data Mining giao nhau, đều nằm trong Artificial Intelligence.</li>
+  <li><b>Quy trình nhận dạng</b>: Input → Sensing → Pre-processing → Segmentation &amp; labeling → <b>Feature extraction</b> → Post-processing → Classification/Recognition → Decision. Trích đặc trưng trước đây rất quan trọng; hiện nay nhiều bài toán đã giải được bớt khâu này (học sâu tự học đặc trưng).</li>
+  <li>Phân lớp = chia không gian đặc trưng thành các <b>vùng quyết định</b> $R_1,R_2,\dots$ (biên có thể tuyến tính hoặc cong).</li>
+  <li><b>Decision Tree</b> (mở đầu): ví dụ siêu thị phân loại khách hàng theo các thuộc tính để dự đoán khách quan tâm sản phẩm gì; nút thỏa điều kiện thì đi tiếp xuống thuộc tính kế tiếp. Chọn thuộc tính quan trọng nhất bằng một <b>độ đo</b>. Cây = knowledge. Dữ liệu phức tạp → nhiều cây → <b>forest</b>.</li>
 </ul>
 </div></details>
 
@@ -62,7 +65,7 @@
 <h4>Độ lợi thông tin (Information Gain) – ID3</h4>
 <div class="formula">$$\text{Gain}(T,a) = i(T) - \sum_{v} \frac{|T_v|}{|T|}\, i(T_v)$$</div>
 <p>Chọn thuộc tính có <b>Gain lớn nhất</b> làm nút phân chia; lặp đệ quy cho từng nhánh cho đến khi nút thuần nhất hoặc hết thuộc tính.</p>
-<p><b>Gain ratio</b> (C4.5) khắc phục thiên vị thuộc tính nhiều giá trị: $\text{GainRatio}=\dfrac{\text{Gain}}{\text{SplitInfo}}$, $\text{SplitInfo}=-\sum_v \frac{|T_v|}{|T|}\log_2\frac{|T_v|}{|T|}$.</p>
+<p><span class="tag exam">bổ sung</span> <b>Gain ratio</b> (C4.5) khắc phục thiên vị thuộc tính nhiều giá trị: $\text{GainRatio}=\dfrac{\text{Gain}}{\text{SplitInfo}}$, $\text{SplitInfo}=-\sum_v \frac{|T_v|}{|T|}\log_2\frac{|T_v|}{|T|}$.</p>
 <h4>Phân chia &amp; quá khớp</h4>
 <ul>
   <li>Phân chia song song trục (axis-parallel) $x_i \le c$ vs phân chia xiên (oblique) $\sum a_i x_i \le c$.</li>
@@ -116,7 +119,7 @@ $$\theta_j:=\theta_j\Big(1-\alpha\frac{\lambda}{m}\Big)-\alpha\frac1m\sum_i(h_\t
 Normal equation: $\theta=(X^TX+\lambda L)^{-1}X^Ty$, $L=\mathrm{diag}(0,1,\dots,1)$ – luôn khả nghịch khi $\lambda\gt 0$.<br>
 Logistic có regularization: $J(\theta)=-\frac1m\sum[\dots]+\frac{\lambda}{2m}\sum_{j=1}^n\theta_j^2$.</div>
 <p>$\lambda$ quá lớn → mọi $\theta_j\approx0$, $h\approx\theta_0$ → <b>underfit</b>. $\lambda$ quá nhỏ → có thể overfit.</p>
-<h4>Chẩn đoán</h4>
+<h4>Chẩn đoán <span class="tag exam">bổ sung</span></h4><p style="font-size:14px;color:var(--muted)">Slide Regularization chỉ nêu underfit/high bias – overfit/high variance; learning curve và $J_{cv}$ không có trong slide nhưng xuất hiện ở Câu 3 đề thi thử.</p>
 <div class="tbl"><table>
 <tr><th></th><th>High bias (underfit)</th><th>High variance (overfit)</th></tr>
 <tr><td>Sai số</td><td>$J_{train}$ cao, $J_{cv}\approx J_{train}$ (cùng cao)</td><td>$J_{train}$ thấp, $J_{cv}\gg J_{train}$</td></tr>
@@ -230,7 +233,7 @@ Bước M: $$\hat\pi_i=\gamma_1(i),\quad\hat a_{ij}=\frac{\sum_{t=1}^{T-1}\xi_t(
 </div></details>
 
 <details class="topic"><summary>B3. Ứng dụng HMM – Gán nhãn từ loại (B7 – Chapter 6)</summary><div class="body">
-<ul><li>MLE: $P(e)\approx\dfrac{\text{count}(e)}{N}$; dữ liệu thưa (sparse data) → làm trơn (ví dụ cộng thêm 0.5 / Laplace).</li>
+<ul><li>MLE: $P(e)\approx\dfrac{\text{count}(e)}{N}$; dữ liệu thưa (sparse data) → slide xử lý bằng cách cộng 0.5 vào mọi số đếm: $V_i=x_i+0.5$.</li>
 <li><b>Bigram</b> nhãn: $P(t_i\mid t_{i-1})\approx\dfrac{C(t_{i-1},t_i)}{C(t_{i-1})}$; <b>xác suất từ vựng</b> (lexical generation): $P(w\mid t)\approx\dfrac{C(w,t)}{C(t)}$.</li></ul>
 <div class="formula">$$\hat t_{1..n}=\arg\max_{t_1..t_n}\prod_{i=1}^n P(t_i\mid t_{i-1})\,P(w_i\mid t_i)$$ = bài toán giải mã HMM: trạng thái = nhãn, quan sát = từ → dùng <b>Viterbi</b>; xác suất từ vựng theo ngữ cảnh $P(w_t/T\mid w_1..w_n)$ dùng <b>Forward</b> (chuẩn hóa tổng).</div>
 <p>Mô hình ngôn ngữ $n$-gram, độ đo tương đồng cosin $\cos(v,w)=\dfrac{v\cdot w}{\|v\|\|w\|}$ (phần giới thiệu).</p>
@@ -241,7 +244,7 @@ Bước M: $$\hat\pi_i=\gamma_1(i),\quad\hat a_{ij}=\frac{\sum_{t=1}^{T-1}\xi_t(
 $$\hat w=\arg\min_w\sum_n(y_n-w^Tx_n)^2=(X^TX)^{-1}X^Ty$$ Gradient: $\nabla_wL=\frac{2}{N}X^T(Xw-y)$ (MSE). Đa mục tiêu: $W=(X^TX)^{-1}X^TY$.</div>
 <ul><li>Phi tuyến: biến đổi đặc trưng $\phi(x)$ (đa thức, RBF) rồi hồi quy tuyến tính trên $\phi(x)$.</li>
 <li>Giảm quá khớp: Ridge (L2) $\hat w=(X^TX+\lambda I)^{-1}X^Ty$; Lasso (L1) tạo nghiệm thưa; thêm dữ liệu; cross-validation.</li>
-<li>Đánh giá: MSE, RMSE, MAE, $R^2=1-\dfrac{SS_{res}}{SS_{tot}}$.</li></ul>
+<li>Đánh giá: MSE, RMSE (có trong slide); <span class="tag exam">bổ sung</span> $R^2=1-\dfrac{SS_{res}}{SS_{tot}}$.</li></ul>
 <div class="formula">Logistic: $p_n=\sigma(w^Tx_n)$, $y_n\sim\text{Bernoulli}(p_n)$. Cực đại likelihood ⇔ cực tiểu cross-entropy:
 $$\mathcal L(w)=-\sum_n\big[y_n\log p_n+(1-y_n)\log(1-p_n)\big],\qquad\nabla_w\mathcal L=\sum_n(p_n-y_n)x_n$$ Không có nghiệm dạng đóng → GD/Newton. Softmax đa lớp: $p_k=\dfrac{e^{z_k}}{\sum_j e^{z_j}}$, $\dfrac{\partial\mathcal L}{\partial z}=p-y$ (one-hot).</div>
 </div></details>
@@ -263,7 +266,7 @@ RMSProp: $s\leftarrow\rho s+(1-\rho)g^2,\ \theta\leftarrow\theta-\dfrac{\eta}{\s
 Adam: $m\leftarrow\beta_1m+(1-\beta_1)g,\ v\leftarrow\beta_2v+(1-\beta_2)g^2,\ \hat m=\dfrac{m}{1-\beta_1^t},\ \hat v=\dfrac{v}{1-\beta_2^t},\ \theta\leftarrow\theta-\eta\dfrac{\hat m}{\sqrt{\hat v}+\epsilon}$ ($\beta_1=0.9,\beta_2=0.999$)<br>
 AdamW: weight decay <b>tách rời</b> khỏi gradient: $\theta\leftarrow\theta-\eta\big(\frac{\hat m}{\sqrt{\hat v}+\epsilon}+\lambda\theta\big)$</div>
 <ul><li>Nadam (Adam + Nesterov), LAMB (huấn luyện batch rất lớn), Lion (cập nhật theo dấu).</li>
-<li>Kỹ thuật: lịch learning rate (step decay, cosine, warm-up), early stopping (dừng khi loss validation không giảm), dropout, weight decay, batch normalization, khởi tạo Xavier/He, gradient clipping.</li>
+<li>Kỹ thuật: lịch learning rate (step decay, cosine, warm-up), early stopping (dừng khi loss validation không giảm), dropout, weight decay, batch normalization / LayerNorm, gradient clipping; <span class="tag exam">bổ sung</span> khởi tạo Xavier/He.</li>
 <li>Batch nhỏ → nhiễu nhiều (có tác dụng điều chuẩn), batch lớn → ước lượng gradient ổn định, cần lr lớn hơn.</li></ul>
 </div></details>
 
@@ -275,7 +278,7 @@ Số tham số lớp conv: $(F\cdot F\cdot D+1)\cdot K$ &nbsp; (bỏ bias: $F^2D
 “Same” padding với $S=1$: $P=(F-1)/2$.</div>
 <ul><li><b>Pooling</b> (max / average) $2\times2$, stride 2: giảm một nửa chiều rộng/cao, <b>không có tham số</b>, giữ nguyên số kênh.</li>
 <li><b>Vùng tiếp nhận</b> (receptive field) của $L$ lớp $F\times F$, stride 1: $1+L(F-1)$. Ba lớp $3\times3$ ≡ vùng $7\times7$ nhưng chỉ $27C^2$ trọng số (so với $49C^2$) và thêm phi tuyến (VGG).</li>
-<li><b>Conv $1\times1$</b>: giữ nguyên $H\times W$, đổi số kênh (giảm chiều – GoogLeNet/Inception); tham số $(D+1)K$.</li>
+<li><span class="tag exam">bổ sung</span> (từ đề thi) <b>Conv $1\times1$</b>: giữ nguyên $H\times W$, đổi số kênh (giảm chiều – GoogLeNet/Inception); tham số $(D+1)K$.</li>
 <li>Kiến trúc kinh điển: LeNet-5, AlexNet (ReLU, dropout, GPU), VGG, GoogLeNet (Inception), ResNet (kết nối tắt). CNN 1D cho NLP: bộ lọc trượt theo chuỗi từ.</li>
 <li>Trực quan hóa: các lớp đầu học cạnh/màu, lớp sâu học bộ phận/đối tượng.</li></ul>
 </div></details>

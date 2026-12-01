@@ -129,7 +129,7 @@ $$h_M=1+0.5h_M+0.4h_Q,\qquad h_Q=1+0.3h_M+0.4h_Q$$
   sol:R`<p>$w=0$ ⇒ $p_n=\sigma(0)=0.5$ ⇒ $p-y=(0.5,-0.5,-0.5)$.</p>
 <p>$\nabla_{w_0}=0.5-0.5-0.5=-0.5$; $\nabla_{w_1}=0.5\cdot1-0.5\cdot2-0.5\cdot3=-2$.</p>
 <p>$w\leftarrow w-\eta\nabla=(0.05,\ 0.2)$. Loss giảm từ $3\ln2=2.0794$ xuống $1.7392$.</p>` },
-{ t:'tl', topic:'R²', q:R`Mô hình $\hat y=\frac13+1.5x$ trên dữ liệu $x=(1,2,3)$, $y=(2,3,5)$. Tính $SS_{res}$ và hệ số xác định $R^2$.`,
+{ t:'tl', topic:'R² (bổ sung, không có trong slide)', q:R`Mô hình $\hat y=\frac13+1.5x$ trên dữ liệu $x=(1,2,3)$, $y=(2,3,5)$. Tính $SS_{res}$ và hệ số xác định $R^2$.`,
   fields:[{l:'SS_res',a:1/6,tol:0.0006,show:'1/6 ≈ 0.1667'},{l:'R²',a:0.9643,tol:0.0006}],
   sol:R`<p>$\hat y=(1.8333,\ 3.3333,\ 4.8333)$; phần dư $(0.1667,\,-0.3333,\,0.1667)$ ⇒ $SS_{res}=0.0278+0.1111+0.0278=0.1667$.</p><p>$\bar y=3.3333$ ⇒ $SS_{tot}=1.7778+0.1111+2.7778=4.6667$. $R^2=1-\frac{0.1667}{4.6667}=0.9643$.</p>` },
 ]},
@@ -194,7 +194,7 @@ $Y_{22}$: cột trái $1+1+0=2$, cột phải $0+1+2=3$ ⇒ $-1$.</p>
   sol:R`<p>Conv1: $(32-5)+1=28$ ⇒ $28\times28\times6$; tham số $(5\cdot5\cdot3+1)\cdot6=456$.</p>
 <p>Pool ⇒ $14\times14\times6$. Conv2: $14-5+1=10$ ⇒ $10\times10\times16$; tham số $(5\cdot5\cdot6+1)\cdot16=2416$.</p>
 <p>Pool ⇒ $5\times5\times16$ ⇒ Flatten $=400$. FC: $400\cdot120+120=48\,120$.</p>
-<p class="note">Phần lớn tham số nằm ở lớp fully connected – đây là lý do các kiến trúc hiện đại dùng global average pooling / conv $1\times1$.</p>` },
+<p class="note">Phần lớn tham số nằm ở lớp fully connected.</p>` },
 { t:'tl', topic:'Conv 1×1 & receptive field', q:R`(a) Conv $1\times1$ với 32 bộ lọc (có bias) trên đầu vào $28\times28\times192$: số tham số? (b) Bốn lớp conv $3\times3$ stride 1 xếp chồng, mỗi lớp $C$ kênh vào/ra: vùng tiếp nhận (một cạnh) và số trọng số chia cho $C^2$ (bỏ bias)?`,
   fields:[{l:'(a) Số tham số',a:6176,tol:0},{l:'(b) Cạnh receptive field',a:9,tol:0},{l:'(b) Trọng số / C²',a:36,tol:0}],
   sol:R`<p>(a) $(1\cdot1\cdot192+1)\cdot32=6176$; đầu ra $28\times28\times32$.</p><p>(b) $1+4\cdot2=9$ ⇒ $9\times9$; trọng số $4\cdot9C^2=36C^2$ so với $81C^2$ của một lớp $9\times9$.</p>` },

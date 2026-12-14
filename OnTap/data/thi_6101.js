@@ -1,5 +1,5 @@
 /* Đề thi thử cuối kỳ – mã đề 6101 (27/11/2026).
-   Nội dung câu hỏi lấy từ data/exam.js (rút gọn từ Exam/CO5175_HK261_Mock_Exam.pdf);
+   Câu hỏi viết gọn lại từ Exam/CO5175_HK261_Mock_Exam.pdf);
    lời giải từng bước theo Exam/Bai_giai_chi_tiet_CO5175_Ma_de_6101.pdf. File được sinh tự động. */
 window.EXAMS = window.EXAMS || {};
 window.EXAMS["6101"] = {

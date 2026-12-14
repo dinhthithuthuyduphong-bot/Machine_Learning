@@ -19,8 +19,7 @@
     <a href="thay_lan.html">Bài tập Thầy Lân</a>
     <a href="thay_khuong.html">Bài tập Thầy Khương</a>
     <a href="on_thi_hk252.html">Ôn thi HK252</a>
-    <a href="de_thi_thu.html">Đề thi thử 6101</a>
-    <a href="thi_thu.html">Thi thử bấm giờ</a>
+    <a href="thi_thu.html">Đề thi thử 6101 · 6102</a>
     <a href="to_a4.html">Tờ A4 viết tay</a>
   </nav>
   <button class="theme-btn" id="themeBtn" title="Sáng / tối">🌓</button>
@@ -37,7 +36,6 @@
   <a class="card lan" href="thay_lan.html"><b>📝 Luyện tập – Thầy Lân</b><span>Chuỗi Markov, HMM, hồi quy theo MLE, MLP, tối ưu huấn luyện, CNN</span></a>
   <a class="card kh" href="thay_khuong.html"><b>📝 Luyện tập – Thầy Khương</b><span>HMM: Forward/Backward, dữ liệu khuyết, Viterbi log-space, Posterior decoding, Baum–Welch, scaling</span></a>
   <a class="card exam" href="on_thi_hk252.html"><b>🎯 Ôn thi HK252 (theo đề cương)</b><span>SVM, Logistic &amp; Precision/Recall, Naive Bayes, K-Means, KNN</span></a>
-  <a class="card exam" href="de_thi_thu.html"><b>🎯 Đề thi thử 6101 (tương tác)</b><span>25 câu, bấm OK để xem đáp án và lời giải chi tiết</span></a>
   <a class="card exam" href="thi_thu.html"><b>⏱ Thi thử bấm giờ – Đề 6101 &amp; 6102</b><span>Làm cả đề 90 phút, nộp bài để xem điểm, câu sai và lời giải từng bước</span></a>
   <a class="card exam" href="to_a4.html"><b>✍️ 2 tờ A4 viết tay (4 mặt)</b><span>Bản mẫu đúng khổ A4, chữ viết tay cỡ thật – chép theo là đủ kiến thức cốt lõi, in được</span></a>
 </div>
@@ -297,7 +295,7 @@ Số tham số lớp conv: $(F\cdot F\cdot D+1)\cdot K$ &nbsp; (bỏ bias: $F^2D
 <!-- ============================ PHẦN C ============================ -->
 <section class="part" id="dang">
 <h2>Phần C – 25 dạng bài từ đề thi thử 6101 <span class="tag exam">Mô phỏng đề</span></h2>
-<p>Cấu trúc đề: 25 câu trắc nghiệm, 90 phút, mỗi câu phải trình bày lý do/phép tính. Bảng dưới là “công thức + cách làm nhanh” cho từng dạng. Luyện lại trên <a href="de_thi_thu.html">đề thi thử tương tác</a> và các trang bài tập.</p>
+<p>Cấu trúc đề: 25 câu trắc nghiệm, 90 phút, mỗi câu phải trình bày lý do/phép tính. Bảng dưới là “công thức + cách làm nhanh” cho từng dạng. Luyện lại trên <a href="thi_thu.html#6101">đề thi thử tương tác</a> và các trang bài tập.</p>
 <div class="tbl"><table>
 <tr><th>#</th><th>Dạng bài</th><th>Công thức / cách làm</th><th>Bẫy thường gặp</th></tr>
 <tr><td>1</td><td>Chuẩn hóa đặc trưng</td><td>$x'=(x-\mu)/s$, $s=\max-\min$ hoặc $\sigma$</td><td>Nhầm $s$ là độ lệch chuẩn; nhầm min-max $[0,1]$</td></tr>
@@ -483,12 +481,7 @@ MSE $L=\frac12(\sigma(z)-y)^2$ ⇒ $\dfrac{\partial L}{\partial z}=(\sigma-y)\,\
 
 <section class="part" id="a4">
 <h2>Phần F – Gợi ý 2 tờ A4 viết tay</h2>
-<p><b>Bản mẫu viết tay đầy đủ 4 mặt:</b> <a href="to_a4.html">to_a4.html</a> – chép theo là xong.</p>
-<ul>
-<li><b>Tờ 1 (cổ điển + NN + CNN):</b> entropy/gini/gain; GD &amp; normal equation; sigmoid, odds, gradient CE; regularization &amp; bảng bias–variance; backprop 4 bước; đếm tham số MLP/conv; công thức $(N-F+2P)/S+1$; receptive field; SVM lề $2/\|w\|$ &amp; kernel Gaussian.</li>
-<li><b>Tờ 2 (Markov + HMM):</b> $\pi P=\pi$, cân bằng dòng, $h_i=1+\sum p_{ij}h_j$, gambler's ruin; Forward, Backward, Viterbi (khung bảng $t\times N$); $\gamma,\xi$; Baum–Welch; số tham số tự do; underflow.</li>
-<li>Luôn ghi đơn vị/ký hiệu rõ ràng và giữ ≥ 6 chữ số trung gian rồi mới làm tròn 4 chữ số.</li>
-</ul>
+<p>Nội dung 2 tờ A4 (4 mặt, chữ viết tay cỡ thật, in được) nằm ở trang riêng: <a href="to_a4.html"><b>✍️ Tờ A4 viết tay</b></a> – chép theo là đủ kiến thức cốt lõi để đi thi.</p>
 </section>
 </main>
 <footer>Tài liệu ôn tập tự biên soạn từ slide môn CO5175 – HCMUT. Kiểm tra lại với slide gốc khi cần.</footer>

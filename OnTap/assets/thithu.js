@@ -1,0 +1,214 @@
+/* Chế độ thi thử: chọn đề → bấm giờ → làm hết → Nộp bài → điểm + đáp án + lời giải từng bước.
+   Dữ liệu: window.EXAMS[code] = { code, title, date, minutes, source, parts:[[from,to,name]], items:[{q, opts, ans, steps}] } */
+(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const L = 'ABCD';
+  let ex = null, st = null, tick = null;
+
+  const store = {
+    get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+    del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+  const key = () => 'thithu-' + ex.code;
+  const save = () => store.set(key(), st);
+
+  function math(node) {
+    if (window.renderMathInElement) renderMathInElement(node, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false });
+  }
+  const fmt = s => { s = Math.max(0, Math.round(s)); const m = Math.floor(s / 60), x = s % 60; return String(m).padStart(2, '0') + ':' + String(x).padStart(2, '0'); };
+  const partOf = n => (ex.parts || []).find(p => n >= p[0] && n <= p[1]);
+
+  /* ---------- Màn hình chọn đề ---------- */
+  function picker() {
+    clearInterval(tick);
+    const root = $('#exam'); root.innerHTML = '';
+    const cards = el('div', 'cards');
+    Object.values(window.EXAMS).forEach(e => {
+      const s = store.get('thithu-' + e.code);
+      let status = 'Chưa làm';
+      if (s && s.done) status = `Đã nộp: ${s.score}/${e.items.length} câu đúng`;
+      else if (s && s.start) status = 'Đang làm dở';
+      const a = el('a', 'card exam', `<b>${e.title}</b><span>${e.items.length} câu · ${e.minutes} phút · ngày ${e.date}</span><span class="status">${status}</span>`);
+      a.href = '#' + e.code;
+      cards.appendChild(a);
+    });
+    root.appendChild(cards);
+    $('#bar').hidden = true;
+  }
+
+  /* ---------- Màn hình giới thiệu trước khi bấm giờ ---------- */
+  function intro() {
+    const root = $('#exam'); root.innerHTML = '';
+    const box = el('div', 'q intro', `<h2>${ex.title}</h2>
+<p>${ex.items.length} câu trắc nghiệm · thời gian <b>${ex.minutes} phút</b>. Đồng hồ bắt đầu chạy khi bấm nút bên dưới; hết giờ bài sẽ tự nộp.</p>
+<p>Giống thi thật: làm trên giấy kèm lý do, chọn đáp án trên trang, có thể đổi đáp án tới khi nộp. Bài làm được lưu trong trình duyệt nên tải lại trang vẫn giữ nguyên.</p>
+<p class="src">${ex.source}</p>`);
+    const go = el('button', 'btn', 'Bắt đầu làm bài');
+    go.onclick = () => { st = { start: Date.now(), ans: Array(ex.items.length).fill(null), done: false }; save(); sheet(); };
+    const back = el('a', 'btn ghost', '← Chọn đề khác'); back.href = '#';
+    const act = el('div', 'actions'); act.append(go, back); box.appendChild(act);
+    root.appendChild(box); math(box);
+    $('#bar').hidden = true;
+  }
+
+  /* ---------- Bài làm ---------- */
+  function sheet() {
+    const root = $('#exam'); root.innerHTML = '';
+    let lastPart = null;
+    ex.items.forEach((it, i) => {
+      const n = i + 1, p = partOf(n);
+      if (p && p !== lastPart) { root.appendChild(el('h2', 'part', `Phần ${p[2]} (Câu ${p[0]}–${p[1]})`)); lastPart = p; }
+      const box = el('div', 'q'); box.id = 'c' + n;
+      box.appendChild(el('div', 'qh', `<span class="num">Câu ${n}</span><span class="mark"></span>`));
+      box.appendChild(el('div', 'qtext', it.q));
+      const opts = el('div', 'opts');
+      it.opts.forEach((o, k) => {
+        const lab = el('label', '', `<input type="radio" name="q${n}" value="${k}"><span><b>${L[k]}.</b> ${o}</span>`);
+        const inp = lab.querySelector('input');
+        if (st.ans[i] === k) inp.checked = true;
+        if (st.done) inp.disabled = true;
+        inp.onchange = () => { st.ans[i] = k; save(); palette(); };
+        opts.appendChild(lab);
+      });
+      box.appendChild(opts);
+      box.appendChild(el('div', 'sol'));
+      root.appendChild(box);
+    });
+    if (!st.done) {
+      const act = el('div', 'actions end');
+      const sub = el('button', 'btn', 'Nộp bài'); sub.onclick = () => submit(false);
+      act.appendChild(sub); root.appendChild(act);
+    }
+    $('#bar').hidden = false;
+    math(root);
+    palette();
+    if (st.done) results(); else startTimer();
+  }
+
+  function palette() {
+    const pal = $('#pal'); pal.innerHTML = '';
+    ex.items.forEach((it, i) => {
+      const a = el('a', 'pq', String(i + 1)); a.href = '#c' + (i + 1);
+      a.onclick = e => { e.preventDefault(); document.getElementById('c' + (i + 1)).scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+      if (st.done) a.classList.add(st.ans[i] == null ? 'blank' : st.ans[i] === it.ans ? 'right' : 'wrong');
+      else if (st.ans[i] != null) a.classList.add('filled');
+      pal.appendChild(a);
+    });
+    const n = st.ans.filter(v => v != null).length;
+    $('#count').textContent = st.done ? '' : `Đã chọn ${n}/${ex.items.length}`;
+    $('#submitTop').hidden = st.done;
+    $('#retry').hidden = !st.done;
+  }
+
+  function startTimer() {
+    clearInterval(tick);
+    const end = st.start + ex.minutes * 60000;
+    const t = $('#timer');
+    const upd = () => {
+      const left = (end - Date.now()) / 1000;
+      t.textContent = '⏱ ' + fmt(left);
+      t.classList.toggle('low', left < 300);
+      if (left <= 0) { clearInterval(tick); submit(true); }
+    };
+    upd(); tick = setInterval(upd, 1000);
+  }
+
+  function submit(auto) {
+    if (st.done) return;
+    const blank = st.ans.filter(v => v == null).length;
+    if (!auto && !confirm(blank ? `Còn ${blank} câu chưa chọn. Vẫn nộp bài?` : 'Nộp bài và xem đáp án?')) return;
+    clearInterval(tick);
+    st.done = true; st.used = Math.min((Date.now() - st.start) / 1000, ex.minutes * 60);
+    st.score = ex.items.reduce((s, it, i) => s + (st.ans[i] === it.ans ? 1 : 0), 0);
+    save();
+    if (auto) alert('Hết giờ — bài đã được tự động nộp.');
+    sheet();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ---------- Kết quả + lời giải ---------- */
+  function results() {
+    const n = ex.items.length;
+    $('#timer').textContent = '⏱ ' + fmt(st.used || 0);
+    $('#timer').classList.remove('low');
+    const root = $('#exam');
+    const rows = (ex.parts || []).map(p => {
+      let r = 0; for (let k = p[0]; k <= p[1]; k++) if (st.ans[k - 1] === ex.items[k - 1].ans) r++;
+      return `<tr><td>${p[2]}</td><td>Câu ${p[0]}–${p[1]}</td><td><b>${r}/${p[1] - p[0] + 1}</b></td></tr>`;
+    }).join('');
+    const wrong = [], blank = [];
+    ex.items.forEach((it, i) => { if (st.ans[i] == null) blank.push(i + 1); else if (st.ans[i] !== it.ans) wrong.push(i + 1); });
+    const sum = el('div', 'q result', `<h2>Kết quả: ${st.score}/${n} câu đúng · ${(st.score / n * 10).toFixed(1)} điểm</h2>
+<p>Thời gian làm: ${fmt(st.used || 0)} / ${ex.minutes}:00.
+${wrong.length ? ` Câu sai: <b>${wrong.join(', ')}</b>.` : ''}${blank.length ? ` Bỏ trống: <b>${blank.join(', ')}</b>.` : ''}</p>
+<div class="tbl"><table><tr><th>Phần</th><th>Câu</th><th>Đúng</th></tr>${rows}</table></div>
+<p><b>Đáp án:</b> ${ex.items.map((it, i) => (i + 1) + L[it.ans]).join(' · ')}</p>
+<div class="toolbar static">
+  <button class="chip on" data-f="all">Tất cả câu</button>
+  <button class="chip" data-f="bad">Chỉ câu sai / bỏ trống</button>
+</div>
+<p class="src">${ex.source}</p>`);
+    root.insertBefore(sum, root.firstChild);
+    sum.querySelectorAll('[data-f]').forEach(b => b.onclick = () => {
+      sum.querySelectorAll('[data-f]').forEach(x => x.classList.toggle('on', x === b));
+      const only = b.dataset.f === 'bad';
+      ex.items.forEach((it, i) => { $('#c' + (i + 1)).hidden = only && st.ans[i] === it.ans; });
+    });
+    ex.items.forEach((it, i) => {
+      const box = $('#c' + (i + 1)), labs = box.querySelectorAll('.opts label'), pick = st.ans[i];
+      labs[it.ans].classList.add('correct');
+      if (pick != null && pick !== it.ans) labs[pick].classList.add('wrong');
+      const mark = box.querySelector('.mark');
+      if (pick == null) { mark.textContent = '○ Bỏ trống'; mark.className = 'mark verdict bad'; }
+      else if (pick === it.ans) { mark.textContent = '✔ Đúng'; mark.className = 'mark verdict ok'; }
+      else { mark.textContent = `✘ Sai (bạn chọn ${L[pick]})`; mark.className = 'mark verdict bad'; }
+      const sol = box.querySelector('.sol');
+      sol.innerHTML = `<div><span class="lbl">Đáp án: ${L[it.ans]}</span> — lời giải từng bước:</div>${it.steps}`;
+      sol.classList.add('show');
+    });
+    math(root);
+  }
+
+  function retry() {
+    if (!confirm('Xóa bài làm hiện tại và làm lại đề này từ đầu?')) return;
+    store.del(key()); st = null; intro();
+  }
+
+  function route() {
+    clearInterval(tick);
+    const code = location.hash.slice(1);
+    if (/^c\d+$/.test(code)) return;
+    ex = window.EXAMS && window.EXAMS[code];
+    document.querySelectorAll('[data-exam]').forEach(a => a.classList.toggle('on', a.dataset.exam === code));
+    if (!ex) { $('#title').textContent = 'Chọn đề thi thử'; return picker(); }
+    $('#title').textContent = ex.title;
+    st = store.get(key());
+    if (st && st.start) sheet(); else intro();
+    window.scrollTo(0, 0);
+  }
+
+  function theme() {
+    const btn = document.getElementById('themeBtn'); if (!btn) return;
+    let t = null; try { t = localStorage.getItem('ontap-theme'); } catch (e) {}
+    if (t) document.documentElement.dataset.theme = t;
+    btn.onclick = () => {
+      const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      const nx = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = nx; try { localStorage.setItem('ontap-theme', nx); } catch (e) {}
+    };
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    theme();
+    const sw = $('#switch');
+    Object.values(window.EXAMS || {}).forEach(e => {
+      const a = el('a', 'chip', 'Đề ' + e.code); a.href = '#' + e.code; a.dataset.exam = e.code; sw.appendChild(a);
+    });
+    $('#submitTop').onclick = () => submit(false);
+    $('#retry').onclick = retry;
+    window.addEventListener('hashchange', route);
+    route();
+  });
+})();

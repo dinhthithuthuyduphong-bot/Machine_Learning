@@ -118,3 +118,68 @@ window.QUIZ = { sections: [
 <p>$K=7=N$: 4 điểm lớp 0, 3 điểm lớp 1 → luôn dự đoán lớp đa số 0, bất kể $q$.</p>` },
 ]},
 ]};
+
+/* ===== Công thức áp dụng + lời giải từng bước cho từng câu ===== */
+(function () {
+  const R = String.raw;
+  const KT = 'Kiến thức áp dụng';
+  const st = (...a) => '<ol class="steps">' + a.map(x => '<li>' + x + '</li>').join('') + '</ol>';
+  const F = {}, S = {};
+  const SVM = R`$w$: vector pháp tuyến; $b$: bias; $f(x)=w^Tx+b$; $y\in\{-1,+1\}$; $\xi_i\ge0$: biến chùng (mức vi phạm lề); $C$: hệ số phạt.`;
+  F[1] = [R`$$\phi(x)=(x,\,x^2),\qquad f(x)=w^T\phi(x)+b$$`, R`$\phi$: ánh xạ đặc trưng lên chiều cao hơn; trong 1D biên tuyến tính chỉ là 1 điểm $x=c$.`];
+  S[1] = st(R`1D: một ngưỡng chia trục thành 2 nửa; lớp + ở giữa ($-1..1$), lớp − ở hai bên ⇒ cần 2 ngưỡng ⇒ không tách tuyến tính.`, R`Thêm $x^2$: lớp + có $x^2\in\{0,1\}$, lớp − có $x^2\in\{4,9\}$.`, R`Đường $x^2=2.5$ tách được ⇒ đáp án <b>B</b>.`);
+  F[2] = [R`$$\{x\in\mathbb R^n: w^Tx+b=0\}\ \text{có số chiều } n-1$$`, SVM, KT];
+  S[2] = st(R`Một phương trình tuyến tính trong $\mathbb R^n$ bớt đi 1 bậc tự do.`, R`1D → điểm, 2D → đường thẳng, 3D → mặt phẳng.`, R`⇒ siêu phẳng $n-1$ chiều: đáp án <b>B</b>.`);
+  F[3] = [R`$$\min_{w,b,\xi}\ \frac12\|w\|^2+C\sum_i\xi_i\quad\text{s.t. } y_i(w^Tx_i+b)\ge1-\xi_i,\ \xi_i\ge0$$`, SVM + R` Lề $=2/\|w\|$.`];
+  S[3] = st(R`$C\to0$ ⇒ số hạng $C\sum\xi_i$ gần như không đáng kể.`, R`Tối ưu chủ yếu $\min\|w\|$ ⇒ lề rộng, chấp nhận nhiều $\xi_i$ lớn.`, R`⇒ bias cao, có thể underfit: đáp án <b>A</b>.`);
+  F[4] = [R`$$y_i(w^Tx_i+b)=1-\xi_i:\ \xi_i=0\ \text{ngoài/trên lề};\ 0\lt\xi_i\le1\ \text{trong lề, đúng phía};\ \xi_i\gt1\ \text{sai phía}$$`, SVM];
+  S[4] = st(R`$y_if(x_i)=1-0.4=0.6$.`, R`$0\lt0.6\lt1$ ⇒ đúng phía (dương) nhưng trong lề.`, R`⇒ đáp án <b>B</b>.`);
+  F[5] = [R`$$K(x,z)=\exp(-\gamma\|x-z\|^2),\quad K_{ii}=1,\quad \gamma\to\infty\Rightarrow K_{ij}\to0\ (i\ne j)$$`, R`$\gamma$: tham số độ hẹp kernel ($\gamma=1/2\sigma^2$); $K$: ma trận Gram.`];
+  S[5] = st(R`$K_{ii}=e^0=1$ luôn đúng.`, R`$i\ne j$: $\|x_i-x_j\|^2\gt0$ ⇒ $e^{-\gamma\|\cdot\|^2}\to0$ ⇒ $K\to I$.`, R`Mỗi điểm chỉ ảnh hưởng vùng rất nhỏ ⇒ ghi nhớ, overfit ⇒ đáp án <b>B</b>.`);
+  F[6] = [R`$$K_{ij}=e^{-\gamma\|x_i-x_j\|^2},\quad 0\lt K_{ij}\le1,\quad K=K^T,\quad K\succeq0\ (\text{Mercer})$$`, R`$K\succeq0$: nửa xác định dương.`];
+  S[6] = st(R`$K_{ij}=K_{ji}$ ⇒ đối xứng (A đúng); kernel hợp lệ ⇒ nửa xác định dương (B đúng).`, R`$K_{ii}=e^0=1$ (C đúng).`, R`Hàm mũ luôn dương ⇒ không có phần tử âm ⇒ câu sai là <b>D</b>.`);
+  F[7] = [R`$$\text{hinge}=\max(0,\,1-yf(x)),\qquad \text{logistic}=\log\big(1+e^{-yf(x)}\big)$$`, R`$y\in\{-1,+1\}$; $f(x)$: điểm số của mô hình; $yf\ge1$: "vùng an toàn".`];
+  S[7] = st(R`Hinge $=0$ khi $yf\ge1$ ⇒ điểm xa lề không ảnh hưởng ⇒ chỉ support vector quyết định.`, R`Logistic $\gt0$ với mọi $yf$ ⇒ mọi điểm đóng góp; cho xác suất qua sigmoid.`, R`⇒ đáp án <b>B</b>.`);
+  F[8] = [R`$$\text{lề}=\frac{2}{\|w\|},\quad f(x)=w^Tx+b,\quad d=\frac{|f(x)|}{\|w\|},\quad |f|\ge1\Rightarrow\text{ngoài lề}$$`, SVM + R` $d$: khoảng cách hình học tới siêu phẳng.`];
+  F[9] = [R`$$K_{ij}=\exp(-\gamma\|x_i-x_j\|^2),\quad \text{hinge}=\max(0,1-yf),\quad \text{logistic}=\ln(1+e^{-yf})$$`, R`$\gamma$: tham số kernel RBF; $y\in\{-1,+1\}$; $f$: điểm số.`];
+  F[10] = [R`$$\text{Precision}=\frac{TP}{TP+FP},\qquad \text{Recall}=\frac{TP}{TP+FN},\qquad \hat y=1\iff p\ge\tau$$`, R`$TP,FP,FN$: dương thật, dương giả, âm giả; $\tau$: ngưỡng.`];
+  S[10] = st(R`Tăng $\tau$: tập dự đoán dương co lại (tập con) ⇒ $TP$ không tăng, $FN$ không giảm.`, R`⇒ Recall không tăng; $FP$ giảm nhiều hơn nên Precision thường tăng.`, R`⇒ đáp án <b>B</b>.`);
+  F[11] = [R`$$L=-y\ln\sigma-(1-y)\ln(1-\sigma),\quad \sigma'(z)=\sigma(1-\sigma)\ \Rightarrow\ \frac{\partial L}{\partial z}=\sigma(z)-y$$`, R`$\sigma=\sigma(z)$: sigmoid; $z$: logit; $y\in\{0,1\}$.`];
+  S[11] = st(R`$\frac{\partial L}{\partial\sigma}=-\frac y\sigma+\frac{1-y}{1-\sigma}=\frac{\sigma-y}{\sigma(1-\sigma)}$.`, R`Nhân $\sigma'=\sigma(1-\sigma)$ ⇒ triệt tiêu ⇒ $\sigma-y$.`, R`⇒ đáp án <b>B</b> (A là MSE).`);
+  F[12] = [R`$$L_{MSE}=\tfrac12(\sigma-y)^2\ \Rightarrow\ \frac{\partial L}{\partial z}=(\sigma-y)\,\sigma(1-\sigma)$$`, R`$\sigma(1-\sigma)\le0.25$, tiến về 0 khi $|z|$ lớn.`];
+  S[12] = st(R`$|z|$ lớn ⇒ $\sigma\approx0$ hoặc $1$ ⇒ $\sigma(1-\sigma)\approx0$.`, R`Dù $\sigma-y\approx\pm1$ (sai hoàn toàn), tích vẫn ≈ 0 ⇒ gradient triệt tiêu.`, R`⇒ đáp án <b>B</b>.`);
+  F[13] = [R`$$J_{reg}=J+\frac\lambda2\|w\|^2\ \Rightarrow\ w\leftarrow(1-\eta\lambda)w-\eta\nabla J$$`, R`$\lambda$: hệ số L2; $\eta$: learning rate; $(1-\eta\lambda)\lt1$: hệ số co.`];
+  S[13] = st(R`Mỗi bước nhân $w$ với $(1-\eta\lambda)\lt1$ ⇒ co về 0 (weight decay).`, R`Trọng số nhỏ ⇒ mô hình mượt ⇒ giảm variance/overfit. (Thưa là L1.)`, R`⇒ đáp án <b>B</b>.`);
+  F[14] = [R`$$z=w_0+w_1x_1+w_2x_2,\quad p=\sigma(z),\quad \text{odds}=e^z,\quad OR=e^{w_j\Delta x_j}$$`, R`$OR$: tỉ số odds khi $x_j$ tăng $\Delta x_j$ (các biến khác giữ nguyên).`];
+  F[15] = [R`$$P=\frac{TP}{TP+FP},\quad R=\frac{TP}{TP+FN},\quad F_1=\frac{2PR}{P+R}$$`, R`$TP$: dự đoán 1 & thật 1; $FP$: dự đoán 1 & thật 0; $FN$: dự đoán 0 & thật 1.`];
+  F[16] = [R`$$\frac{\partial L_{CE}}{\partial z}=\sigma-y,\qquad \frac{\partial L_{MSE}}{\partial z}=(\sigma-y)\sigma(1-\sigma),\qquad \sigma(z)=\frac{1}{1+e^{-z}}$$`, R`$z$: logit; $y$: nhãn thật.`];
+  F[17] = [R`$$P(c\mid x)\propto P(c)\prod_{i=1}^dP(x_i\mid c)$$`, R`$c$: lớp; $x_i$: đặc trưng thứ $i$; giả định: $x_i$ độc lập <b>có điều kiện</b> khi biết $c$.`];
+  S[17] = st(R`Phân tích $P(x_1..x_d\mid c)=\prod_iP(x_i\mid c)$ chỉ đúng khi độc lập có điều kiện theo lớp.`, R`Không đòi độc lập biên, không đòi tiên nghiệm đều hay Gauss.`, R`⇒ đáp án <b>B</b>.`);
+  F[18] = [R`$$\frac{P(c_1\mid x)}{P(c_2\mid x)}=\frac{P(c_1)}{P(c_2)}\prod_i\frac{P(x_i\mid c_1)}{P(x_i\mid c_2)}$$`, R`Đặc trưng lặp $k$ lần ⇒ tỉ số likelihood của nó bị lũy thừa $k$.`];
+  S[18] = st(R`Ví dụ tỉ số 2:1, tiên nghiệm đều: 1 bản ⇒ $2/3=0.667$.`, R`5 bản ⇒ tỉ số $2^5=32$ ⇒ posterior $32/33=0.970$.`, R`⇒ quá tự tin, kém hiệu chỉnh: đáp án <b>B</b>.`);
+  F[19] = [R`$$P(w\mid c)=\frac{\text{count}(w,c)+1}{\sum_{w'}\text{count}(w',c)+|V|}$$`, R`$\text{count}(w,c)$: số lần từ $w$ trong lớp $c$; $|V|$: kích thước từ vựng.`];
+  S[19] = st(R`Không làm trơn: từ chưa gặp ⇒ $P(w\mid c)=0$.`, R`Tích $\prod P(w\mid c)=0$ ⇒ xóa sạch mọi bằng chứng khác.`, R`$+1$ ở tử, $+|V|$ ở mẫu ⇒ luôn $\gt0$ ⇒ đáp án <b>B</b>.`);
+  F[20] = [R`$$P(+)=P(+\mid B)P(B)+P(+\mid\bar B)P(\bar B),\qquad P(B\mid+)=\frac{P(+\mid B)P(B)}{P(+)}$$`, R`$B$: bệnh; $\bar B$: không bệnh; $P(+\mid B)$: độ nhạy; $P(+\mid\bar B)$: tỷ lệ dương tính giả.`];
+  F[21] = [R`$$P(w\mid c)=\frac{\text{count}(w,c)+1}{N_c+|V|},\qquad P(c\mid d)\propto P(c)\prod_{w\in d}P(w\mid c)$$`, R`$N_c$: tổng số từ của lớp $c$; $|V|$: kích thước từ vựng; $d$: văn bản cần phân loại.`];
+  F[22] = [R`$$\text{WCSS}=\sum_{k=1}^K\sum_{x\in C_k}\|x-\mu_k\|^2$$`, R`$C_k$: cụm $k$; $\mu_k$: tâm cụm; Lloyd: gán ↔ cập nhật tâm, WCSS không tăng.`];
+  S[22] = st(R`WCSS bị chặn dưới bởi 0 và Lloyd hội tụ ⇒ loại A, D.`, R`Bài toán không lồi ⇒ có nhiều cực tiểu địa phương, phụ thuộc khởi tạo.`, R`⇒ đáp án <b>B</b> (khắc phục: nhiều khởi tạo, k-means++).`);
+  F[23] = [R`$$\text{WCSS}^{(r+1)}\le\text{WCSS}^{(r)},\qquad \#\text{phân hoạch}\le K^n$$`, R`$n$: số điểm; $K$: số cụm; $r$: vòng lặp.`];
+  S[23] = st(R`Bước gán và bước cập nhật đều không làm tăng WCSS ⇒ đơn điệu.`, R`Số phân hoạch hữu hạn ($\le K^n$) và không quay lại phân hoạch cũ ⇒ dừng sau hữu hạn bước.`, R`⇒ đáp án <b>B</b>.`);
+  F[24] = [R`$$\arg\min_m\sum_i(x_i-m)^2=\text{mean},\qquad \arg\min_m\sum_i|x_i-m|=\text{median}$$`, R`$m$: tâm cụm (theo từng chiều).`];
+  S[24] = st(R`Đạo hàm $\sum|x_i-m|$ theo $m$ $=\#\{x_i\lt m\}-\#\{x_i\gt m\}=0$ ⇒ $m$ là trung vị.`, R`⇒ K-Medians cập nhật tâm bằng trung vị từng chiều.`, R`⇒ đáp án <b>B</b>.`);
+  F[25] = [R`$$\text{Gán: } c_i=\arg\min_k|x_i-\mu_k|;\quad \text{Cập nhật: }\mu_k=\frac{1}{|C_k|}\sum_{x\in C_k}x;\quad \text{WCSS}=\sum_k\sum_{x\in C_k}(x-\mu_k)^2$$`, R`$c_i$: cụm của điểm $i$; $C_k$: tập điểm cụm $k$; $\mu_k$: tâm.`];
+  F[26] = [R`$$\bar x=\frac1n\sum x_i,\quad \text{median}=\text{giá trị giữa},\quad L_1(m)=\sum_i|x_i-m|$$`, R`$n$ chẵn: median = trung bình 2 giá trị giữa.`];
+  F[27] = [R`Duyệt tuần tự: $O(ND)$ mỗi truy vấn. KD-Tree/Ball-Tree: trung bình $\approx O(\log N)$ khi $D$ nhỏ/vừa; $D$ lớn ⇒ cắt tỉa kém (lời nguyền số chiều).`, R`$N$: số điểm; $D$: số chiều.`, KT];
+  S[27] = st(R`Cây chia không gian ⇒ bỏ qua vùng chắc chắn không chứa láng giềng gần hơn ⇒ $\approx O(\log N)$.`, R`$D$ cao: hình cầu tìm kiếm cắt hầu hết các vùng ⇒ gần như duyệt hết.`, R`⇒ đáp án <b>B</b>.`);
+  F[28] = [R`$\hat y(q)$ = nhãn đa số trong $K$ láng giềng gần nhất của $q$; khoảng cách tới chính nó $d(x_i,x_i)=0$.`, R`$K$: số láng giềng; $q$: điểm truy vấn.`];
+  S[28] = st(R`Truy vấn chính điểm huấn luyện $x_i$: láng giềng gần nhất là chính nó ($d=0$).`, R`$K=1$ ⇒ dự đoán đúng nhãn của nó (không có điểm trùng khác nhãn).`, R`Lỗi huấn luyện $=0$ ⇒ đáp án <b>A</b>.`);
+  F[29] = [R`$$K=N\quad\Rightarrow\ \hat y(q)=\arg\max_c\#\{i: y_i=c\}\ \ \forall q$$`, R`$N$: số mẫu huấn luyện; $c$: lớp.`];
+  S[29] = st(R`Mọi truy vấn đều lấy toàn bộ $N$ điểm làm láng giềng.`, R`⇒ luôn dự đoán lớp đa số, biên quyết định biến mất.`, R`⇒ underfit / high bias: đáp án <b>B</b>.`);
+  F[30] = [R`$$d(q,x)=\sqrt{\sum_j(q_j-x_j)^2},\qquad \hat y=\text{đa số nhãn của }K\text{ điểm có }d\text{ nhỏ nhất}$$`, R`$q$: truy vấn; $K$: số láng giềng.`];
+  let k = 0;
+  for (const s of window.QUIZ.sections) for (const it of s.items) {
+    k++;
+    if (F[k]) it.f = F[k];
+    if (S[k]) { if (it.t === 'mcq') it.exp = S[k] + (it.exp ? '<div class="note"><b>Ghi chú:</b> ' + it.exp + '</div>' : ''); else it.sol = S[k]; }
+  }
+})();

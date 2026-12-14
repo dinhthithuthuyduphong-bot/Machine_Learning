@@ -27,6 +27,32 @@
     if (s) s.textContent = `Đã làm ${state.done}/${state.total} · Đúng ${state.right}`;
   }
 
+  // Tách công thức dài ($$A,\quad B\qquad C$$) thành nhiều dòng để không bị cắt trên điện thoại
+  function splitDisplay(tex) {
+    return tex.replace(/\$\$([\s\S]*?)\$\$/g, (m, body) => {
+      const parts = []; let depth = 0, cur = '', i = 0;
+      while (i < body.length) {
+        const c = body[i];
+        if (c === '{' || c === '(') depth++; else if (c === '}' || c === ')') depth--;
+        if (depth === 0) {
+          const rest = body.slice(i);
+          const sep = rest.match(/^(?:[,;]\s*\\(?:quad|qquad|\ )|\\qquad|\\quad|\\ \\Rightarrow\\ |\\Rightarrow)\s*/);
+          const open = (cur.match(/\\begin/g) || []).length - (cur.match(/\\end/g) || []).length;
+          if (sep && open === 0 && cur.trim()) { parts.push(cur); cur = /Rightarrow/.test(sep[0]) ? '\\Rightarrow\\ ' : ''; i += sep[0].length; continue; }
+        }
+        cur += c; i++;
+      }
+      parts.push(cur);
+      return parts.filter(x => x.trim()).map(x => '$$' + x.trim() + '$$').join('');
+    });
+  }
+
+  function fbox(item) {
+    if (!item.f) return '';
+    const kh = item.f[1] ? `<div class="legend"><b>Ký hiệu:</b> ${item.f[1]}</div>` : '';
+    return `<div class="fbox"><div class="fh">📐 ${item.f[2] || 'Công thức áp dụng'}</div>${splitDisplay(item.f[0])}${kh}</div><div class="fh">✍️ Lời giải từng bước</div>`;
+  }
+
   function mcq(item, box, idx) {
     const name = 'q' + idx;
     const ul = el('div', 'opts');
@@ -41,7 +67,7 @@
     const verdict = el('span', 'verdict');
     act.append(ok, verdict);
     box.appendChild(act);
-    const sol = el('div', 'sol', `<div><span class="lbl">Đáp án: ${L[item.ans]}</span></div><div>${item.exp || ''}</div>`);
+    const sol = el('div', 'sol', `<div><span class="lbl">Đáp án: ${L[item.ans]}</span></div>${fbox(item)}<div>${item.exp || ''}</div>`);
     box.appendChild(sol);
     ok.onclick = () => {
       const pick = box.querySelector(`input[name="${name}"]:checked`);
@@ -77,7 +103,7 @@
     const ok = el('button', 'btn', 'OK');
     const verdict = el('span', 'verdict');
     act.append(ok, verdict); box.appendChild(act);
-    const sol = el('div', 'sol', `<div class="lbl">Lời giải chi tiết</div><div>${item.sol}</div>`);
+    const sol = el('div', 'sol', `<div class="lbl">Lời giải chi tiết</div>${fbox(item)}<div>${item.sol}</div>`);
     box.appendChild(sol);
     ok.onclick = () => {
       let nRight = 0;

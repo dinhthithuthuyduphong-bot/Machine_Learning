@@ -177,3 +177,132 @@ $$\Theta^{(1)}=\begin{bmatrix}0.1&0.2&-0.1\\-0.3&0.1&0.4\end{bmatrix},\quad\Thet
   sol:R`<p>$\|x-l^{(1)}\|^2=1+4=5$ ⇒ $f_1=e^{-5/2}=0.0821$. $x=l^{(2)}$ ⇒ $f_2=e^0=1$.</p><p>$\theta^Tf=-0.5+0.0821+1=0.5821\ge0$ ⇒ dự đoán $y=1$.</p>` },
 ]},
 ]};
+
+/* ===== Công thức áp dụng + lời giải từng bước cho từng câu ===== */
+(function () {
+  const R = String.raw;
+  const KT = 'Kiến thức áp dụng';
+  const st = (...a) => '<ol class="steps">' + a.map(x => '<li>' + x + '</li>').join('') + '</ol>';
+  const F = {}, S = {};
+  // 1
+  F[1] = [R`$$i(T)=-\sum_{k}p_k\log_2 p_k$$`, R`$i(T)$: entropy của nút $T$; $p_k$: tỉ lệ mẫu thuộc lớp $k$ trong nút.`];
+  S[1] = st(R`Tỉ lệ lớp: $p_{Có}=\frac{9}{14}=0.6429$, $p_{Không}=\frac{5}{14}=0.3571$.`,
+    R`Từng số hạng: $-0.6429\log_2 0.6429=0.4098$; $-0.3571\log_2 0.3571=0.5305$.`,
+    R`Cộng lại: $i=0.4098+0.5305=0.940$ ⇒ đáp án <b>C</b>.`,
+    R`Kiểm tra: 2 lớp không chia đều nên $i\lt1$; loại D.`);
+  // 2
+  F[2] = [R`$$\text{Gini}(T)=1-\sum_k p_k^2,\qquad i(T)=-\sum_k p_k\log_2p_k$$`, R`$p_k$: tỉ lệ lớp $k$ trong nút; Gini, $i$: độ hỗn tạp (impurity) của nút.`];
+  S[2] = st(R`$p_A=p_B=\frac48=0.5$.`, R`Gini $=1-(0.5^2+0.5^2)=1-0.5=0.5$.`, R`Entropy $=-0.5\log_2 0.5-0.5\log_2 0.5=0.5+0.5=1$.`, R`⇒ (0.5; 1): đáp án <b>B</b> — giá trị cực đại cho 2 lớp.`);
+  // 3
+  F[3] = [R`$$\text{Gain}(T,a)=i(T)-\sum_{v\in\text{Values}(a)}\frac{|T_v|}{|T|}\,i(T_v)$$`, R`$T$: tập mẫu tại nút; $a$: thuộc tính; $T_v$: tập con có $a=v$; $|\cdot|$: số mẫu; $i$: entropy.`, KT];
+  S[3] = st(R`ID3 tính Gain cho <b>mọi</b> thuộc tính tại nút.`, R`$i(T)$ cố định ⇒ Gain lớn nhất ⇔ entropy kỳ vọng sau chia nhỏ nhất (loại A).`, R`"Nhiều giá trị nhất" là điểm yếu của Gain (C4.5 sửa bằng Gain Ratio), không phải tiêu chí (loại B, D).`, R`⇒ đáp án <b>C</b>.`);
+  // 4
+  F[4] = [R`Tiền tỉa (pre-pruning): dừng sớm theo ngưỡng. Hậu tỉa (post-pruning): phát triển hết rồi thay cây con bằng lá nếu sai số kiểm định không tăng.`, R`C4.5/J48 dùng hậu tỉa; mục tiêu: giảm overfitting.`, KT];
+  S[4] = st(R`A mô tả hậu tỉa nhưng gọi là tiền tỉa ⇒ sai.`, R`C: tỉa để <b>giảm</b> sai số kiểm định ⇒ sai.`, R`D: tỉa dùng cho cả cây phân lớp ⇒ sai.`, R`B đúng định nghĩa hậu tỉa ⇒ đáp án <b>B</b>.`);
+  // 5
+  F[5] = [R`$$i(T)=-\sum_k p_k\log_2p_k,\qquad \text{Gain}(T,a)=i(T)-\sum_v\frac{|T_v|}{|T|}i(T_v)$$`, R`$p_k$: tỉ lệ lớp $k$; $T_v$: nhánh có giá trị $v$; $\frac{|T_v|}{|T|}$: trọng số nhánh.`];
+  // 6
+  F[6] = [R`$$\text{Gini}(T)=1-\sum_k p_k^2,\qquad \text{Gini}_{split}=\sum_v\frac{|T_v|}{|T|}\text{Gini}(T_v)$$`, R`$\text{Gini}_{split}$: Gini có trọng số sau khi chia; chọn thuộc tính có $\text{Gini}_{split}$ <b>nhỏ nhất</b>.`];
+  // 7
+  F[7] = [R`$$\theta_j:=\theta_j-\alpha\frac{\partial J(\theta)}{\partial\theta_j}$$`, R`$\alpha$: learning rate; $J$: hàm chi phí. $\alpha$ đủ nhỏ ⇒ $J$ giảm mỗi vòng; $\alpha$ quá lớn ⇒ vượt cực tiểu, $J$ tăng/dao động.`, KT];
+  S[7] = st(R`Đồ thị $J$ theo vòng lặp phải đi xuống nếu GD chạy đúng.`, R`$J$ tăng ⇒ mỗi bước nhảy quá xa, vượt qua đáy (overshoot) ⇒ $\alpha$ quá lớn.`, R`Cách xử lý: giảm $\alpha$ (0.3 → 0.1 → 0.03 …) ⇒ đáp án <b>B</b>.`);
+  // 8
+  F[8] = [R`$$x'=\frac{x-\mu}{s},\qquad s=\max-\min$$`, R`$\mu$: trung bình đặc trưng; $s$: khoảng giá trị (hoặc độ lệch chuẩn); $x'$: giá trị sau chuẩn hóa.`];
+  S[8] = st(R`$\mu=\frac{50+60+70+80}{4}=65$; $s=80-50=30$.`, R`$x'=\frac{50-65}{30}=-0.5$; $\frac{60-65}{30}=-0.1667$; $\frac{70-65}{30}=0.1667$; $\frac{80-65}{30}=0.5$.`, R`⇒ đáp án <b>A</b>. (B là min–max, D quên chia $s$.)`);
+  // 9
+  F[9] = [R`$$\theta=(X^TX)^{-1}X^Ty$$`, R`$X$: ma trận thiết kế $m\times(n+1)$; $y$: vector nhãn. $(X^TX)^{-1}$ tồn tại ⇔ các cột của $X$ độc lập tuyến tính.`, KT];
+  S[9] = st(R`$X^TX$ suy biến khi các cột của $X$ phụ thuộc tuyến tính (ví dụ m² và feet² tỉ lệ nhau).`, R`Hoặc khi $m\le n$: hạng của $X$ tối đa là $m\lt n+1$.`, R`Chuẩn hóa, $\alpha$ hay $m$ lớn không làm suy biến ⇒ đáp án <b>B</b>.`);
+  // 10
+  F[10] = [R`Normal equation: nghịch đảo $(X^TX)_{(n+1)\times(n+1)}$ tốn $O(n^3)$. Gradient descent: mỗi vòng $O(mn)$.`, R`$n$: số đặc trưng; $m$: số mẫu.`, KT];
+  S[10] = st(R`$n=10^6$ ⇒ $n^3=10^{18}$ phép tính, quá lớn cho normal equation.`, R`GD chỉ tốn $O(mn)$ mỗi vòng ⇒ vẫn chạy được.`, R`⇒ đáp án <b>B</b>.`);
+  // 11
+  F[11] = [R`$$h_\theta(x)=\theta_0+\theta_1x,\qquad J(\theta)=\frac{1}{2m}\sum_{i=1}^m\big(h_\theta(x^{(i)})-y^{(i)}\big)^2$$`, R`$m$: số mẫu; $h_\theta$: giá trị dự đoán; $y$: giá trị thật.`];
+  // 12
+  F[12] = [R`$$\theta_j:=\theta_j-\alpha\cdot\frac1m\sum_{i=1}^m\big(h_\theta(x^{(i)})-y^{(i)}\big)x_j^{(i)},\quad x_0^{(i)}=1$$`, R`$\alpha$: learning rate; $m$: số mẫu; cập nhật đồng thời mọi $\theta_j$ bằng $\theta$ cũ.`];
+  // 13
+  F[13] = [R`$$\theta=(X^TX)^{-1}X^Ty,\qquad \begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$$`, R`$X$: ma trận có cột $x_0=1$; $y$: vector nhãn.`];
+  // 14
+  F[14] = [R`$$h_\theta(x)=g(\theta^Tx),\ g(z)=\frac{1}{1+e^{-z}};\quad y=1\iff h\ge0.5\iff\theta^Tx\ge0$$`, R`$g$: hàm sigmoid; $\theta^Tx=\theta_0+\theta_1x_1+\theta_2x_2$; biên quyết định: $\theta^Tx=0$.`];
+  S[14] = st(R`$\theta^Tx=-3+x_1+x_2$.`, R`$y=1\iff -3+x_1+x_2\ge0\iff x_1+x_2\ge3$.`, R`⇒ đáp án <b>A</b>.`);
+  // 15
+  F[15] = [R`$$\text{Cost}(h,y)=-y\ln h-(1-y)\ln(1-h)$$`, R`$h=h_\theta(x)$: xác suất dự đoán $y=1$; $y\in\{0,1\}$: nhãn thật.`];
+  S[15] = st(R`$y=1$ ⇒ số hạng thứ hai bằng 0 ⇒ Cost $=-\ln h$.`, R`$-\ln 0.9=0.1054$.`, R`⇒ đáp án <b>B</b>.`);
+  // 16
+  F[16] = [R`$$J_{MSE}=\frac{1}{2m}\sum\big(g(\theta^Tx)-y\big)^2\ (\text{không lồi}),\quad J_{CE}=-\frac1m\sum\big[y\ln h+(1-y)\ln(1-h)\big]\ (\text{lồi})$$`, R`$g$: sigmoid; $h=g(\theta^Tx)$.`, KT];
+  S[16] = st(R`MSE vẫn khả vi ⇒ loại A.`, R`Ghép sigmoid phi tuyến vào bình phương ⇒ $J$ không lồi, nhiều cực tiểu địa phương.`, R`⇒ đáp án <b>B</b>; logistic dùng cross-entropy (lồi).`);
+  // 17
+  F[17] = [R`$$h^{(k)}_\theta(x)=P(y=k\mid x;\theta),\quad k=1..K;\qquad \hat y=\arg\max_k h^{(k)}_\theta(x)$$`, R`$K$: số lớp; mỗi bộ $h^{(k)}$ coi lớp $k$ là dương, các lớp khác là âm.`];
+  S[17] = st(R`One-vs-all: $K=5$ lớp ⇒ 5 bộ phân lớp.`, R`Dự đoán: lớp có $h^{(k)}$ lớn nhất.`, R`(10 bộ $=\binom52$ là one-vs-one.) ⇒ đáp án <b>B</b>.`);
+  // 18
+  F[18] = [R`$$\text{odds}=\frac{h}{1-h}=e^{z},\qquad \frac{\text{odds}_{mới}}{\text{odds}_{cũ}}=e^{\Delta z}$$`, R`$z=\theta^Tx$; $\Delta z=\theta_1\Delta x$: độ thay đổi của $z$.`];
+  S[18] = st(R`$\Delta x=6-4=2$ ⇒ $\Delta z=0.5\cdot2=1$.`, R`Tỉ số odds $=e^{1}=2.7183$.`, R`⇒ đáp án <b>C</b> (B là bẫy khi lấy $\Delta x=1$).`);
+  // 19
+  F[19] = [R`$$z=\theta^Tx,\quad h=g(z)=\frac{1}{1+e^{-z}},\quad \text{odds}=\frac{h}{1-h}=e^{z}$$`, R`$\theta=(\theta_0,\theta_1,\theta_2)$, $x=(1,x_1,x_2)$; nhãn $=1$ nếu $h\ge0.5$.`];
+  // 20
+  F[20] = [R`$$\frac{\partial J}{\partial\theta_j}=\frac1m\sum_{i=1}^m\big(h_\theta(x^{(i)})-y^{(i)}\big)x_j^{(i)},\quad x_0=1$$`, R`$m$: số mẫu; $h-y$: sai số dự đoán của từng mẫu; $x_j^{(i)}$: đặc trưng $j$ của mẫu $i$.`];
+  // 21
+  F[21] = [R`$$J(\theta)=\frac{1}{2m}\Big[\sum(h_\theta(x)-y)^2+\lambda\sum_{j=1}^n\theta_j^2\Big]$$`, R`$\lambda$: hệ số regularization; $\theta_0$ không bị phạt.`, KT];
+  S[21] = st(R`$\lambda=10^{10}$ ⇒ số hạng phạt áp đảo ⇒ tối ưu buộc $\theta_1..\theta_n\approx0$.`, R`Còn lại $h_\theta(x)\approx\theta_0$ (đường ngang) ⇒ underfit / high bias.`, R`⇒ đáp án <b>B</b>.`);
+  // 22
+  F[22] = [R`$$\theta_j:=\theta_j\Big(1-\alpha\frac{\lambda}{m}\Big)-\alpha\frac1m\sum(h-y)x_j\quad(j\ge1)$$`, R`$\alpha$: learning rate; $\lambda$: hệ số phạt; $m$: số mẫu; $\theta_0$ cập nhật không có hệ số co.`, KT];
+  S[22] = st(R`$\alpha,\lambda,m\gt0$ và $\alpha\lambda/m$ nhỏ ⇒ $0\lt1-\alpha\lambda/m\lt1$ (ví dụ 0.99).`, R`Mỗi bước $\theta_j$ bị nhân với hệ số này ⇒ co về 0 (weight decay); $\theta_0$ không bị phạt.`, R`⇒ đáp án <b>B</b>.`);
+  // 23
+  F[23] = [R`High variance: $J_{train}$ thấp, $J_{cv}\gg J_{train}$. High bias: $J_{train}\approx J_{cv}$ và đều cao.`, R`$J_{train}$: sai số tập huấn luyện; $J_{cv}$: sai số tập kiểm định chéo.`, KT];
+  S[23] = st(R`$J_{train}=0.02\lt0.05$ nhưng $J_{cv}=0.45\gg0.02$ ⇒ high variance.`, R`Cách chữa: thêm dữ liệu, tăng $\lambda$, bớt đặc trưng (A, B, C).`, R`Thêm đặc trưng đa thức làm mô hình phức tạp hơn ⇒ càng overfit ⇒ đáp án <b>D</b>.`);
+  // 24
+  F[24] = [R`Đường cong học: high variance ⇔ khoảng cách lớn giữa $J_{cv}$ và $J_{train}$, $J_{cv}$ còn giảm khi $m$ tăng. High bias ⇔ hai đường sát nhau và cao.`, R`$m$: số mẫu huấn luyện.`, KT];
+  S[24] = st(R`Khoảng cách lớn và $J_{cv}$ còn giảm ⇒ high variance.`, R`Thêm dữ liệu kéo $J_{cv}$ xuống gần $J_{train}$ ⇒ có ích.`, R`⇒ đáp án <b>B</b>.`);
+  // 25
+  F[25] = [R`Train → học $\theta$; CV → chọn siêu tham số ($d,\lambda$); Test → báo cáo sai số tổng quát.`, R`$d$: bậc đa thức; $\lambda$: hệ số regularization.`, KT];
+  S[25] = st(R`Nếu dùng test để chọn thì $J_{test}$ bị lạc quan (đã "nhìn" test) ⇒ loại A.`, R`Chọn theo $J_{train}$ luôn ưu tiên mô hình phức tạp nhất ⇒ loại C, D.`, R`⇒ đáp án <b>B</b>.`);
+  // 26
+  F[26] = [R`$$J(\theta)=\frac{1}{2m}\Big[\sum_{i=1}^m(h_\theta(x^{(i)})-y^{(i)})^2+\lambda\sum_{j=1}^n\theta_j^2\Big]$$`, R`$m$: số mẫu; $\lambda$: hệ số phạt; tổng phạt bắt đầu từ $j=1$ ($\theta_0$ không phạt).`];
+  // 27
+  F[27] = [R`$$d^*=\arg\min_d J_{cv}(d)$$`, R`$d$: bậc đa thức; $J_{cv}$: sai số kiểm định; chẩn đoán bias/variance bằng so sánh $J_{train}$ và $J_{cv}$.`];
+  // 28
+  F[28] = [R`$$\Theta^{(j)}\in\mathbb R^{\,s_{j+1}\times(s_j+1)}$$`, R`$s_j$: số đơn vị lớp $j$ (chưa tính bias); $+1$: cột trọng số của bias.`];
+  S[28] = st(R`$s_j=3$, $s_{j+1}=5$.`, R`Kích thước $=5\times(3+1)=5\times4$.`, R`⇒ đáp án <b>C</b>.`);
+  // 29
+  F[29] = [R`$$h=g(\theta_0+\theta_1x_1+\theta_2x_2),\quad g(z)\approx\begin{cases}1&z\gg0\\0&z\ll0\end{cases}$$`, R`$g$: sigmoid; $g(10)\approx0.99995$, $g(-10)\approx0.00005$.`];
+  S[29] = st(R`$(0,0)$: $z=-10$ ⇒ $h\approx0$.`, R`$(0,1)$ và $(1,0)$: $z=-10+20=10$ ⇒ $h\approx1$.`, R`$(1,1)$: $z=30$ ⇒ $h\approx1$.`, R`Bảng chân lý 0,1,1,1 ⇒ <b>OR</b> — đáp án <b>B</b>.`);
+  // 30
+  F[30] = [R`$$\Theta^{(l)}_{ij}\sim U[-\varepsilon_{init},\varepsilon_{init}]$$`, R`$\varepsilon_{init}$: biên khởi tạo nhỏ; khởi tạo ngẫu nhiên để phá đối xứng (symmetry breaking).`, KT];
+  S[30] = st(R`Trọng số bằng nhau ⇒ mọi nơ-ron ẩn cùng lớp có cùng $a$ và cùng $\delta$.`, R`⇒ cùng gradient ⇒ sau mỗi bước vẫn bằng nhau ⇒ mạng chỉ như có 1 nơ-ron/lớp.`, R`⇒ đáp án <b>B</b>.`);
+  // 31
+  F[31] = [R`$$\frac{\partial J}{\partial\theta_i}\approx\frac{J(\theta+\varepsilon e_i)-J(\theta-\varepsilon e_i)}{2\varepsilon},\quad\varepsilon\approx10^{-4}$$`, R`$e_i$: vector đơn vị thứ $i$; $\varepsilon$: bước nhỏ.`, KT];
+  S[31] = st(R`Sai phân trung tâm chính xác hơn sai phân một phía; $\varepsilon=1$ quá lớn ⇒ loại A.`, R`Mỗi tham số cần 2 lần tính $J$ ⇒ rất chậm ⇒ chỉ dùng để kiểm tra backprop rồi tắt (loại C, D).`, R`⇒ đáp án <b>B</b>.`);
+  // 32
+  F[32] = [R`$J(\Theta)$ của mạng nơ-ron không lồi (do lớp ẩn phi tuyến) ⇒ có thể có nhiều cực tiểu địa phương.`, R`$\Theta$: tập mọi ma trận trọng số.`, KT];
+  S[32] = st(R`Hồi quy tuyến tính/logistic: $J$ lồi. Mạng nơ-ron: không lồi ⇒ loại A, D.`, R`$J$ vẫn khả vi (sigmoid khả vi) ⇒ loại C.`, R`⇒ đáp án <b>B</b>.`);
+  // 33
+  F[33] = [R`$$\#\text{tham số}=\sum_{l}s_{l+1}(s_l+1)$$`, R`$s_l$: số đơn vị lớp $l$ (không tính bias); $+1$: bias.`];
+  // 34
+  F[34] = [R`$$a^{(2)}=g(\Theta^{(1)}[1;x]),\quad h=g(\Theta^{(2)}[1;a^{(2)}])$$`, R`$g$: sigmoid ($g(\ge10)\approx1$, $g(\le-10)\approx0$); $[1;x]$: thêm bias.`];
+  // 35
+  F[35] = [R`$$\delta^{(3)}=a^{(3)}-y,\quad \delta^{(2)}=\big(\Theta^{(2)}\big)^T\delta^{(3)}\odot a^{(2)}(1-a^{(2)}),\quad \frac{\partial L}{\partial\Theta^{(l)}_{ij}}=\delta^{(l+1)}_i a^{(l)}_j$$`, R`$a^{(l)}$: kích hoạt lớp $l$; $\delta^{(l)}$: sai số lớp $l$; $\odot$: nhân từng phần tử; $a^{(1)}=x$.`];
+  // 36
+  F[36] = [R`$$f(x)=w^Tx+b,\quad \text{lề}=\frac{2}{\|w\|},\quad |f(x)|\lt1\Rightarrow\text{trong lề}$$`, R`$w$: vector pháp tuyến; $b$: bias; $\|w\|$: chuẩn Euclid.`];
+  S[36] = st(R`$\|w\|=\sqrt{9+16}=5$ ⇒ lề $=2/5=0.4$.`, R`$f=3(0.5)+4(0.25)-2=0.5\gt0$ ⇒ lớp +1.`, R`$|f|=0.5\lt1$ ⇒ nằm trong lề ⇒ đáp án <b>B</b>.`);
+  // 37
+  F[37] = [R`$$\min_\theta\ C\sum_i\big[y\,\text{cost}_1(\theta^Tx)+(1-y)\text{cost}_0(\theta^Tx)\big]$$$$+\frac12\sum_j\theta_j^2,\quad C\approx\frac1\lambda$$`, R`$C$: hệ số phạt vi phạm lề; $\lambda$: hệ số regularization.`, KT];
+  S[37] = st(R`$C$ lớn ⇔ $\lambda$ nhỏ ⇒ ít regularization.`, R`Phạt nặng mọi điểm vi phạm ⇒ biên uốn theo outlier ⇒ variance cao.`, R`⇒ đáp án <b>B</b>.`);
+  // 38
+  F[38] = [R`$$f=\exp\Big(-\frac{\|x-l\|^2}{2\sigma^2}\Big)$$`, R`$l$: landmark; $\sigma^2$: độ rộng kernel; $f\in(0,1]$: độ tương tự.`, KT];
+  S[38] = st(R`$\sigma^2$ lớn ⇒ mẫu số lớn ⇒ $f$ giảm chậm theo khoảng cách ⇒ mượt.`, R`Mô hình mượt ⇒ bias cao hơn, variance thấp hơn.`, R`⇒ đáp án <b>B</b>.`);
+  // 39
+  F[39] = [R`$$\text{cost}_1(z)=\max(0,\,1-z),\qquad \text{cost}_0(z)=\max(0,\,1+z)$$`, R`$z=\theta^Tx$; $\text{cost}_1$ dùng khi $y=1$, $\text{cost}_0$ khi $y=0$.`];
+  S[39] = st(R`$y=1$ ⇒ dùng $\text{cost}_1(z)=\max(0,1-z)$.`, R`$=0\iff 1-z\le0\iff z\ge1$.`, R`⇒ đáp án <b>B</b>.`);
+  // 40
+  F[40] = [R`Chọn mô hình: $n\gg m$ ⇒ logistic / SVM tuyến tính; $n$ nhỏ, $m$ vừa ⇒ SVM kernel Gaussian; $n$ nhỏ, $m$ rất lớn ⇒ thêm đặc trưng + mô hình tuyến tính.`, R`$n$: số đặc trưng; $m$: số mẫu.`, KT];
+  S[40] = st(R`$n=10\,000\gg m=1\,000$.`, R`Dữ liệu đã cao chiều ⇒ mô hình tuyến tính đủ; kernel dễ overfit.`, R`⇒ đáp án <b>B</b>.`);
+  // 41
+  F[41] = [R`$$f(x)=w^Tx+b,\qquad d=\frac{|f(x)|}{\|w\|}$$`, R`$d$: khoảng cách hình học tới siêu phẳng $w^Tx+b=0$; lớp = dấu của $f$; $|f|\ge1$ ⇒ ngoài lề.`];
+  // 42
+  F[42] = [R`$$f_i=\exp\Big(-\frac{\|x-l^{(i)}\|^2}{2\sigma^2}\Big),\qquad \hat y=1\iff\theta^Tf=\theta_0+\sum_i\theta_if_i\ge0$$`, R`$l^{(i)}$: landmark $i$; $\sigma$: độ rộng kernel; $f$: đặc trưng mới.`];
+  let k = 0;
+  for (const s of window.QUIZ.sections) for (const it of s.items) {
+    k++;
+    if (F[k]) it.f = F[k];
+    if (S[k]) { if (it.t === 'mcq') it.exp = S[k] + (it.exp ? '<div class="note"><b>Ghi chú:</b> ' + it.exp + '</div>' : ''); else it.sol = S[k]; }
+  }
+})();

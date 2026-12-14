@@ -181,3 +181,91 @@ $\xi_1(O,N)=0.32\cdot0.3\cdot0.9/0.1768=0.4887$; $\xi_1(O,O)=0.32\cdot0.7\cdot0.
 <p>$-(\ln1.6129+\ln3.5068+\ln2.0011)=-(0.4780+1.2547+0.6937)=-2.4264=\ln0.088352$ ✔.</p>` },
 ]},
 ]};
+
+/* ===== Công thức áp dụng + lời giải từng bước cho từng câu ===== */
+(function () {
+  const R = String.raw;
+  const KT = 'Kiến thức áp dụng';
+  const st = (...a) => '<ol class="steps">' + a.map(x => '<li>' + x + '</li>').join('') + '</ol>';
+  const F = {}, S = {};
+  const HMM = R`$\pi_i$: xác suất ban đầu; $a_{ij}$: xác suất chuyển $i\to j$; $b_j(o)$: xác suất phát $o$ ở trạng thái $j$; $O=o_1..o_T$: chuỗi quan sát; $N$: số trạng thái; $T$: độ dài chuỗi.`;
+  const ERG = R`$\pi^*$: phân phối dừng ($\pi^*P=\pi^*$, $\sum\pi^*_i=1$); $d(i)=\gcd\{n:p^{(n)}_{ii}\gt0\}$: chu kỳ; ergodic = tối giản + không tuần hoàn ($d=1$) ⇒ $\mu^{(0)}P^n\to\pi^*$.`;
+  F[1] = [R`$$\pi^*P=\pi^*,\qquad d(i)=\gcd\{n\ge1:p^{(n)}_{ii}\gt0\}$$`, ERG];
+  S[1] = st(R`$(1/3,1/3,1/3)P=(1/3,1/3,1/3)$ ✔ ⇒ có $\pi^*$ (tối giản ⇒ duy nhất) ⇒ loại A, D.`, R`Chu trình $1\to2\to3\to1$: chỉ quay lại sau 3, 6, 9… bước ⇒ $d=3$.`, R`Tuần hoàn ⇒ $P^3=I$, $P^n$ quay vòng, không hội tụ ⇒ đáp án <b>C</b>.`);
+  F[2] = [R`Tối giản ⇒ mọi trạng thái cùng chu kỳ; $p_{ii}\gt0$ ⇒ $d(i)=1$. Hữu hạn + tối giản + không tuần hoàn ⇒ $\mu^{(0)}P^n\to\pi^*$ duy nhất.`, ERG, KT];
+  S[2] = st(R`Có khuyên $p_{ii}\gt0$ ⇒ $1\in\{n:p^{(n)}_{ii}\gt0\}$ ⇒ $d(i)=1$.`, R`Tối giản ⇒ chu kỳ chung ⇒ cả chuỗi không tuần hoàn.`, R`⇒ ergodic ⇒ hội tụ từ mọi $\mu^{(0)}$ ⇒ đáp án <b>B</b>.`);
+  F[3] = [R`$$\pi_1p_{12}=\pi_2p_{21},\qquad \pi_1+\pi_2=1\ \Rightarrow\ \pi_1=\frac{p_{21}}{p_{12}+p_{21}}$$`, R`$p_{12},p_{21}$: xác suất rời trạng thái 1, 2; $\pi$: phân phối dừng.`];
+  S[3] = st(R`$\pi_1=\frac{0.75}{0.25+0.75}=0.75$.`, R`$\pi_2=1-0.75=0.25$.`, R`⇒ $(0.75;\ 0.25)$: đáp án <b>B</b>.`);
+  F[4] = [R`Chi phí Viterbi $=O(T\times\#\text{trạng thái}\times\#\text{cạnh vào mỗi trạng thái})$`, R`HMM bậc 2 → bậc 1: siêu trạng thái $(q_{t-1},q_t)$ ⇒ $N^2$ trạng thái; mỗi $(u,v)$ chỉ nối tới $(v,w)$ ⇒ $N$ cạnh.`];
+  S[4] = st(R`Số siêu trạng thái: $N^2$.`, R`Mỗi siêu trạng thái $(v,w)$ chỉ nhận từ $(u,v)$, $u$ có $N$ lựa chọn ⇒ $N$ cạnh vào.`, R`$T\cdot N^2\cdot N=O(TN^3)$ ⇒ đáp án <b>B</b> (ngây thơ: $O(TN^4)$).`);
+  F[5] = [R`$$\pi^*P=\pi^*,\ \sum\pi^*_i=1;\qquad (P^2)_{ij}=\sum_k p_{ik}p_{kj}$$`, ERG];
+  F[6] = [R`$$h_i=0\ (i\in D),\qquad h_i=1+\sum_{j}p_{ij}h_j\ (i\notin D)$$`, R`$h_i$: thời gian chạm kỳ vọng tới tập $D$ khi bắt đầu ở $i$; $D$: tập đích (Failed).`];
+  F[7] = [R`$$P(O,Q)=\pi_{q_1}b_{q_1}(o_1)\prod_{t=2}^T a_{q_{t-1}q_t}b_{q_t}(o_t)$$`, HMM + R` Đồ thị: $q_1\to q_2\to q_3$, mỗi $q_t\to o_t$; biết $q_2$ thì quá khứ ⊥ tương lai.`, KT];
+  S[7] = st(R`Đường nối $o_1$ và $o_3$ là $o_1-q_1-q_2-q_3-o_3$ (qua chuỗi ẩn).`, R`Biết $q_2$ chặn đường đó ⇒ $o_3\perp o_1\mid q_2$ ✔.`, R`Biết $o_2$ không chặn ($o_2$ là lá); không điều kiện thì không độc lập ⇒ đáp án <b>C</b>.`);
+  F[8] = [R`$$P(o_t\mid o_{1:t-1})=\sum_{j}P(q_t=j\mid o_{1:t-1})\,b_j(o_t)$$`, HMM + R` $P(q_t\mid o_{1:t-1})$ phụ thuộc toàn bộ $o_{1:t-1}$.`, KT];
+  S[8] = st(R`Giả định Markov chỉ áp lên chuỗi ẩn $q_t$.`, R`Lề hóa $q_t$ (công thức trên) ⇒ $o_t$ phụ thuộc mọi $o_1..o_{t-1}$.`, R`⇒ $(o_t)$ không phải Markov bậc 1: đáp án <b>C</b>.`);
+  F[9] = [R`Bakis (trái→phải): $a_{ij}=0$ nếu $j\lt i$. $A$: thứ tự + thời lượng; $B$: phổ âm thanh (MFCC) mỗi trạng thái.`, HMM, KT];
+  S[9] = st(R`Phổ âm thanh nằm ở $B$ ⇒ loại A.`, R`$A$ quyết định đi tiếp hay ở lại (thời lượng) và cấm nhảy ngược.`, R`⇒ đáp án <b>B</b>.`);
+  F[10] = [R`$$\#\text{tự do}=(N-1)+N(N-1)+N(M-1)$$$$=N^2+NM-N-1$$`, R`$N$: số trạng thái; $M$: số ký hiệu; mỗi hàng của $\pi,A,B$ tổng bằng 1 nên mất 1 bậc tự do.`];
+  S[10] = st(R`$\pi$: $N-1=4$.`, R`$A$: $N(N-1)=5\cdot4=20$.`, R`$B$: $N(M-1)=5\cdot2=10$.`, R`Tổng $=4+20+10=34$ ⇒ đáp án <b>A</b>.`);
+  F[11] = [R`$$\sum_{i=1}^N\alpha_t(i)\beta_t(i)=P(O\mid\lambda)\quad\forall t=1..T$$`, R`$\alpha_t(i)=P(o_{1:t},q_t=i)$; $\beta_t(i)=P(o_{t+1:T}\mid q_t=i)$.`];
+  S[11] = st(R`$\alpha_2(i)\beta_2(i)=P(o_{1:2},q_2=i)P(o_{3:10}\mid q_2=i)=P(O,q_2=i)$.`, R`Cộng theo $i$ ⇒ $P(O\mid\lambda)=P(o_1..o_{10}\mid\lambda)$.`, R`⇒ đáp án <b>B</b>.`);
+  F[12] = [R`$$\beta_t(i)=P(o_{t+1},\dots,o_T\mid q_t=i,\lambda),\qquad \beta_T(i)=P(\varnothing\mid q_T=i)=1$$`, R`$\beta_t$: chỉ chứa quan sát <b>sau</b> $t$; $b_i(o_T)$ đã có trong $\alpha_T(i)$.`];
+  S[12] = st(R`Tại $t=T$ không còn quan sát tương lai ⇒ xác suất sự kiện rỗng $=1$.`, R`Nếu gán $b_i(o_T)$ thì $\alpha_T\beta_T$ đếm $b_i(o_T)$ hai lần.`, R`⇒ đáp án <b>B</b>.`);
+  F[13] = [R`$$\text{quan sát mất: }\sum_k b_j(v_k)=1\Rightarrow \alpha_{t}(j)=\sum_i\alpha_{t-1}(i)a_{ij};\quad \alpha_4(j)=\Big[\sum_i\alpha_3(i)a_{ij}\Big]b_j(o_4)$$`, HMM];
+  S[13] = st(R`Lề hóa ký hiệu bị mất ở từng bước ⇔ đặt $b_j(\cdot)=1$.`, R`Vẫn có 2 bước chuyển trạng thái ⇒ $\alpha_3=\alpha_1AA$.`, R`Bước 4: nhân $A$ rồi nhân $b_j(o_4)$ ⇒ đáp án <b>A</b>.`);
+  F[14] = [R`$$\alpha_1(i)=\pi_ib_i(o_1),\quad \alpha_{t+1}(j)=\Big[\sum_i\alpha_t(i)a_{ij}\Big]b_j(o_{t+1}),\quad P(O\mid\lambda)=\sum_i\alpha_T(i)$$`, HMM];
+  F[15] = [R`$$\text{quan sát khuyết }(?):\ b_j(?)=1;\quad \alpha_1(i)=\pi_i,\quad \alpha_2(j)=\Big[\sum_i\alpha_1(i)a_{ij}\Big]b_j(o_2)$$`, HMM];
+  F[16] = F[15].slice(); F[16][0] = R`$$b_j(?)=1:\ \alpha_t(j)=\sum_i\alpha_{t-1}(i)a_{ij};\quad \alpha_{t+1}(j)=\Big[\sum_i\alpha_t(i)a_{ij}\Big]b_j(o_{t+1});\quad P=\sum_i\alpha_T(i)$$`;
+  F[17] = [R`$$\beta_T(i)=1,\ \beta_t(i)=\sum_ja_{ij}b_j(o_{t+1})\beta_{t+1}(j),\quad \gamma_t(i)=\frac{\alpha_t(i)\beta_t(i)}{P(O\mid\lambda)}$$`, HMM];
+  F[18] = [R`$$\delta_t(j)=\max_i[\delta_{t-1}(i)a_{ij}]b_j(o_t)\ \Rightarrow\ O(TN^2)\text{ thời gian};\quad \psi_t(j)\text{ lưu }T\times N\Rightarrow O(TN)\text{ bộ nhớ}$$`, R`$\psi_t(j)$: con trỏ ngược; $\delta$ chỉ cần giữ 2 cột ($O(N)$).`];
+  S[18] = st(R`Mỗi bước: $N$ trạng thái đích × $N$ nguồn ⇒ $N^2$; $T$ bước ⇒ $O(TN^2)$.`, R`Truy vết cần toàn bộ bảng $\psi$ kích thước $T\times N$ ⇒ $O(TN)$.`, R`⇒ đáp án <b>C</b>.`);
+  F[19] = [R`Bellman: $\delta_t(j)=\max_i[\delta_{t-1}(i)a_{ij}]\,b_j(o_t)$ — đường tối ưu tới $(t,j)$ chứa đường tối ưu tới $(t-1,i^*)$.`, R`$\delta_t(j)$: xác suất đường tốt nhất kết thúc ở $j$ tại $t$.`, KT];
+  S[19] = st(R`Tính Markov bậc 1 ⇒ tương lai sau $(t,j)$ không phụ thuộc cách đi tới $(t,j)$.`, R`⇒ mỗi ô chỉ cần giữ đường tốt nhất (nguyên lý tối ưu Bellman).`, R`⇒ đáp án <b>B</b>.`);
+  F[20] = [R`$$\tilde\delta_t(j)=\max_i[\tilde\delta_{t-1}(i)+\log a_{ij}]+\log b_j(o_t),\qquad \log0=-\infty$$`, R`$\tilde\delta=\log\delta$; $-\infty+x=-\infty$, $\max(-\infty,x)=x$.`];
+  S[20] = st(R`$\log 0=-\infty$ đúng về toán.`, R`$-\infty$ cộng gì cũng $-\infty$, không bao giờ thắng phép max ⇒ cấm chuyển chính xác.`, R`Số hữu hạn (D) làm rò xác suất; 0 nghĩa là xác suất 1 ⇒ đáp án <b>C</b>.`);
+  F[21] = [R`$$\hat q_t=\arg\max_i\gamma_t(i)\ \text{(từng } t\text{)}\quad\text{vs}\quad Q^*=\arg\max_QP(Q\mid O,\lambda)$$`, R`$\gamma_t(i)$: posterior tại $t$; posterior decoding không kiểm tra $a_{\hat q_t\hat q_{t+1}}$.`, KT];
+  S[21] = st(R`Posterior chọn từng vị trí độc lập.`, R`Hai lựa chọn liên tiếp có thể có $a_{\hat q_t\hat q_{t+1}}=0$ ⇒ $P(O,Q)=0$.`, R`⇒ đáp án <b>B</b>.`);
+  F[22] = [R`Posterior: sum-product, tối thiểu lỗi Hamming kỳ vọng. Viterbi: max-product, tối đa $P(Q\mid O)$ toàn chuỗi (0–1 loss).`, R`Sum: cộng mọi đường; max: chỉ đường tốt nhất.`, KT];
+  S[22] = st(R`Tổng nhiều đường vừa phải có thể thắng một đường đơn lẻ tốt nhất ⇒ hai cách khác nhau dù mọi $a_{ij}\gt0$ ⇒ loại A.`, R`Viterbi không tối thiểu Hamming (loại B); Viterbi có xác suất chung lớn nhất (loại D).`, R`⇒ đáp án <b>C</b>.`);
+  F[23] = [R`$$\delta_1(i)=\pi_ib_i(o_1),\ \delta_t(j)=\max_i[\delta_{t-1}(i)a_{ij}]b_j(o_t),\ P^*=\max_i\delta_T(i),\ P(Q^*\mid O)=\frac{P^*}{P(O\mid\lambda)}$$`, HMM + R` $\psi_t(j)$: con trỏ ngược.`];
+  F[24] = [R`$$\delta_t(j)=\max_i[\delta_{t-1}(i)a_{ij}]\,b_j(o_t),\quad \psi_t(j)=\arg\max_i[\delta_{t-1}(i)a_{ij}],\quad q^*_{t}=\psi_{t+1}(q^*_{t+1})$$`, HMM];
+  F[25] = [R`$$\tilde\delta_1(i)=\log\pi_i+\log b_i(o_1),\quad \tilde\delta_t(j)=\max_i[\tilde\delta_{t-1}(i)+\log a_{ij}]+\log b_j(o_t)$$`, R`$\tilde\delta=\ln\delta$; nhân → cộng; max giữ nguyên vì log đồng biến.`];
+  F[26] = [R`$$\alpha_2(j)=\Big[\sum_i\alpha_1(i)a_{ij}\Big]b_j(o_2),\ \beta_1(i)=\sum_ja_{ij}b_j(o_2),\ \gamma_t(i)=\frac{\alpha_t(i)\beta_t(i)}{P(O)},\ P(O,Q)=\pi_{q_1}b_{q_1}(o_1)a_{q_1q_2}b_{q_2}(o_2)$$`, HMM];
+  F[27] = [R`$$\ell(\lambda^{(r+1)})\ge\ell(\lambda^{(r)}),\qquad \ell(\lambda)=\log P(O\mid\lambda)$$`, R`$\lambda^{(r)}$: tham số sau vòng $r$; EM đơn điệu, hội tụ tới điểm dừng.`];
+  S[27] = st(R`EM chỉ bảo đảm likelihood không giảm mỗi vòng.`, R`$\ell$ không lõm ⇒ có nhiều cực đại địa phương ⇒ phụ thuộc khởi tạo (loại A, C, D).`, R`⇒ đáp án <b>B</b>.`);
+  F[28] = [R`$$\hat a_{ij}=\frac{\sum_t\xi_t(i,j)}{\sum_t\gamma_t(i)},\qquad \xi_t(i,j)=\frac{\alpha_t(i)a_{ij}b_j(o_{t+1})\beta_{t+1}(j)}{P(O\mid\lambda)}\propto a_{ij}$$`, HMM];
+  S[28] = st(R`$a^{(0)}_{23}=0$ ⇒ $\xi_t(2,3)=0$ mọi $t$.`, R`⇒ tử số của $\hat a_{23}$ bằng 0 ⇒ $a^{(1)}_{23}=0$; lặp lại mãi.`, R`⇒ $a^{(50)}_{23}=0$: đáp án <b>C</b>.`);
+  F[29] = [R`$$\hat a_{ij}\propto\sum_t\xi_t(i,j),\quad \xi_t(i,j)\propto a_{ij}\ \Rightarrow\ a_{ij}=0\text{ giữ nguyên }0$$`, R`$A^{(0)}=I_3$: $a_{ii}=1$, $a_{ij}=0$ ($i\ne j$).`];
+  S[29] = st(R`Mọi $a_{ij}$ với $i\ne j$ bằng 0 ⇒ $\xi_t(i,j)=0$ ⇒ giữ 0 mãi (câu trước).`, R`Hàng chuẩn hóa ⇒ $a_{ii}=1$ ⇒ $A$ vẫn là $I_3$.`, R`⇒ đáp án <b>B</b>.`);
+  F[30] = [R`Khởi tạo đều $\pi_i=\frac1N,\ a_{ij}=\frac1N,\ b_j(k)=\frac1M$ ⇒ mọi trạng thái đối xứng ⇒ $\gamma_t(i)=\frac1N$ ⇒ cập nhật giống hệt nhau.`, HMM, KT];
+  S[30] = st(R`Các trạng thái không phân biệt được ⇒ posterior bằng nhau.`, R`Bước M cho tham số mới vẫn đối xứng ⇒ điểm bất động.`, R`⇒ đáp án <b>B</b>.`);
+  F[31] = [R`$$\hat a_{ij}=\frac{\sum_{t=1}^{T-1}\xi_t(i,j)}{\sum_{t=1}^{T-1}\gamma_t(i)},\qquad \hat b_j(k)=\frac{\sum_{t:o_t=k}\gamma_t(j)}{\sum_{t=1}^{T}\gamma_t(j)}$$`, R`$\sum_{t=1}^{T-1}\gamma_t(i)$: số lần kỳ vọng rời $i$; $\sum_{t=1}^{T}\gamma_t(j)$: số lần kỳ vọng ở $j$.`];
+  S[31] = st(R`$\xi_t$ chỉ có tới $T-1$ (cần $t+1$).`, R`Nếu mẫu số tới $T$: mẫu số lớn hơn tổng tử số ⇒ $\sum_j\hat a_{ij}\lt1$.`, R`⇒ đáp án <b>B</b>.`);
+  F[32] = [R`Viterbi training: $Q^*=\arg\max_QP(O,Q\mid\lambda)$ rồi đếm cứng; Baum–Welch: đếm mềm $\gamma,\xi$ cực đại $P(O\mid\lambda)$.`, HMM, KT];
+  S[32] = st(R`Viterbi training gán mỗi $t$ đúng 1 trạng thái (đếm 0/1).`, R`BW chia xác suất theo $\gamma,\xi$ (đếm mềm).`, R`⇒ đáp án <b>A</b>.`);
+  F[33] = [R`$$\hat\pi_i=\frac1R\sum_r\gamma^{(r)}_1(i),\quad \hat a_{ij}=\frac{\sum_r\sum_{t=1}^{T_r-1}\xi^{(r)}_t(i,j)}{\sum_r\sum_{t=1}^{T_r-1}\gamma^{(r)}_t(i)}$$`, R`$R$: số chuỗi; $(r)$: chỉ số chuỗi; $T_r$: độ dài chuỗi $r$.`];
+  S[33] = st(R`Nối chuỗi tạo chuyển giả ở ranh giới ⇒ loại A.`, R`Đúng: E-step riêng từng chuỗi, cộng số đếm kỳ vọng, rồi chuẩn hóa (công thức trên).`, R`⇒ đáp án <b>B</b>.`);
+  F[34] = [R`$$\xi_t(i,j)=\frac{\alpha_t(i)a_{ij}b_j(o_{t+1})\beta_{t+1}(j)}{P(O)},\ \gamma_t(i)=\sum_j\xi_t(i,j),\ \hat a_{ij}=\frac{\sum_{t=1}^{T-1}\xi_t(i,j)}{\sum_{t=1}^{T-1}\gamma_t(i)},\ \hat b_j(k)=\frac{\sum_{o_t=k}\gamma_t(j)}{\sum_{t=1}^T\gamma_t(j)}$$`, HMM];
+  F[35] = [R`$$\hat\pi_i=\gamma_1(i),\quad \hat a_{ij}=\frac{\sum_{t=1}^{T-1}\xi_t(i,j)}{\sum_{t=1}^{T-1}\gamma_t(i)},\quad \hat b_j(k)=\frac{\sum_{t:o_t=k}\gamma_t(j)}{\sum_{t=1}^{T}\gamma_t(j)}$$`, R`$\gamma,\xi$: kết quả bước E; $T$: độ dài chuỗi.`];
+  F[36] = [R`$$c_t=\frac{1}{\sum_j\tilde\alpha_t(j)},\quad \prod_{t=1}^Tc_t=\frac{1}{P(O\mid\lambda)}\ \Rightarrow\ \log P(O\mid\lambda)=-\sum_t\log c_t$$`, R`$c_t$: hệ số scaling tại $t$; $\hat\alpha_t$: $\alpha$ đã chuẩn hóa (tổng = 1).`];
+  S[36] = st(R`$\sum_j\hat\alpha_T(j)=1$ và $\hat\alpha_T=\big(\prod_tc_t\big)\alpha_T$.`, R`⇒ $\prod_tc_t\cdot P(O\mid\lambda)=1$.`, R`Lấy log: $\log P=-\sum_t\log c_t$ ⇒ đáp án <b>B</b>.`);
+  F[37] = [R`$$\hat\alpha_t=C_t\alpha_t,\ C_t=\prod_{s\le t}c_s;\quad \hat\beta_t=D_t\beta_t,\ D_t=\prod_{s\ge t}c_s;\quad C_tD_t=\frac{c_t}{P(O\mid\lambda)}$$`, R`$c_t$: hệ số scaling; $\hat\alpha,\hat\beta$: biến đã scale.`];
+  S[37] = st(R`$\hat\alpha_t(i)\hat\beta_t(i)=C_tD_t\alpha_t(i)\beta_t(i)=c_t\frac{\alpha_t(i)\beta_t(i)}{P}=c_t\gamma_t(i)$.`, R`⇒ $\gamma_t(i)=\hat\alpha_t(i)\hat\beta_t(i)/c_t$.`, R`⇒ đáp án <b>C</b>.`);
+  F[38] = [R`$$\gamma_t(i)=\frac{\alpha_t(i)\beta_t(i)}{P(O\mid\lambda)},\qquad P(O\mid\lambda)=\sum_j\alpha_T(j)$$`, R`Underflow: $\alpha_T(j)\to0.0$ trong số thực máy tính.`];
+  S[38] = st(R`$\alpha_T(j)=0$ mọi $j$ ⇒ $P(O\mid\lambda)=0$.`, R`$\alpha_t\beta_t$ cũng underflow ⇒ $\gamma=0/0=$ NaN; $\xi$ tương tự.`, R`Tham số mới NaN ⇒ đáp án <b>A</b>.`);
+  F[39] = [R`$$\tilde\delta_t(j)=\max_i[\tilde\delta_{t-1}(i)+\log a_{ij}]+\log\mathcal N(o_t;\mu_j,\sigma_j^2)$$`, R`$\mathcal N$: mật độ Gauss phát xạ; $\log a_{ij}$ ($i\ne j$) rất âm ⇒ phạt việc đổi trạng thái.`, KT];
+  S[39] = st(R`Phân lớp từng khung chỉ dùng $b_j(o_t)$ ⇒ nhiễu đơn lẻ gây lỗi.`, R`Viterbi cộng thêm $\log a_{ij}$ ⇒ đổi trạng thái chỉ khi bằng chứng đủ mạnh (tính bền theo thời gian).`, R`⇒ đáp án <b>B</b>.`);
+  F[40] = [R`$$\text{CRF: }P(Q\mid O)=\frac{1}{Z(O)}$$$$\times\exp\Big(\sum_t\sum_kw_kf_k(q_{t-1},q_t,O,t)\Big)$$`, R`$f_k$: đặc trưng tùy ý trên toàn chuỗi $O$; $w_k$: trọng số; $Z(O)$: hàm phân hoạch.`];
+  S[40] = st(R`HMM mô hình sinh $P(O,Q)$ ⇒ cần giả định $o_t$ chỉ phụ thuộc $q_t$.`, R`CRF mô hình $P(Q\mid O)$ trực tiếp ⇒ $f_k$ được nhìn cả chuỗi $O$, đặc trưng chồng lấn.`, R`⇒ đáp án <b>C</b>.`);
+  F[41] = [R`$$P(d)=a_{ii}^{\,d-1}(1-a_{ii}),\qquad E[d]=\frac{1}{1-a_{ii}}$$`, R`$d$: số bước liên tiếp ở trạng thái $i$; $a_{ii}$: xác suất tự chuyển (khuyên).`];
+  S[41] = st(R`Ở lại $d-1$ lần (xác suất $a_{ii}^{d-1}$) rồi rời đi ($1-a_{ii}$).`, R`Đó là phân phối hình học, trung bình $1/(1-a_{ii})$.`, R`⇒ đáp án <b>C</b>.`);
+  F[42] = [R`$$\mathrm{LSE}(x_1..x_n)=m+\log\sum_ie^{x_i-m},\ m=\max x_i;\quad \log P=-\sum_t\log c_t;\quad E[d]=\frac{1}{1-a_{ii}}$$`, R`$c_t$: hệ số scaling; $a_{ii}$: xác suất tự chuyển.`];
+  F[43] = [R`$$\tilde\alpha_t(j)=\Big[\sum_i\hat\alpha_{t-1}(i)a_{ij}\Big]b_j(o_t),\quad c_t=\frac{1}{\sum_j\tilde\alpha_t(j)},\quad \hat\alpha_t=c_t\tilde\alpha_t,\quad \log P=-\sum_t\log c_t$$`, HMM + R` $\tilde\alpha$: chưa chuẩn hóa; $\hat\alpha$: đã chuẩn hóa.`];
+  let k = 0;
+  for (const s of window.QUIZ.sections) for (const it of s.items) {
+    k++;
+    if (F[k]) it.f = F[k];
+    if (S[k]) { if (it.t === 'mcq') it.exp = S[k] + (it.exp ? '<div class="note"><b>Ghi chú:</b> ' + it.exp + '</div>' : ''); else it.sol = S[k]; }
+  }
+})();

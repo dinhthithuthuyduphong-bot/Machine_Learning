@@ -71,6 +71,7 @@ Mở `OnTap/index.html` bằng trình duyệt (cần Internet để tải KaTeX 
 * `thay_lan.html` – Trắc nghiệm & tự luận: chuỗi Markov, HMM (Forward/Backward/Viterbi/Baum–Welch), ứng dụng POS, MLE, MLP, tối ưu, CNN.
 * `de_thi_thu.html` – Đề thi thử 6101 dạng tương tác.
 * `thay_khuong.html` – Trắc nghiệm & tự luận HMM theo slide HMM-1, HMM-2 của thầy Khương (thư mục `Thầy_Khương/`), mỗi câu ghi nguồn.
+* `to_a4.html` – Bản mẫu 2 tờ A4 viết tay (4 mặt, đúng khổ A4, chữ cỡ thật) tổng hợp kiến thức cốt lõi để chép mang vào phòng thi; in được (Ctrl+P).
 * `thi_thu.html` – Thi thử bấm giờ 90 phút cho đề 6101 và 6102: nộp bài để xem điểm theo phần, câu sai và lời giải từng bước (ảnh đề 6102 ở `Exam/De_6102/`).
 * `on_thi_hk252.html` – Bài luyện theo đề cương ôn thi HK252: SVM, Logistic & Precision/Recall, Naive Bayes, K-Means, KNN.
 

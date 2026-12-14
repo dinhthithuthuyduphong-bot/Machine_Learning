@@ -16,19 +16,22 @@
   :root{--paper:#fffef8;--ink:#1f3a93;--ink2:#b42318;--ink3:#0f6b3a;--rule:#dbe4f3}
   .sheets{display:flex;flex-direction:column;align-items:center;gap:22px;margin:18px 0 40px}
   .sheet{width:210mm;height:297mm;background:var(--paper);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.18);
-    padding:9mm 8mm 8mm 10mm;box-sizing:border-box;position:relative;overflow:hidden;
-    font-family:'Patrick Hand','Segoe Print','Comic Sans MS',cursive;font-size:4.55mm;line-height:1.28}
-  .sheet .lab{position:absolute;top:2.2mm;right:8mm;font-size:3.4mm;color:#8a94a6}
-  .cols{height:100%;column-count:2;column-gap:7mm;column-rule:1px dashed var(--rule);column-fill:auto}
+    padding:7mm 6mm 6mm 7mm;box-sizing:border-box;position:relative;overflow:hidden;
+    font-family:'Patrick Hand','Segoe Print','Comic Sans MS',cursive;font-size:4.05mm;line-height:1.22}
+  .sheet .lab{position:absolute;top:1.5mm;right:8mm;font-size:3.4mm;color:#8a94a6}
+  .cols{height:100%;column-count:2;column-gap:5mm;column-rule:1px dashed var(--rule);column-fill:auto}
   .sheet h3{font-size:1.12em;color:var(--ink2);margin:.35em 0 .1em;line-height:1.15;break-after:avoid;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
   .sheet h3:first-child{margin-top:0}
   .sheet p{margin:.12em 0}
-  .sheet .b{break-inside:avoid}
+  .sheet .b{break-inside:auto}
+  .sheet p,.sheet li,.sheet table,.sheet .kbox{break-inside:avoid}
   .sheet ul{margin:.1em 0;padding-left:1.05em}
   .sheet li{margin:.05em 0}
   .sheet .t{color:var(--ink2)}             /* bẫy */
   .sheet .g{color:var(--ink3)}             /* mẹo / kết luận */
   .sheet .d{color:#7a5af8;font-size:.85em} /* ◇ ngoài slide */
+  .sheet .k{color:#8a4b08;font-size:.92em}  /* ký hiệu */
+  .sheet .kbox{border:1.5px solid #8a4b08;border-radius:3mm;padding:1mm 2mm;color:#8a4b08;font-size:.92em;margin-bottom:1.5mm}
   .sheet .katex{font-size:1em;color:inherit}
   .sheet .katex-display{margin:.15em 0}
   .sheet .katex-display>.katex{font-size:1em}
@@ -65,8 +68,8 @@
 <main class="wrap">
   <div class="hero no-print">
     <h1>2 tờ A4 viết tay – bản mẫu để chép <span class="tag exam">4 mặt</span></h1>
-    <p class="legend-a4">Mỗi trang dưới đây đúng khổ A4 (210×297 mm), chữ cỡ ~4.5 mm như viết tay thật. Chép theo thứ tự: <b>Tờ 1</b> = học máy cổ điển + mạng nơ-ron/CNN, <b>Tờ 2</b> = Markov + HMM + bẫy đề thi.
-    Màu: <span style="color:#1f3a93">xanh</span> = kiến thức, <span style="color:#b42318">đỏ</span> = tiêu đề / bẫy hay gặp, <span style="color:#0f6b3a">xanh lá</span> = mẹo làm nhanh, <span style="color:#7a5af8">◇</span> = không có trong slide của repo (lấy theo đề cương HK252 / đề thi thử).
+    <p class="legend-a4">Mỗi trang dưới đây đúng khổ A4 (210×297 mm), chữ cỡ ~4 mm như viết tay thật; mỗi công thức có ghi “tính gì” và dòng KH: giải thích ký hiệu. Chép theo thứ tự: <b>Tờ 1</b> = học máy cổ điển + mạng nơ-ron/CNN, <b>Tờ 2</b> = Markov + HMM + bẫy đề thi.
+    Màu: <span style="color:#1f3a93">xanh</span> = kiến thức, <span style="color:#b42318">đỏ</span> = tiêu đề / bẫy hay gặp, <span style="color:#0f6b3a">xanh lá</span> = mẹo làm nhanh, <span style="color:#8a4b08">nâu (KH:)</span> = giải thích ký hiệu, <span style="color:#7a5af8">◇</span> = không có trong slide của repo (lấy theo đề cương HK252 / đề thi thử).
     Muốn in: Ctrl+P → khổ A4, lề "Không".</p>
   </div>
 
@@ -75,169 +78,193 @@
 <!-- ===================== TỜ 1 – MẶT TRƯỚC ===================== -->
 <section class="sheet"><span class="lab">Tờ 1 · mặt trước</span><div class="cols">
 
+<div class="b kbox"><b>KÝ HIỆU CHUNG (tờ 1):</b> $m$ số mẫu · $n$ số đặc trưng · $(x^{(i)},y^{(i)})$ mẫu thứ $i$ · $x_j$ đặc trưng thứ $j$ ($x_0=1$) · $\theta$ / $w$ tham số (trọng số) · $h$ giá trị dự đoán · $J$ hàm chi phí (TB trên $m$ mẫu), $L$ mất mát 1 mẫu · $\alpha$, $\eta$ tốc độ học · $\lambda$ hệ số regularization · $\sigma$ hàm sigmoid · $\log$ = ln.</div>
+
 <h3>1. Chuẩn hóa · Hồi quy tuyến tính</h3>
-<div class="b"><p>$x'=\dfrac{x-\mu}{s}$, $s=\max-\min$ (hoặc $\sigma$). Không chuẩn hóa $x_0=1$.</p>
-<p>$h_\theta=\theta^Tx$; $J=\dfrac1{2m}\sum(h-y)^2+\dfrac{\lambda}{2m}\sum_{j\ge1}\theta_j^2$</p>
-<p>GD: $\theta_j:=\theta_j-\dfrac{\alpha}{m}\sum(h-y)x_j\ \big(-\dfrac{\alpha\lambda}{m}\theta_j,\ j\ge1\big)$</p>
-<p>Normal eq: $\theta=(X^TX+\lambda L)^{-1}X^Ty$, $L=\mathrm{diag}(0,1..1)$</p>
-<p class="g">1 tham số, $J=\dfrac12\sum(\theta x-y)^2+\dfrac\lambda2\theta^2$ ⇒ $\theta^*=\dfrac{\sum xy}{\sum x^2+\lambda}$</p>
-<p>$\alpha$ lớn ⇒ $J$ tăng/dao động; $\alpha$ nhỏ ⇒ chậm.</p></div>
+<div class="b"><p><b>Chuẩn hóa đặc trưng:</b> $x'=\dfrac{x-\mu}{s}$</p>
+<p class="k">KH: $\mu$ trung bình của cột; $s=\max-\min$ (hoặc độ lệch chuẩn). Không chuẩn hóa $x_0=1$.</p>
+<p><b>Dự đoán:</b> $h_\theta(x)=\theta^Tx=\theta_0+\theta_1x_1+\dots+\theta_nx_n$</p>
+<p><b>Chi phí:</b> $J=\dfrac1{2m}\sum_i(h^{(i)}-y^{(i)})^2+\dfrac{\lambda}{2m}\sum_{j\ge1}\theta_j^2$ ($\theta_0$ không bị phạt)</p>
+<p><b>Một bước GD:</b> $\theta_j:=\theta_j-\dfrac{\alpha}{m}\sum_i(h^{(i)}-y^{(i)})x_j^{(i)}-\dfrac{\alpha\lambda}{m}\theta_j$ ($j\ge1$; cập nhật đồng thời mọi $j$)</p>
+<p><b>Nghiệm đóng (normal eq):</b> $\theta=(X^TX+\lambda L)^{-1}X^Ty$</p>
+<p class="k">KH: $X$ ma trận $m\times(n+1)$ (cột đầu toàn 1); $y$ vectơ nhãn; $L=\mathrm{diag}(0,1,\dots,1)$.</p>
+<p class="g">1 tham số không bias: $J=\dfrac12\sum(\theta x-y)^2+\dfrac\lambda2\theta^2$ ⇒ $\theta^*=\dfrac{\sum xy}{\sum x^2+\lambda}$</p>
+<p>$\alpha$ lớn ⇒ $J$ tăng/dao động; $\alpha$ nhỏ ⇒ hội tụ chậm.</p></div>
 
-<h3>2. Logistic</h3>
-<div class="b"><p>$h=\sigma(z)=\dfrac{1}{1+e^{-z}}$, $z=\theta^Tx$; $\sigma'=\sigma(1-\sigma)\le\dfrac14$</p>
-<p>$J=-\dfrac1m\sum[y\log h+(1-y)\log(1-h)]$</p>
-<p>$\dfrac{\partial J}{\partial\theta_j}=\dfrac1m\sum(h-y)x_j$ &nbsp; (giống tuyến tính)</p>
-<p>logit $z=\log\dfrac{p}{1-p}$; odds $=\dfrac{h}{1-h}=e^z$</p>
-<p class="g">$x_j$ tăng $\Delta$ ⇒ odds × $e^{\theta_j\Delta}$ (odds ratio) — nhân, không cộng!</p>
-<p>CE: $\dfrac{\partial L}{\partial z}=\sigma-y$ (không có $\sigma'$ ⇒ không tắt).</p>
-<p class="t">MSE+sigmoid: $\dfrac{\partial L}{\partial z}=(\sigma-y)\sigma(1-\sigma)\to0$ khi bão hòa ⇒ vanishing gradient, $J$ không lồi.</p>
-<p>L2: $w\leftarrow(1-\eta\lambda)w-\eta\nabla J$ (weight decay).</p></div>
+<h3>2. Hồi quy Logistic</h3>
+<div class="b"><p><b>XS lớp 1:</b> $h=\sigma(z)=\dfrac{1}{1+e^{-z}}$, $z=\theta^Tx$ (logit)</p>
+<p><b>Đạo hàm sigmoid:</b> $\sigma'(z)=\sigma(1-\sigma)\le\dfrac14$ (max tại $z=0$)</p>
+<p><b>Chi phí CE:</b> $J=-\dfrac1m\sum_i[y\log h+(1-y)\log(1-h)]$</p>
+<p><b>Gradient:</b> $\dfrac{\partial J}{\partial\theta_j}=\dfrac1m\sum_i(h^{(i)}-y^{(i)})x_j^{(i)}$ (giống tuyến tính)</p>
+<p><b>Odds</b> (tỉ số cơ hội) $=\dfrac{h}{1-h}=e^z$; <b>logit</b> $z=\log\dfrac{p}{1-p}$</p>
+<p class="g"><b>Odds ratio:</b> $x_j$ tăng $\Delta$ ⇒ odds × $e^{\theta_j\Delta}$ — nhân, không cộng!</p>
+<p><b>Gradient theo $z$ (1 mẫu):</b> CE: $\dfrac{\partial L}{\partial z}=\sigma-y$</p>
+<p class="t">MSE $L=\frac12(\sigma-y)^2$: $\dfrac{\partial L}{\partial z}=(\sigma-y)\sigma(1-\sigma)\to0$ khi $|z|$ lớn ⇒ vanishing, $J$ không lồi.</p>
+<p><b>L2 (weight decay):</b> $w\leftarrow(1-\eta\lambda)w-\eta\nabla J$</p></div>
 
-<h3>3. Đánh giá <span class="d">◇</span></h3>
-<div class="b"><p>$P=\dfrac{TP}{TP+FP}$ · $R=\dfrac{TP}{TP+FN}$ · $F_1=\dfrac{2PR}{P+R}$</p>
-<p>Acc $=\dfrac{TP+TN}{\text{tất cả}}$ <span class="t">— vô nghĩa khi lớp hiếm.</span></p>
-<p>Tăng ngưỡng $t$ ⇒ ít đoán dương ⇒ $R$↓, $P$ thường ↑. Giảm $t$ ⇒ $R$↑.</p>
-<p class="t">$F_1$ là TB điều hòa, không phải TB cộng.</p></div>
+<h3>3. Đánh giá phân loại <span class="d">◇</span></h3>
+<div class="b"><p class="k">KH: $TP$ đoán dương–đúng; $FP$ đoán dương–thật âm; $FN$ đoán âm–thật dương; $TN$ đoán âm–đúng.</p>
+<p><b>Precision</b> (đoán dương thì đúng bao nhiêu) $P=\dfrac{TP}{TP+FP}$</p>
+<p><b>Recall</b> (dương thật bắt được bao nhiêu) $R=\dfrac{TP}{TP+FN}$</p>
+<p>$F_1=\dfrac{2PR}{P+R}$ (TB điều hòa) · Accuracy $=\dfrac{TP+TN}{\text{tổng}}$ <span class="t">— vô nghĩa khi lớp hiếm.</span></p>
+<p>Tăng ngưỡng $t$ ⇒ ít đoán dương ⇒ $R$↓, $P$ thường ↑. Giảm $t$ ⇒ $R$↑.</p></div>
 
 <h3>4. Bias – Variance</h3>
-<div class="b"><table><tr><th></th><th>High bias</th><th>High variance</th></tr>
-<tr><td>Lỗi</td><td>$J_{tr}\approx J_{cv}$ cùng cao</td><td>$J_{tr}\ll J_{cv}$</td></tr>
-<tr><td>Sửa</td><td>+ đặc trưng, đa thức, giảm $\lambda$</td><td>+ dữ liệu, tăng $\lambda$, bớt đặc trưng</td></tr></table>
+<div class="b"><p class="k">KH: $J_{tr}$ sai số tập huấn luyện; $J_{cv}$ sai số tập kiểm định.</p>
+<table><tr><th></th><th>High bias (underfit)</th><th>High variance (overfit)</th></tr>
+<tr><td>Dấu hiệu</td><td>$J_{tr}\approx J_{cv}$, cùng cao</td><td>$J_{tr}\ll J_{cv}$ (khe hở lớn)</td></tr>
+<tr><td>Sửa</td><td>+ đặc trưng / đa thức, giảm $\lambda$</td><td>+ dữ liệu, tăng $\lambda$, bớt đặc trưng</td></tr></table>
 <p>$\lambda$ quá lớn ⇒ underfit. Learning curve sát nhau ở mức cao ⇒ thêm dữ liệu vô ích.</p></div>
 
 <h3>5. Cây quyết định</h3>
-<div class="b"><p>$H=-\sum p_j\log_2p_j$; Gini $=1-\sum p_j^2$; nút thuần $=0$; 50/50 ⇒ $H=1$, Gini $=0.5$.</p>
-<p>Gain $=H(T)-\sum_v\dfrac{|T_v|}{|T|}H(T_v)$ → chọn Gain lớn nhất.</p>
-<p>GainRatio $=$ Gain / SplitInfo (C4.5). Tỉa trước / tỉa sau.</p></div>
+<div class="b"><p class="k">KH: $p_j$ tỉ lệ mẫu lớp $j$ trong nút; $T$ tập mẫu ở nút; $T_v$ tập con có giá trị $v$ của thuộc tính $a$; $|\cdot|$ số mẫu.</p>
+<p><b>Entropy</b> (độ vẩn đục) $H=-\sum_jp_j\log_2p_j$ · <b>Gini</b> $=1-\sum_jp_j^2$</p>
+<p>Nút thuần ⇒ 0; 50/50 ⇒ $H=1$, Gini $=0.5$.</p>
+<p><b>Information gain:</b> $\text{Gain}(T,a)=H(T)-\sum_v\dfrac{|T_v|}{|T|}H(T_v)$ → chọn lớn nhất</p>
+<p><b>GainRatio</b> $=\dfrac{\text{Gain}}{\text{SplitInfo}}$, SplitInfo $=-\sum_v\dfrac{|T_v|}{|T|}\log_2\dfrac{|T_v|}{|T|}$. Tỉa trước / tỉa sau.</p></div>
 
 <h3>6. SVM</h3>
-<div class="b"><p>$f=w^Tx+b$; lề $=\dfrac{2}{\|w\|}$; k/c điểm $=\dfrac{|f(x)|}{\|w\|}$</p>
-<p>dấu $f$ → lớp; $|f|\ge1$ ngoài lề; $|f|\lt1$ trong lề.</p>
-<p>Hard: $\min\dfrac12\|w\|^2$ s.t. $y(w^Tx+b)\ge1$</p>
-<p>Soft: $\min\dfrac12\|w\|^2+C\sum\xi_i$, $y f\ge1-\xi_i$</p>
-<p>$\xi=0$ ngoài lề · $0\lt\xi\le1$ trong lề đúng phía · $\xi\gt1$ sai.</p>
-<p>$C$ lớn ⇒ lề hẹp, ít vi phạm, overfit; $C$ nhỏ ⇒ lề rộng. $C\approx1/\lambda$.</p>
-<p>Hinge $\max(0,1-yf)$ · Logistic loss $\log(1+e^{-yf})$</p>
-<p class="g">Hinge $=0$ khi $yf\ge1$ ⇒ chỉ support vectors quyết định (thưa). Logistic luôn $\gt0$ ⇒ mọi điểm góp phần.</p>
-<p class="t">Tính hinge: điểm đúng nhưng trong lề vẫn bị phạt $1-yf$.</p>
-<p>RBF: $K=\exp(-\gamma\|x-z\|^2)$, $\gamma=\dfrac1{2\sigma^2}$</p>
-<p>Gram $K_{ij}=K(x_i,x_j)$: $n\times n$, đối xứng, PSD, chéo $=1$.</p>
+<div class="b"><p class="k">KH: $w$ vectơ pháp tuyến; $b$ hệ số tự do; $y\in\{-1,+1\}$; $\|w\|=\sqrt{\sum w_j^2}$; $\xi_i$ biến nới lỏng của mẫu $i$; $C$ hệ số phạt.</p>
+<p><b>Hàm quyết định:</b> $f(x)=w^Tx+b$, lớp $=$ dấu của $f$</p>
+<p><b>Độ rộng lề</b> $=\dfrac{2}{\|w\|}$ · <b>k/c điểm→siêu phẳng</b> $=\dfrac{|f(x)|}{\|w\|}$</p>
+<p>$|f|\ge1$ ngoài lề; $|f|\lt1$ trong lề.</p>
+<p><b>Hard:</b> $\min\dfrac12\|w\|^2$ s.t. $y_i(w^Tx_i+b)\ge1$</p>
+<p><b>Soft:</b> $\min\dfrac12\|w\|^2+C\sum_i\xi_i$ s.t. $y_if(x_i)\ge1-\xi_i$, $\xi_i\ge0$</p>
+<p>$\xi=0$ ngoài lề · $0\lt\xi\le1$ trong lề, đúng phía · $\xi\gt1$ phân loại sai.</p>
+<p>$C$ lớn ⇒ lề hẹp, overfit; $C$ nhỏ ⇒ lề rộng, underfit. $C\approx1/\lambda$.</p>
+<p><b>Hinge loss</b> (1 mẫu) $=\max(0,\ 1-y f(x))$ · <b>Logistic loss</b> $=\log(1+e^{-yf(x)})$</p>
+<p class="g">Hinge $=0$ khi $yf\ge1$ ⇒ chỉ support vectors quyết định (thưa). Logistic luôn $\gt0$.</p>
+<p class="t">Điểm đúng nhưng trong lề vẫn bị phạt $1-yf$.</p>
+<p><b>Kernel RBF</b> (độ giống 2 điểm): $K(x,z)=\exp(-\gamma\|x-z\|^2)$, $\gamma=\dfrac1{2\sigma^2}$</p>
+<p><b>Ma trận Gram</b> $K_{ij}=K(x_i,x_j)$: $n\times n$ ($n$ = số điểm), đối xứng, PSD, chéo $=1$.</p>
 <p>$\gamma\to\infty$: $K\to I$ ⇒ nhớ từng điểm, overfit. $\gamma\to0$: $K\to$ toàn 1 ⇒ underfit.</p>
-<p>Tách tuyến tính: 1D = 1 ngưỡng, 2D = đường thẳng, nD = siêu phẳng. "− + −" (1D) / XOR không tách được ⇒ kernel.</p></div>
-
-<h3>7. Naive Bayes <span class="d">◇</span></h3>
-<div class="b"><p>$P(c|x)=\dfrac{P(x|c)P(c)}{\sum_{c'}P(x|c')P(c')}$</p>
-<p>NB: $P(x|c)=\prod_iP(x_i|c)$ ⇒ $\hat c=\arg\max[\log P(c)+\sum\log P(x_i|c)]$</p>
-<p>Multinomial (văn bản): $P(w|c)=\dfrac{\text{cnt}(w,c)+1}{\sum_{w'}\text{cnt}(w',c)+|V|}$ (Laplace)</p>
-<p class="t">Đặc trưng tương quan ⇒ bằng chứng nhân nhiều lần ⇒ hậu nghiệm sát 0/1 (quá tự tin), nhãn vẫn có thể đúng.</p></div>
+<p>Tách tuyến tính: 1D = 1 ngưỡng, 2D = đường thẳng, nD = siêu phẳng. "− + −" (1D) / XOR không tách được ⇒ dùng kernel.</p></div>
 
 </div></section>
 
 <!-- ===================== TỜ 1 – MẶT SAU ===================== -->
 <section class="sheet"><span class="lab">Tờ 1 · mặt sau</span><div class="cols">
 
+<h3>7. Naive Bayes <span class="d">◇</span></h3>
+<div class="b"><p class="k">KH: $c$ lớp; $x=(x_1..x_d)$ đặc trưng; $P(c)$ tiên nghiệm; $P(x|c)$ likelihood; $P(c|x)$ hậu nghiệm.</p>
+<p><b>Bayes:</b> $P(c|x)=\dfrac{P(x|c)P(c)}{\sum_{c'}P(x|c')P(c')}$</p>
+<p><b>NB</b> (độc lập có điều kiện): $P(x|c)=\prod_iP(x_i|c)$ ⇒ $\hat c=\arg\max_c[\log P(c)+\sum_i\log P(x_i|c)]$</p>
+<p><b>Multinomial (văn bản):</b> $P(w|c)=\dfrac{\text{cnt}(w,c)+1}{\sum_{w'}\text{cnt}(w',c)+|V|}$</p>
+<p class="k">KH: $\text{cnt}(w,c)$ số lần từ $w$ xuất hiện trong lớp $c$; $|V|$ số từ trong từ vựng; $+1$ = làm trơn Laplace.</p>
+<p class="t">Đặc trưng tương quan ⇒ bằng chứng bị nhân nhiều lần ⇒ hậu nghiệm sát 0/1 (quá tự tin).</p></div>
+
+
 <h3>8. Mạng nơ-ron – lan truyền tiến</h3>
-<div class="b"><p>$a^{(1)}=x$, thêm $a_0=1$; $z^{(l+1)}=\Theta^{(l)}a^{(l)}$; $a^{(l+1)}=g(z^{(l+1)})$</p>
-<p>$\Theta^{(l)}$: $s_{l+1}\times(s_l+1)$, cột đầu = bias.</p>
-<p class="g">#tham số $=\sum_l(s_l+1)s_{l+1}$ (vd 400–25–10: 10025+260=10285)</p>
-<table><tr><th>$g$</th><th>$g'$</th></tr>
+<div class="b"><p class="k">KH: $a^{(l)}$ kích hoạt lớp $l$ ($a^{(1)}=x$); $s_l$ số nơ-ron lớp $l$ (không tính bias); $\Theta^{(l)}$ ma trận trọng số lớp $l\to l+1$, cỡ $s_{l+1}\times(s_l+1)$, cột đầu = bias; $g$ hàm kích hoạt; $L$ số lớp.</p>
+<p>$z^{(l+1)}=\Theta^{(l)}a^{(l)}$ (thêm $a_0=1$); $a^{(l+1)}=g(z^{(l+1)})$; đầu ra $h_\Theta(x)=a^{(L)}$</p>
+<p class="g"><b>Tổng số tham số</b> $=\sum_l(s_l+1)s_{l+1}$ (vd 400–25–10: 10025+260=10285)</p>
+<table><tr><th>$g(z)$</th><th>$g'(z)$</th></tr>
 <tr><td>sigmoid</td><td>$g(1-g)\le0.25$</td></tr>
 <tr><td>tanh</td><td>$1-g^2\le1$</td></tr>
 <tr><td>ReLU $\max(0,z)$</td><td>1 nếu $z\gt0$; 0 nếu $z\lt0$</td></tr></table>
 <p>Không có phi tuyến ⇒ nhiều lớp = 1 lớp tuyến tính. XOR cần lớp ẩn.</p>
-<p>AND $(-30,20,20)$, OR $(-10,20,20)$, NOT $(10,-20)$.</p></div>
+<p>Cổng (trọng số $\theta_0,\theta_1,\theta_2$): AND $(-30,20,20)$, OR $(-10,20,20)$, NOT $(10,-20)$.</p></div>
 
 <h3>9. Lan truyền ngược</h3>
-<div class="b"><p>Lớp ra (sigmoid/softmax + CE): $\delta^{(L)}=a^{(L)}-y$</p>
-<p>$\delta^{(l)}=(\Theta^{(l)})^T\delta^{(l+1)}\odot g'(z^{(l)})$ (bỏ bias)</p>
-<p>$\dfrac{\partial L}{\partial\Theta^{(l)}_{ij}}=\delta^{(l+1)}_i\,a^{(l)}_j$ &nbsp;(lớp 1: $a_j=x_j$)</p>
+<div class="b"><p class="k">KH: $\delta^{(l)}=\partial L/\partial z^{(l)}$ "lỗi" ở lớp $l$; $\odot$ nhân từng phần tử; $\Delta$ tổng gradient trên $m$ mẫu; $D$ gradient cuối cùng.</p>
+<p><b>Lỗi lớp ra</b> (sigmoid/softmax + CE): $\delta^{(L)}=a^{(L)}-y$</p>
+<p><b>Lỗi lớp ẩn:</b> $\delta^{(l)}=(\Theta^{(l)})^T\delta^{(l+1)}\odot g'(z^{(l)})$ (bỏ thành phần bias)</p>
+<p><b>Gradient trọng số:</b> $\dfrac{\partial L}{\partial\Theta^{(l)}_{ij}}=\delta^{(l+1)}_i\,a^{(l)}_j$ (lớp 1: $a_j=x_j$)</p>
 <p>$D=\dfrac1m\Delta+\dfrac\lambda m\Theta$ ($j\ne0$).</p>
 <p class="t">ReLU có $z\lt0$: $a=0$, $g'=0$ ⇒ mọi gradient vào VÀ ra nơ-ron đó $=0$.</p>
-<p class="t">$n$ lớp sigmoid: $\prod\sigma'\le0.25^n$ ($0.25^{10}\approx9.54\cdot10^{-7}$; $0.5^{10}\approx9.77\cdot10^{-4}$ là bẫy).</p>
-<p>Grad check: $\dfrac{J(\theta+\varepsilon)-J(\theta-\varepsilon)}{2\varepsilon}$, $\varepsilon\approx10^{-4}$, xong thì tắt.</p>
-<p>Khởi tạo toàn 0 ⇒ đối xứng, mọi nơ-ron ẩn giống nhau ⇒ phải ngẫu nhiên. <span class="d">◇ Xavier $\mathrm{Var}=\dfrac1{n_{in}}$, He $\dfrac2{n_{in}}$</span></p></div>
+<p class="t">Qua $n$ lớp sigmoid: $\prod\sigma'\le0.25^n$ ($0.25^{10}\approx9.54\cdot10^{-7}$; $0.5^{10}$ là bẫy).</p>
+<p><b>Grad check:</b> $\dfrac{\partial J}{\partial\theta}\approx\dfrac{J(\theta+\varepsilon)-J(\theta-\varepsilon)}{2\varepsilon}$, $\varepsilon\approx10^{-4}$, xong thì tắt.</p>
+<p>Khởi tạo toàn 0 ⇒ mọi nơ-ron ẩn giống nhau ⇒ phải ngẫu nhiên. <span class="d">◇ Xavier $\mathrm{Var}=\dfrac1{n_{in}}$, He $\dfrac2{n_{in}}$ ($n_{in}$ số đầu vào)</span></p></div>
 
 <h3>10. Softmax + cross-entropy</h3>
-<div class="b"><p>$z=Wa+b$; $p_k=\dfrac{e^{z_k}}{\sum_me^{z_m}}$; $L=-\sum y_k\log p_k=-\log p_c$</p>
-<p>$\dfrac{\partial L}{\partial z_k}=p_k-y_k$</p>
-<p>$\dfrac{\partial L}{\partial W_{kj}}=(p_k-y_k)a_j$ · $\dfrac{\partial L}{\partial b_k}=p_k-y_k$</p>
-<p>$\dfrac{\partial L}{\partial a}=W^T(p-y)$ — cộng qua MỌI $z_k$.</p>
+<div class="b"><p class="k">KH: $a$ đầu vào lớp; $W_{kj}$ trọng số từ $a_j$ tới $z_k$; $z_k$ logit lớp $k$; $p_k$ XS lớp $k$; $y$ one-hot; $c$ lớp đúng; $K$ số lớp.</p>
+<p>$z=Wa+b$ · <b>XS lớp $k$:</b> $p_k=\dfrac{e^{z_k}}{\sum_{m=1}^Ke^{z_m}}$</p>
+<p><b>Mất mát:</b> $L=-\sum_ky_k\log p_k=-\log p_c$</p>
+<p>$\dfrac{\partial L}{\partial z_k}=p_k-y_k$ · $\dfrac{\partial L}{\partial W_{kj}}=(p_k-y_k)a_j$ · $\dfrac{\partial L}{\partial b_k}=p_k-y_k$</p>
+<p><b>Gradient về lớp trước:</b> $\dfrac{\partial L}{\partial a_j}=\sum_kW_{kj}(p_k-y_k)$, tức $W^T(p-y)$ — cộng qua MỌI $z_k$.</p>
 <p class="g">Ổn định số: trừ $\max z$ trước khi lấy $e^z$.</p></div>
 
 <h3>11. Tối ưu (B8)</h3>
-<div class="b"><p>SGD mini-batch $\theta\leftarrow\theta-\eta g$. Momentum $v\leftarrow\beta v+g$.</p>
-<p>RMSProp $s\leftarrow\rho s+(1-\rho)g^2$, $\theta\leftarrow\theta-\dfrac{\eta g}{\sqrt s+\epsilon}$</p>
-<p>Adam: $m,v$ + hiệu chỉnh $\hat m=\dfrac{m}{1-\beta_1^t}$, $\hat v=\dfrac{v}{1-\beta_2^t}$; AdamW tách weight decay.</p>
+<div class="b"><p class="k">KH: $g$ gradient; $\eta$ tốc độ học; $v,s,m$ các trung bình trượt; $\beta,\rho$ hệ số trượt ($\beta\approx0.9$); $t$ số bước; $\epsilon$ số rất nhỏ.</p>
+<p><b>SGD:</b> $\theta\leftarrow\theta-\eta g$ · <b>Momentum:</b> $v\leftarrow\beta v+g$, $\theta\leftarrow\theta-\eta v$</p>
+<p><b>RMSProp:</b> $s\leftarrow\rho s+(1-\rho)g^2$, $\theta\leftarrow\theta-\dfrac{\eta g}{\sqrt s+\epsilon}$</p>
+<p><b>Adam:</b> $m\leftarrow\beta_1m+(1-\beta_1)g$, $v\leftarrow\beta_2v+(1-\beta_2)g^2$, $\hat m=\dfrac{m}{1-\beta_1^t}$, $\hat v=\dfrac{v}{1-\beta_2^t}$, $\theta\leftarrow\theta-\dfrac{\eta\hat m}{\sqrt{\hat v}+\epsilon}$. AdamW tách weight decay.</p>
 <p>Early stopping, dropout, BatchNorm, gradient clipping.</p></div>
 
 <h3>12. CNN</h3>
-<div class="b"><p>Tích chập = cross-correlation, KHÔNG lật: $Y_{ij}=\sum_{u,v}X_{i+u,j+v}K_{uv}$</p>
-<p>Kích thước ra: $M=\dfrac{N-F+2P}{S}+1$; "same" ($S=1$): $P=\dfrac{F-1}2$</p>
-<p>#tham số conv $=(F\cdot F\cdot D_{in}+1)\cdot K$ &nbsp;($K$ bộ lọc)</p>
-<p>Receptive field $L$ lớp $F\times F$, $S=1$: $1+L(F-1)$</p>
-<p class="g">3 lớp 3×3 ≡ RF 7×7 nhưng $27C^2\lt49C^2$, thêm phi tuyến.</p>
-<p>Pooling: không tham số, giữ số kênh. Ngược: <b>max</b> → toàn bộ gradient về ô lớn nhất; <b>avg</b> → chia đều $g/n$.</p>
-<p>Conv 1×1: giữ $H\times W$, đổi số kênh; $(D_{in}+1)K$. <span class="d">◇</span></p>
-<p>Depthwise separable: $F^2D_{in}+D_{in}K$ vs $F^2D_{in}K$ <span class="d">◇</span></p>
-<p>Flatten → FC: $(HWC)\cdot n+n$; GAP → FC: $C\cdot n+n$ (GAP không tham số). <span class="d">◇</span></p>
-<p>Chia sẻ trọng số ⇒ <b>đẳng biến</b> tịnh tiến: $f(T_sx)=T_sf(x)$. Bất biến $f(T_sx)=f(x)$ chỉ gần đúng sau pooling. Không đẳng biến với phép quay.</p>
+<div class="b"><p class="k">KH: ảnh vào $N\times N\times D_{in}$; bộ lọc $F\times F$; $P$ padding; $S$ stride; $K$ số bộ lọc (= số kênh ra); $C$ số kênh; $L$ số lớp.</p>
+<p><b>Tích chập</b> = cross-correlation, KHÔNG lật: $Y_{ij}=\sum_{u,v}X_{i+u,j+v}K_{uv}$</p>
+<p><b>Kích thước ra:</b> $M=\dfrac{N-F+2P}{S}+1$ ⇒ ra $M\times M\times K$; "same" ($S=1$): $P=\dfrac{F-1}2$</p>
+<p><b>Số tham số conv</b> $=(F\cdot F\cdot D_{in}+1)\cdot K$</p>
+<p><b>Receptive field</b> $L$ lớp $F\times F$, $S=1$: $1+L(F-1)$</p>
+<p class="g">3 lớp 3×3 ≡ RF 7×7 nhưng $27C^2\lt49C^2$ trọng số, thêm phi tuyến.</p>
+<p><b>Pooling:</b> không tham số, giữ số kênh. Lan truyền ngược: <b>max</b> → toàn bộ gradient về ô lớn nhất; <b>avg</b> → chia đều $g/n$ ($n$ số ô).</p>
+<p><b>Conv 1×1:</b> giữ $H\times W$, đổi số kênh; $(D_{in}+1)K$ tham số. <span class="d">◇</span></p>
+<p><b>Depthwise separable</b> (bỏ bias): $F^2D_{in}+D_{in}K$ so với chuẩn $F^2D_{in}K$ <span class="d">◇</span></p>
+<p><b>Flatten→FC:</b> $(H\!\cdot\!W\!\cdot\!C)\,n+n$; <b>GAP→FC:</b> $C\,n+n$ ($n$ số nơ-ron ra; GAP không có tham số). <span class="d">◇</span></p>
+<p>Chia sẻ trọng số ⇒ <b>đẳng biến</b> tịnh tiến $f(T_sx)=T_sf(x)$ ($T_s$: dịch $s$ pixel). Bất biến $f(T_sx)=f(x)$ chỉ gần đúng sau pooling. Không đẳng biến với phép quay.</p>
 <p>LeNet, AlexNet (ReLU, dropout), VGG, GoogLeNet, ResNet (skip).</p></div>
 
 <h3>13. Hồi quy theo xác suất (B8)</h3>
-<div class="b"><p>Nhiễu Gauss ⇒ MLE ⇔ min MSE: $\hat w=(X^TX)^{-1}X^Ty$; Ridge $(X^TX+\lambda I)^{-1}X^Ty$; Lasso (L1) ⇒ nghiệm thưa.</p>
-<p>Bernoulli ⇒ MLE ⇔ min cross-entropy; $\nabla=\sum(p_n-y_n)x_n$.</p></div>
+<div class="b"><p>$y=w^Tx+\varepsilon$, nhiễu $\varepsilon\sim\mathcal N(0,\sigma^2)$ ⇒ MLE ⇔ min MSE: $\hat w=(X^TX)^{-1}X^Ty$; Ridge $(X^TX+\lambda I)^{-1}X^Ty$; Lasso (L1) ⇒ nghiệm thưa.</p>
+<p>$y_n\sim$ Bernoulli$(p_n)$, $p_n=\sigma(w^Tx_n)$ ⇒ MLE ⇔ min CE; $\nabla_w=\sum_n(p_n-y_n)x_n$.</p></div>
 
 </div></section>
 
 <!-- ===================== TỜ 2 – MẶT TRƯỚC ===================== -->
 <section class="sheet"><span class="lab">Tờ 2 · mặt trước</span><div class="cols">
 
+<div class="b kbox"><b>KÝ HIỆU CHUNG (tờ 2):</b> $N$ số trạng thái (ẩn) · $M$ số ký hiệu quan sát $v_1..v_M$ · $T$ độ dài chuỗi · $q_t$ trạng thái tại thời điểm $t$ · $o_t$ quan sát tại $t$ · $Q=(q_1..q_T)$, $O=(o_1..o_T)$ · $\lambda=(\pi,A,B)$ tham số HMM · $i,j$ chỉ số trạng thái.</div>
+
 <h3>14. Chuỗi Markov</h3>
-<div class="b"><p>$p_{ij}=P(q_{t+1}=j|q_t=i)$, mỗi hàng tổng 1. $\mu^{(n)}=\mu^{(0)}P^n$; $n$ bước: $(P^n)_{ij}$.</p>
-<p>Dừng: $\pi P=\pi$, $\sum\pi_i=1$. 2 trạng thái: $\pi_1p_{12}=\pi_2p_{21}$ ⇒ $\pi_1=\dfrac{p_{21}}{p_{12}+p_{21}}$</p>
-<p>Ergodic (tối giản + không tuần hoàn + hữu hạn) ⇒ $\mu P^n\to\pi$. <span class="t">$\begin{bmatrix}0&1\\1&0\end{bmatrix}$ có $\pi$ nhưng không hội tụ (chu kỳ 2).</span></p>
-<p>Chu kỳ $d=\gcd\{n:(P^n)_{ii}\gt0\}$; có $p_{ii}\gt0$ ⇒ $d=1$.</p>
-<p class="g">Thời gian chạm: $h_i=1+\sum_{j\notin D}p_{ij}h_j$, $h_D=0$</p>
-<p class="g">XS hấp thụ vào đích: $u_i=\sum_jp_{ij}u_j$, $u_{đích}=1$, $u_{khác}=0$</p>
-<p class="t">Đừng chỉ nhân đường thẳng — phải giải hệ (có vòng quay lại).</p>
-<p>Hình học: $P(\tau=n)=(1-p)^{n-1}p$, $\mathbb E\tau=\dfrac1p$.</p>
-<p>Lưu trú: $P(d)=a_{ii}^{d-1}(1-a_{ii})$, $\mathbb E[d]=\dfrac{1}{1-a_{ii}}$</p>
-<p>Bậc 2 $P(q_{t+1}|q_t,q_{t-1})$ → cặp $(q_{t-1},q_t)$: $N^2$ trạng thái; $(u,v)\to(v,w)$ chỉ $N$ ô/hàng ⇒ tối đa $N^3$ ô $\ne0$.</p>
-<p>Gambler: $P_i=\dfrac{1-(q/p)^i}{1-(q/p)^N}$; $p=\dfrac12$: $\frac iN$.</p></div>
+<div class="b"><p class="k">KH: $P=(p_{ij})$ ma trận chuyển; $\mu^{(n)}$ phân phối (vectơ hàng) sau $n$ bước; $\pi$ phân phối dừng.</p>
+<p><b>XS chuyển:</b> $p_{ij}=P(q_{t+1}=j|q_t=i)$, mỗi hàng tổng 1</p>
+<p><b>Phân phối sau $n$ bước:</b> $\mu^{(n)}=\mu^{(0)}P^n$; XS $i\to j$ sau $n$ bước $=(P^n)_{ij}$</p>
+<p><b>Phân phối dừng:</b> $\pi P=\pi$, $\sum\pi_i=1$. 2 trạng thái: $\pi_1p_{12}=\pi_2p_{21}$ ⇒ $\pi_1=\dfrac{p_{21}}{p_{12}+p_{21}}$</p>
+<p>Ergodic (hữu hạn, tối giản, không tuần hoàn) ⇒ $\mu P^n\to\pi$. <span class="t">$\begin{bmatrix}0&1\\1&0\end{bmatrix}$ có $\pi$ nhưng không hội tụ (chu kỳ 2).</span></p>
+<p><b>Chu kỳ</b> $d(i)=\gcd\{n:(P^n)_{ii}\gt0\}$; có $p_{ii}\gt0$ ⇒ $d=1$.</p>
+<p class="g"><b>Số bước kỳ vọng tới tập đích $D$:</b> $h_i=1+\sum_{j\notin D}p_{ij}h_j$, $h_i=0$ nếu $i\in D$</p>
+<p class="g"><b>XS cuối cùng bị hấp thụ ở đích:</b> $u_i=\sum_jp_{ij}u_j$, $u_{đích}=1$, $u_{\text{hấp thụ khác}}=0$</p>
+<p class="t">Có vòng quay lại ⇒ phải giải hệ, không chỉ nhân 1 đường.</p>
+<p><b>Hình học</b> (đợi lần thành công đầu, XS thành công mỗi bước $p$): $P(\tau=n)=(1-p)^{n-1}p$, $\mathbb E\tau=\dfrac1p$</p>
+<p><b>Thời gian lưu trú</b> ở $i$ ($a_{ii}$ XS tự chuyển, $d$ số bước ở lại): $P(d)=a_{ii}^{d-1}(1-a_{ii})$, $\mathbb E[d]=\dfrac{1}{1-a_{ii}}$</p>
+<p><b>Bậc 2</b> $P(q_{t+1}|q_t,q_{t-1})$ → trạng thái cặp $(q_{t-1},q_t)$: $N^2$ trạng thái; $(u,v)\to(v,w)$ chỉ $N$ ô/hàng ⇒ tối đa $N^3$ ô $\ne0$.</p>
+<p><b>Gambler's ruin</b> (vốn $i$, dừng ở 0 hoặc $N$, thắng mỗi ván XS $p$, $q=1-p$): XS đạt $N$ $=\dfrac{1-(q/p)^i}{1-(q/p)^N}$; $p=\frac12$: $\frac iN$.</p></div>
 
 <h3>15. HMM $\lambda=(\pi,A,B)$</h3>
-<div class="b"><p>$\pi_i=P(q_1=i)$ · $a_{ij}=P(q_{t+1}=j|q_t=i)$ · $b_j(k)=P(o_t=v_k|q_t=j)$</p>
-<p>Ý nghĩa: $A$ = độ bền / thứ tự chế độ (thời lượng); $B$ = "hồ sơ" quan sát của mỗi trạng thái; $\pi$ = trạng thái khởi đầu. $a_{ij}=0$ = cấm chuyển (Bakis trái→phải).</p>
+<div class="b"><p>$\pi_i=P(q_1=i)$ (XS bắt đầu) · $a_{ij}=P(q_{t+1}=j|q_t=i)$ (XS chuyển) · $b_j(k)=P(o_t=v_k|q_t=j)$ (XS phát xạ)</p>
+<p>Ý nghĩa: $A$ = độ bền / thứ tự chế độ (thời lượng); $B$ = "hồ sơ" quan sát của mỗi trạng thái; $\pi$ = khởi đầu. $a_{ij}=0$ = cấm chuyển (Bakis trái→phải).</p>
 <p>2 giả thiết: Markov bậc 1 cho $q$; $o_t$ chỉ phụ thuộc $q_t$. <span class="t">Các $o_t$ KHÔNG độc lập, không phải chuỗi Markov.</span></p>
-<p>$P(O,Q)=\pi_{q_1}b_{q_1}(o_1)\prod_{t\ge2}a_{q_{t-1}q_t}b_{q_t}(o_t)$</p>
-<p class="g">#tham số tự do $=(N-1)+N(N-1)+N(M-1)$ &nbsp;(3,4 ⇒ 17)</p>
-<p>Gauss HMM: phát xạ $2N$ ($\mu_j,\sigma_j^2$) thay cho $N(M-1)$.</p>
-<p>3 bài toán: Đánh giá → <b>Forward</b>; Giải mã → <b>Viterbi</b>; Học → <b>Baum–Welch</b>.</p>
+<p><b>XS đồng thời:</b> $P(O,Q|\lambda)=\pi_{q_1}b_{q_1}(o_1)\prod_{t\ge2}a_{q_{t-1}q_t}b_{q_t}(o_t)$</p>
+<p class="g"><b>Số tham số tự do</b> $=(N-1)+N(N-1)+N(M-1)$ (3,4 ⇒ 17)</p>
+<p>Gauss HMM: phát xạ $2N$ tham số ($\mu_j,\sigma_j^2$) thay cho $N(M-1)$.</p>
+<p>3 bài toán: Đánh giá $P(O|\lambda)$ → <b>Forward</b>; Giải mã $Q^*$ → <b>Viterbi</b>; Học $\lambda$ → <b>Baum–Welch</b>.</p>
 <p>Vét cạn $N^T$ chuỗi, $\approx2TN^T$ phép; Forward/Viterbi $O(N^2T)$.</p></div>
 
 <h3>16. Forward / Backward</h3>
-<div class="b"><p>$\alpha_t(j)=P(o_{1..t},q_t=j)$</p>
-<p>$\alpha_1(j)=\pi_jb_j(o_1)$; $\alpha_t(j)=[\sum_i\alpha_{t-1}(i)a_{ij}]\,b_j(o_t)$</p>
-<p>$P(O|\lambda)=\sum_j\alpha_T(j)$</p>
-<p>$\beta_t(i)=P(o_{t+1..T}|q_t=i)$; <b>$\beta_T=1$</b>; $\beta_t(i)=\sum_ja_{ij}b_j(o_{t+1})\beta_{t+1}(j)$</p>
-<p>$P(O)=\sum_i\alpha_t(i)\beta_t(i)$ ∀t $=\sum_i\pi_ib_i(o_1)\beta_1(i)$</p>
+<div class="b"><p class="k">KH: $\alpha_t(j)$ XS thấy $o_1..o_t$ VÀ đang ở $j$ tại $t$; $\beta_t(i)$ XS thấy phần còn lại $o_{t+1}..o_T$ khi biết đang ở $i$ tại $t$; $P(O|\lambda)$ XS của cả chuỗi quan sát (likelihood).</p>
+<p><b>Forward:</b> $\alpha_1(j)=\pi_jb_j(o_1)$; $\alpha_t(j)=[\sum_i\alpha_{t-1}(i)a_{ij}]\,b_j(o_t)$</p>
+<p><b>Likelihood:</b> $P(O|\lambda)=\sum_j\alpha_T(j)$</p>
+<p><b>Backward:</b> $\beta_T(i)=1$; $\beta_t(i)=\sum_ja_{ij}b_j(o_{t+1})\beta_{t+1}(j)$</p>
+<p>$P(O|\lambda)=\sum_i\alpha_t(i)\beta_t(i)$ ∀t $=\sum_i\pi_ib_i(o_1)\beta_1(i)$</p>
 <p class="t">$\beta_T(i)=1$, không phải $b_i(o_T)$ (đã nằm trong $\alpha_T$).</p>
-<p class="g">Quan sát mất $o_t=?$: đặt $b_j(?)=1$ ∀j, VẪN nhân $A$ (biên hóa chính xác). Sai: $1/M$, bỏ bước, điền ký hiệu phổ biến.</p>
-<p>Phân lớp chuỗi: $\hat c=\arg\max_cP(O|\lambda_c)P(c)$ (Bayes, nhớ nhân tiên nghiệm!).</p></div>
+<p class="g"><b>Quan sát bị mất</b> $o_t=?$: đặt $b_j(?)=1$ ∀j, VẪN nhân $A$. Sai: $1/M$, bỏ bước, điền ký hiệu phổ biến.</p>
+<p><b>Phân lớp chuỗi</b> ($\lambda_c$ HMM của lớp $c$, $P(c)$ tiên nghiệm): $P(c|O)=\dfrac{P(O|\lambda_c)P(c)}{\sum_{c'}P(O|\lambda_{c'})P(c')}$</p></div>
 
 <h3>17. Viterbi</h3>
-<div class="b"><p>$\delta_1(j)=\pi_jb_j(o_1)$</p>
-<p>$\delta_t(j)=\max_i[\delta_{t-1}(i)a_{ij}]\,b_j(o_t)$</p>
+<div class="b"><p class="k">KH: $\delta_t(j)$ XS của đường TỐT NHẤT kết thúc ở $j$ tại $t$; $\psi_t(j)$ trạng thái trước đó trên đường đó (con trỏ); $q^*$ chuỗi tối ưu; $P^*$ XS của nó; $\tilde\delta=\log\delta$.</p>
+<p>$\delta_1(j)=\pi_jb_j(o_1)$; $\delta_t(j)=\max_i[\delta_{t-1}(i)a_{ij}]\,b_j(o_t)$</p>
 <p>$\psi_t(j)=\arg\max_i[\delta_{t-1}(i)a_{ij}]$ (không nhân $b$)</p>
-<p>Truy vết: $q_T^*=\arg\max\delta_T$, $q_t^*=\psi_{t+1}(q_{t+1}^*)$</p>
+<p><b>Truy vết:</b> $q_T^*=\arg\max_j\delta_T(j)$, $P^*=\max_j\delta_T(j)$, $q_t^*=\psi_{t+1}(q_{t+1}^*)$</p>
 <p>Bellman: tiền tố của đường tối ưu cũng tối ưu ⇒ DP. Thời gian $O(TN^2)$, nhớ $O(TN)$.</p>
 <p class="g">$\delta_t(j)\le\alpha_t(j)$ (max ≤ tổng); bằng nhau khi chỉ 1 đường hợp lệ.</p>
-<p>Log: $\tilde\delta_t(j)=\max_i[\tilde\delta_{t-1}(i)+\log a_{ij}]+\log b_j(o_t)$; $\log0=-\infty$ (cắt tỉa), không thay bằng $\log10^{-9}$.</p></div>
+<p><b>Log:</b> $\tilde\delta_t(j)=\max_i[\tilde\delta_{t-1}(i)+\log a_{ij}]+\log b_j(o_t)$; $\log0=-\infty$, không thay bằng $\log10^{-9}$.</p></div>
 
 <h3>18. Posterior decoding</h3>
-<div class="b"><p>$\gamma_t(i)=\dfrac{\alpha_t(i)\beta_t(i)}{P(O)}$; $\hat q_t=\arg\max_i\gamma_t(i)$ từng $t$ (min lỗi Hamming).</p>
-<p class="t">Có thể ra chuỗi KHÔNG hợp lệ (đi qua $a_{ij}=0$). Viterbi luôn hợp lệ (min lỗi 0–1 cả chuỗi).</p>
-<p>Theo dõi thời gian thực: lọc $\alpha_t/\sum\alpha_t$ (không có $\beta$).</p></div>
+<div class="b"><p><b>XS hậu nghiệm ở $i$ tại $t$:</b> $\gamma_t(i)=P(q_t=i|O)=\dfrac{\alpha_t(i)\beta_t(i)}{P(O|\lambda)}$</p>
+<p>$\hat q_t=\arg\max_i\gamma_t(i)$ từng $t$ (min số bước sai).</p>
+<p class="t">Có thể ra chuỗi KHÔNG hợp lệ (đi qua $a_{ij}=0$). Viterbi luôn hợp lệ.</p>
+<p>Theo dõi thời gian thực: lọc $\alpha_t(i)/\sum_j\alpha_t(j)$ (không có $\beta$).</p></div>
 
 <h3>19. Số kiểm tra nhanh</h3>
 <div class="b"><p>$e\approx2.71828$, $e^2\approx7.38906$, $e^{0.8}\approx2.2255$, $\ln2\approx0.6931$, $\ln300\approx5.7038$, $\sigma(0)=0.5$, $\sigma(\pm4.6)\approx0.99/0.01$.</p></div>
@@ -248,50 +275,57 @@
 <section class="sheet"><span class="lab">Tờ 2 · mặt sau</span><div class="cols">
 
 <h3>20. Baum–Welch (EM)</h3>
-<div class="b"><p>E: $\xi_t(i,j)=\dfrac{\alpha_t(i)a_{ij}b_j(o_{t+1})\beta_{t+1}(j)}{P(O|\lambda)}$, $t\le T-1$</p>
-<p>$\gamma_t(i)=\sum_j\xi_t(i,j)=\dfrac{\alpha_t(i)\beta_t(i)}{P(O)}$</p>
-<p>M: $\hat\pi_i=\gamma_1(i)$</p>
+<div class="b"><p class="k">KH: $\xi_t(i,j)=P(q_t=i,q_{t+1}=j|O)$ XS đi qua cạnh $i\to j$ ở bước $t$; $\gamma_t(i)$ như mục 18; dấu mũ $\hat{\ }$ = giá trị ước lượng mới.</p>
+<p><b>E:</b> $\xi_t(i,j)=\dfrac{\alpha_t(i)a_{ij}b_j(o_{t+1})\beta_{t+1}(j)}{P(O|\lambda)}$ ($t\le T-1$); $\gamma_t(i)=\sum_j\xi_t(i,j)$</p>
+<p><b>M:</b> $\hat\pi_i=\gamma_1(i)$</p>
 <p>$\hat a_{ij}=\dfrac{\sum_{t=1}^{T-1}\xi_t(i,j)}{\sum_{t=1}^{T-1}\gamma_t(i)}$ &nbsp; $\hat b_j(k)=\dfrac{\sum_{t:o_t=v_k}\gamma_t(j)}{\sum_{t=1}^{T}\gamma_t(j)}$</p>
 <p class="t">Mẫu số: $\hat a$ tới $T-1$, $\hat b$ tới $T$. $\hat b$ dùng $\gamma$, không đếm thô.</p>
-<p>$\sum\xi$ = số lần kỳ vọng $i\to j$; $\sum\gamma$ = số lần kỳ vọng ở $i$.</p>
+<p>$\sum_t\xi_t(i,j)$ = số lần kỳ vọng chuyển $i\to j$; $\sum_t\gamma_t(i)$ = số lần kỳ vọng ở $i$.</p>
 <p>Biết $Q$: đếm tần suất. Nhiều chuỗi: cộng số đếm kỳ vọng, không nối chuỗi.</p>
-<p>Gauss: $\hat\mu_j=\dfrac{\sum\gamma_t(j)o_t}{\sum\gamma_t(j)}$, $\hat\sigma^2_j=\dfrac{\sum\gamma_t(j)(o_t-\hat\mu_j)^2}{\sum\gamma_t(j)}$</p></div>
+<p><b>Gauss</b> ($\mu_j,\sigma^2_j$ TB, phương sai của trạng thái $j$): $\hat\mu_j=\dfrac{\sum_t\gamma_t(j)o_t}{\sum_t\gamma_t(j)}$, $\hat\sigma^2_j=\dfrac{\sum_t\gamma_t(j)(o_t-\hat\mu_j)^2}{\sum_t\gamma_t(j)}$</p></div>
 
 <h3>21. Hội tụ & bẫy khởi tạo</h3>
-<div class="b"><p class="g">$\log P(O|\lambda^{(r+1)})\ge\log P(O|\lambda^{(r)})$ mọi vòng ⇒ thấy GIẢM = cài đặt lỗi.</p>
+<div class="b"><p class="k">KH: $\lambda^{(r)}$ tham số sau vòng lặp $r$; $\log P$ = log-likelihood.</p>
+<p class="g">$\log P(O|\lambda^{(r+1)})\ge\log P(O|\lambda^{(r)})$ mọi vòng ⇒ thấy GIẢM = cài đặt lỗi.</p>
 <p>Chỉ tới cực đại địa phương / điểm yên ngựa ⇒ khởi tạo ngẫu nhiên nhiều lần, giữ $\log P$ lớn nhất; hoặc K-means để khởi tạo $B$.</p>
 <p class="t">Số 0 trong $\pi^{(0)},A^{(0)},B^{(0)}$ giữ 0 MÃI MÃI (vì $\xi\propto a_{ij}$).</p>
 <p class="t">$A^{(0)}=I$ ⇒ không bao giờ học được chuyển trạng thái.</p>
-<p class="t">Khởi tạo đều tuyệt đối ($1/N$, $1/M$) ⇒ các trạng thái không tách ra (điểm bất động).</p>
+<p class="t">Khởi tạo đều tuyệt đối ($1/N$, $1/M$) ⇒ các trạng thái không tách ra.</p>
 <p>Có ích: ép topology Bakis bằng số 0.</p></div>
 
 <h3>22. Ổn định số</h3>
-<div class="b"><p>Mỗi bước nhỏ đi ~10 lần ⇒ $T=400$: $10^{-400}\lt$ double min ($4.9\cdot10^{-324}$) ⇒ underflow về 0. Đổi float→double không đủ.</p>
-<p>Scaling: $c_t=1/\sum_j\tilde\alpha_t(j)$, $\hat\alpha_t=c_t\tilde\alpha_t$</p>
-<p>$\prod c_t=\dfrac{1}{P(O)}$ ⇒ $\log P(O|\lambda)=-\sum_t\log c_t$</p>
+<div class="b"><p class="k">KH: $\tilde\alpha_t$ Forward chưa chuẩn hóa; $\hat\alpha_t$ đã chuẩn hóa (tổng 1); $c_t$ hệ số scaling tại $t$; $x_i$ các log-xác suất cần cộng; $m=\max_ix_i$.</p>
+<p>Mỗi bước nhỏ đi ~10 lần ⇒ $T=400$: $10^{-400}\lt$ double min ($4.9\cdot10^{-324}$) ⇒ underflow về 0. Đổi float→double không đủ.</p>
+<p><b>Scaling:</b> $c_t=\dfrac{1}{\sum_j\tilde\alpha_t(j)}$, $\hat\alpha_t=c_t\tilde\alpha_t$</p>
+<p><b>Log-likelihood:</b> $\prod_tc_t=\dfrac{1}{P(O|\lambda)}$ ⇒ $\log P(O|\lambda)=-\sum_t\log c_t$</p>
 <p>Dùng cùng $c_t$ cho $\beta$; $\gamma_t=\hat\alpha_t\hat\beta_t/c_t$ (quên chia $c_t$ = lỗi số 1).</p>
-<p>LSE: $\log\sum e^{x_i}=m+\log\sum e^{x_i-m}$, $m=\max x_i$</p>
+<p><b>Log-sum-exp:</b> $\log\sum_ie^{x_i}=m+\log\sum_ie^{x_i-m}$</p>
 <p class="g">Viterbi: log trực tiếp. Forward (có tổng): LSE hoặc scaling.</p>
 <p>VD: $c_t\approx2$ trong 1000 bước ⇒ $\log_2P\approx-1000$.</p></div>
 
 <h3>23. Chọn mô hình · ứng dụng</h3>
-<div class="b"><p>BIC $=-2\log P(O|\hat\lambda)+k\ln T$ → chọn <b>nhỏ nhất</b>; $k=(N-1)+N(N-1)+N(M-1)$ (Gauss: $+2N$). <span class="t">LL luôn tăng theo $N$ ⇒ không chọn theo LL.</span></p>
-<p>Ký hiệu chưa gặp ⇒ làm trơn Laplace/Dirichlet. Từ loại: $P(t_i|t_{i-1})=\dfrac{C(t_{i-1},t_i)}{C(t_{i-1})}$, $P(w|t)=\dfrac{C(w,t)}{C(t)}$ → Viterbi.</p>
+<div class="b"><p><b>BIC</b> $=-2\log P(O|\hat\lambda)+k\ln T$ → chọn <b>nhỏ nhất</b></p>
+<p class="k">KH: $\hat\lambda$ tham số tối ưu; $k$ số tham số tự do $=(N-1)+N(N-1)+N(M-1)$ (Gauss: phần phát xạ $2N$).</p>
+<p class="t">Log-likelihood luôn tăng theo $N$ ⇒ không chọn theo LL.</p>
+<p>Ký hiệu chưa gặp ⇒ làm trơn Laplace/Dirichlet.</p>
+<p><b>Gán nhãn từ loại</b> ($t_i$ nhãn, $w$ từ, $C(\cdot)$ số lần đếm): $P(t_i|t_{i-1})=\dfrac{C(t_{i-1},t_i)}{C(t_{i-1})}$, $P(w|t)=\dfrac{C(w,t)}{C(t)}$ → Viterbi.</p>
 <p>HMM (sinh, $P(O,Q)$) vs CRF (phân biệt, $P(Q|O)$, cần nhãn). HSMM: thời lượng tường minh.</p></div>
 
 <h3>24. K-Means <span class="d">◇</span></h3>
-<div class="b"><p>WCSS $=\sum_k\sum_{x\in C_k}\|x-\mu_k\|^2$</p>
-<p>Lloyd: gán vào tâm gần nhất → $\mu_k=$ TB cụm. $J$ không tăng, hữu hạn phân hoạch ⇒ dừng sau hữu hạn bước.</p>
+<div class="b"><p class="k">KH: $K$ số cụm; $C_k$ tập điểm của cụm $k$; $\mu_k$ tâm cụm $k$.</p>
+<p><b>WCSS</b> (tổng bình phương trong cụm) $=\sum_k\sum_{x\in C_k}\|x-\mu_k\|^2$</p>
+<p><b>Lloyd:</b> (1) gán mỗi điểm vào tâm gần nhất; (2) $\mu_k=\dfrac{1}{|C_k|}\sum_{x\in C_k}x$. WCSS không tăng, hữu hạn phân hoạch ⇒ dừng sau hữu hạn bước.</p>
 <p class="t">Không lồi ⇒ cực tiểu địa phương, phụ thuộc khởi tạo (chạy nhiều lần, k-means++).</p>
 <p>L1 ⇒ tâm = trung vị từng chiều (K-Medians); L2² ⇒ trung bình.</p></div>
 
 <h3>25. KNN <span class="d">◇</span></h3>
-<div class="b"><p>Vét cạn $O(ND)$/truy vấn. KD-Tree: chia theo trục (D thấp). Ball-Tree: chia theo siêu cầu (D cao hơn).</p>
+<div class="b"><p class="k">KH: $N$ số điểm huấn luyện; $D$ số chiều; $K$ số láng giềng.</p>
+<p>Vét cạn $O(ND)$/truy vấn. KD-Tree: chia theo trục (D thấp). Ball-Tree: chia theo siêu cầu.</p>
 <p>$K=1$: lỗi train 0, variance cao. $K$↑: mượt, bias↑. <b>$K=N$ ⇒ luôn đoán lớp đa số.</b> Nhớ chuẩn hóa đặc trưng.</p></div>
 
 <h3>26. PCA <span class="d">◇</span></h3>
-<div class="b"><p>Giữ $k$ nhỏ nhất với $\dfrac{\sum_{i\le k}\lambda_i}{\sum\lambda_i}\ge90\%$ (trị riêng giảm dần).</p></div>
-
+<div class="b"><p>Giữ $k$ nhỏ nhất với $\dfrac{\sum_{i\le k}\lambda_i}{\sum_i\lambda_i}\ge90\%$</p>
+<p class="k">KH: $\lambda_i$ trị riêng thứ $i$ của ma trận hiệp phương sai (giảm dần) = phương sai theo thành phần chính $i$; $k$ số thành phần giữ lại.</p></div>
 
 <h3>27. Checklist bẫy trong đề</h3>
 <div class="b"><ul>
@@ -302,9 +336,9 @@
 <li>Markov: giải hệ, không chỉ nhân 1 đường.</li>
 <li>HMM: đếm chuỗi hợp lệ bằng $\pi_{q_1}\prod a\gt0$ (Bakis: ít hơn $N^T$ nhiều).</li>
 <li>$\psi$ không nhân $b$; $\delta$ có nhân $b$.</li>
-<li>$\xi$ chia $P(O)$; $P(O)=\sum\alpha_t\beta_t$.</li>
+<li>$\xi$ chia $P(O)$; $P(O)=\sum_i\alpha_t(i)\beta_t(i)$.</li>
 <li>Bayes nhiều HMM: nhân tiên nghiệm rồi chuẩn hóa.</li>
-<li>Làm tròn 4 chữ số cuối cùng, giữ nhiều chữ số ở giữa.</li>
+<li>Làm tròn 4 chữ số ở bước cuối, giữ nhiều chữ số ở giữa.</li>
 </ul></div>
 
 </div></section>

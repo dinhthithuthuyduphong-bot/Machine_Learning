@@ -185,8 +185,7 @@
 <p>LeNet, AlexNet (ReLU, dropout), VGG, GoogLeNet, ResNet (skip).</p></div>
 
 <h3>13. Hồi quy theo xác suất (B8)</h3>
-<div class="b"><p>Nhiễu Gauss ⇒ MLE ⇔ min MSE: $\hat w=(X^TX)^{-1}X^Ty$; Ridge $(X^TX+\lambda I)^{-1}X^Ty$; Lasso (L1) ⇒ nghiệm thưa.</p>
-<p>Bernoulli ⇒ MLE ⇔ min cross-entropy; $\nabla=\sum(p_n-y_n)x_n$.</p></div>
+<div class="b"><p>Nhiễu Gauss ⇒ MLE ⇔ min MSE (nghiệm: mục 1). Bernoulli ⇒ MLE ⇔ min cross-entropy (mục 2). Lasso (L1) ⇒ nghiệm thưa.</p></div>
 
 </div></section>
 
@@ -231,7 +230,7 @@
 <p>$\delta_t(j)=\max_i[\delta_{t-1}(i)a_{ij}]\,b_j(o_t)$</p>
 <p>$\psi_t(j)=\arg\max_i[\delta_{t-1}(i)a_{ij}]$ (không nhân $b$)</p>
 <p>Truy vết: $q_T^*=\arg\max\delta_T$, $q_t^*=\psi_{t+1}(q_{t+1}^*)$</p>
-<p>Bellman: tiền tố của đường tối ưu cũng tối ưu ⇒ DP. Thời gian $O(TN^2)$, nhớ $O(TN)$.</p>
+<p>Bellman: tiền tố của đường tối ưu cũng tối ưu ⇒ DP. Bộ nhớ $O(TN)$ cho bảng $\psi$.</p>
 <p class="g">$\delta_t(j)\le\alpha_t(j)$ (max ≤ tổng); bằng nhau khi chỉ 1 đường hợp lệ.</p>
 <p>Log: $\tilde\delta_t(j)=\max_i[\tilde\delta_{t-1}(i)+\log a_{ij}]+\log b_j(o_t)$; $\log0=-\infty$ (cắt tỉa), không thay bằng $\log10^{-9}$.</p></div>
 
@@ -250,7 +249,7 @@
 
 <h3>20. Baum–Welch (EM)</h3>
 <div class="b"><p>E: $\xi_t(i,j)=\dfrac{\alpha_t(i)a_{ij}b_j(o_{t+1})\beta_{t+1}(j)}{P(O|\lambda)}$, $t\le T-1$</p>
-<p>$\gamma_t(i)=\sum_j\xi_t(i,j)=\dfrac{\alpha_t(i)\beta_t(i)}{P(O)}$</p>
+<p>$\gamma_t(i)=\sum_j\xi_t(i,j)$ (định nghĩa $\gamma$: mục 18)</p>
 <p>M: $\hat\pi_i=\gamma_1(i)$</p>
 <p>$\hat a_{ij}=\dfrac{\sum_{t=1}^{T-1}\xi_t(i,j)}{\sum_{t=1}^{T-1}\gamma_t(i)}$ &nbsp; $\hat b_j(k)=\dfrac{\sum_{t:o_t=v_k}\gamma_t(j)}{\sum_{t=1}^{T}\gamma_t(j)}$</p>
 <p class="t">Mẫu số: $\hat a$ tới $T-1$, $\hat b$ tới $T$. $\hat b$ dùng $\gamma$, không đếm thô.</p>
@@ -263,8 +262,7 @@
 <p>Chỉ tới cực đại địa phương / điểm yên ngựa ⇒ khởi tạo ngẫu nhiên nhiều lần, giữ $\log P$ lớn nhất; hoặc K-means để khởi tạo $B$.</p>
 <p class="t">Số 0 trong $\pi^{(0)},A^{(0)},B^{(0)}$ giữ 0 MÃI MÃI (vì $\xi\propto a_{ij}$).</p>
 <p class="t">$A^{(0)}=I$ ⇒ không bao giờ học được chuyển trạng thái.</p>
-<p class="t">Khởi tạo đều tuyệt đối ($1/N$, $1/M$) ⇒ các trạng thái không tách ra (điểm bất động).</p>
-<p>Có ích: ép topology Bakis bằng số 0.</p></div>
+<p class="t">Khởi tạo đều tuyệt đối ($1/N$, $1/M$) ⇒ các trạng thái không tách ra (điểm bất động).</p></div>
 
 <h3>22. Ổn định số</h3>
 <div class="b"><p>Mỗi bước nhỏ đi ~10 lần ⇒ $T=400$: $10^{-400}\lt$ double min ($4.9\cdot10^{-324}$) ⇒ underflow về 0. Đổi float→double không đủ.</p>
@@ -272,11 +270,11 @@
 <p>$\prod c_t=\dfrac{1}{P(O)}$ ⇒ $\log P(O|\lambda)=-\sum_t\log c_t$</p>
 <p>Dùng cùng $c_t$ cho $\beta$; $\gamma_t=\hat\alpha_t\hat\beta_t/c_t$ (quên chia $c_t$ = lỗi số 1).</p>
 <p>LSE: $\log\sum e^{x_i}=m+\log\sum e^{x_i-m}$, $m=\max x_i$</p>
-<p class="g">Viterbi: log trực tiếp. Forward (có tổng): LSE hoặc scaling.</p>
+<p class="g">Forward có tổng ⇒ cần LSE hoặc scaling (Viterbi log: mục 17).</p>
 <p>VD: $c_t\approx2$ trong 1000 bước ⇒ $\log_2P\approx-1000$.</p></div>
 
 <h3>23. Chọn mô hình · ứng dụng</h3>
-<div class="b"><p>BIC $=-2\log P(O|\hat\lambda)+k\ln T$ → chọn <b>nhỏ nhất</b>; $k=(N-1)+N(N-1)+N(M-1)$ (Gauss: $+2N$). <span class="t">LL luôn tăng theo $N$ ⇒ không chọn theo LL.</span></p>
+<div class="b"><p>BIC $=-2\log P(O|\hat\lambda)+k\ln T$ → chọn <b>nhỏ nhất</b>; $k$ = số tham số tự do (mục 15). <span class="t">LL luôn tăng theo $N$ ⇒ không chọn theo LL.</span></p>
 <p>Ký hiệu chưa gặp ⇒ làm trơn Laplace/Dirichlet. Từ loại: $P(t_i|t_{i-1})=\dfrac{C(t_{i-1},t_i)}{C(t_{i-1})}$, $P(w|t)=\dfrac{C(w,t)}{C(t)}$ → Viterbi.</p>
 <p>HMM (sinh, $P(O,Q)$) vs CRF (phân biệt, $P(Q|O)$, cần nhãn). HSMM: thời lượng tường minh.</p></div>
 
@@ -294,18 +292,12 @@
 <div class="b"><p>Giữ $k$ nhỏ nhất với $\dfrac{\sum_{i\le k}\lambda_i}{\sum\lambda_i}\ge90\%$ (trị riêng giảm dần).</p></div>
 
 
-<h3>27. Checklist bẫy trong đề</h3>
+<h3>27. Checklist bẫy (ý chưa ghi ở trên)</h3>
 <div class="b"><ul>
 <li>Đọc kỹ: đề cho $\dfrac1{2m}$ hay $\dfrac12$, $\lambda$ hay $\dfrac\lambda2$.</li>
 <li>Số tham số: có bias không? (mỗi nơ-ron/bộ lọc +1)</li>
-<li>Softmax: $\partial L/\partial a$ cộng qua mọi lớp ra.</li>
-<li>Max-pool ngược ≠ avg-pool ngược.</li>
-<li>Markov: giải hệ, không chỉ nhân 1 đường.</li>
-<li>HMM: đếm chuỗi hợp lệ bằng $\pi_{q_1}\prod a\gt0$ (Bakis: ít hơn $N^T$ nhiều).</li>
-<li>$\psi$ không nhân $b$; $\delta$ có nhân $b$.</li>
-<li>$\xi$ chia $P(O)$; $P(O)=\sum\alpha_t\beta_t$.</li>
-<li>Bayes nhiều HMM: nhân tiên nghiệm rồi chuẩn hóa.</li>
-<li>Làm tròn 4 chữ số cuối cùng, giữ nhiều chữ số ở giữa.</li>
+<li>Đếm chuỗi trạng thái hợp lệ: $\pi_{q_1}\prod a\gt0$ (Bakis ít hơn $N^T$ nhiều).</li>
+<li>Làm tròn 4 chữ số ở bước cuối, giữ nhiều chữ số ở giữa.</li>
 </ul></div>
 
 </div></section>

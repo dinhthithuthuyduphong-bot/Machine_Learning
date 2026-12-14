@@ -165,7 +165,8 @@ ${wrong.length ? ` Câu sai: <b>${wrong.join(', ')}</b>.` : ''}${blank.length ? 
       else if (pick === it.ans) { mark.textContent = '✔ Đúng'; mark.className = 'mark verdict ok'; }
       else { mark.textContent = `✘ Sai (bạn chọn ${L[pick]})`; mark.className = 'mark verdict bad'; }
       const sol = box.querySelector('.sol');
-      sol.innerHTML = `<div><span class="lbl">Đáp án: ${L[it.ans]}</span> — lời giải từng bước:</div>${it.steps}`;
+      const fb = it.f ? `<div class="fbox"><div class="fh">📐 Công thức áp dụng</div>${it.f[0]}<div class="legend"><b>Ký hiệu:</b> ${it.f[1]}</div></div>` : '';
+      sol.innerHTML = `<div><span class="lbl">Đáp án: ${L[it.ans]}</span></div>${fb}<div class="fh">✍️ Lời giải từng bước</div>${it.steps}`;
       sol.classList.add('show');
     });
     math(root);

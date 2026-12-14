@@ -313,3 +313,35 @@ window.EXAMS["6101"] = {
   }
  ]
 };
+/* Công thức áp dụng cho từng câu: [công thức, chú thích ký hiệu] */
+(function () {
+  const R = String.raw;
+  const F = [
+/*1*/ [R`$$x'=\frac{x-\mu}{s},\qquad \mu=\frac1m\sum_i x^{(i)},\quad s=\max x-\min x$$`, R`$x$: giá trị gốc; $\mu$: trung bình; $s$: khoảng biến thiên (theo đề; có tài liệu dùng độ lệch chuẩn); $m$: số mẫu.`],
+/*2*/ [R`$$\text{độ rộng lề}=\frac{2}{\|w\|},\qquad f(x)=w^Tx+b:\ \ \operatorname{sign}f\to\text{lớp},\ \ |f|\ge1\to\text{ngoài lề}$$`, R`$w$: vectơ pháp tuyến siêu phẳng; $\|w\|=\sqrt{\sum w_j^2}$; $b$: hệ số tự do; hai siêu phẳng lề là $w^Tx+b=\pm1$.`],
+/*3*/ [R`$$\text{High bias: } J_{train}\approx J_{cv}\ \text{đều cao};\qquad \text{High variance: } J_{train}\ll J_{cv}\ (\text{khe hở lớn})$$`, R`$J_{train}$: sai số tập huấn luyện; $J_{cv}$: sai số tập kiểm định; $m$: số mẫu huấn luyện (trục hoành learning curve).`],
+/*4*/ [R`$$h=\sigma(z)=\frac{1}{1+e^{-z}},\qquad \text{odds}=\frac{h}{1-h}=e^{z},\qquad \frac{\text{odds}_{mới}}{\text{odds}_{cũ}}=e^{\Delta z}=e^{\theta_j\Delta x_j}$$`, R`$z=\theta^Tx$: logit; $h$: xác suất lớp 1; odds: tỉ số cơ hội; $\theta_j$: hệ số của đặc trưng $x_j$; $\Delta$: lượng thay đổi.`],
+/*5*/ [R`$$\frac{\partial J}{\partial\theta_j}=\frac1m\sum_{i=1}^{m}\big(h_\theta(x^{(i)})-y^{(i)}\big)\,x_j^{(i)}$$`, R`$J$: cross-entropy trung bình; $m$: số mẫu; $h_\theta(x^{(i)})$: xác suất dự đoán cho mẫu $i$; $y^{(i)}\in\{0,1\}$: nhãn; $x_j^{(i)}$: đặc trưng $j$ của mẫu $i$.`],
+/*6*/ [R`$$z^{(l+1)}=\Theta^{(l)}a^{(l)}\ (a^{(l)}\text{ có thêm }a_0=1),\qquad a^{(2)}=\text{ReLU}(z^{(2)})=\max(0,z),\quad h_\Theta(x)=\sigma(z^{(3)})$$`, R`$\Theta^{(l)}$: ma trận trọng số lớp $l\to l+1$, cột đầu là bias; $a^{(l)}$: kích hoạt lớp $l$ ($a^{(1)}=x$); $z$: tổng có trọng số trước hàm kích hoạt.`],
+/*7*/ [R`$$\delta^{(L)}=\frac{\partial L}{\partial z^{(L)}}=a^{(L)}-y\qquad(\text{sigmoid}+\text{cross-entropy})$$`, R`$\delta^{(L)}$: "lỗi" ở lớp ra; $a^{(L)}=h_\Theta(x)$: đầu ra; $y$: nhãn.`],
+/*8*/ [R`$$\delta^{(l)}=\big(\Theta^{(l)}\big)^T\delta^{(l+1)}\odot g'(z^{(l)}),\qquad \frac{\partial L}{\partial\Theta^{(l)}_{ij}}=\delta_i^{(l+1)}a_j^{(l)}$$`, R`$\delta^{(l)}$: lỗi tại lớp $l$ (bỏ thành phần bias); $g'$: đạo hàm hàm kích hoạt (ReLU: 1 nếu $z\gt0$, 0 nếu $z\lt0$); $\odot$: nhân từng phần tử; $a_j^{(l)}$: kích hoạt đầu vào của trọng số (ở lớp 1 là $x_j$).`],
+/*9*/ [R`$$\text{ReLU}'(z)=0\ \text{khi}\ z\lt0\ \Rightarrow\ \delta_i^{(2)}=0,\quad \frac{\partial L}{\partial\Theta^{(1)}_{ij}}=\delta_i^{(2)}x_j=0,\quad \frac{\partial L}{\partial\Theta^{(2)}_{1i}}=\delta^{(3)}a_i^{(2)}=0$$`, R`Nơ-ron $i$ có $z_i\lt0$ thì $a_i=0$ và $g'(z_i)=0$: mọi gradient đi vào và đi ra nó đều bằng 0 với mẫu này.`],
+/*10*/ [R`$$\#\text{tham số}=\sum_{l}(s_l+1)\,s_{l+1}$$`, R`$s_l$: số nơ-ron lớp $l$ (không tính bias); $+1$: bias của mỗi nơ-ron lớp sau.`],
+/*11*/ [R`$$\#\text{tham số conv}=(k_h k_w C_{in}+1)\,C_{out}$$`, R`$k_h\times k_w$: kích thước bộ lọc; $C_{in}$: số kênh vào (chiều sâu bộ lọc); $C_{out}$: số bộ lọc; $+1$: bias mỗi bộ lọc.`],
+/*12*/ [R`$$Y_{ij}=\sum_{u}\sum_{v}X_{i+u,\,j+v}\,K_{uv},\qquad n_{out}=\frac{n_{in}+2p-k}{s}+1$$`, R`$X$: đầu vào; $K$: bộ lọc (cross-correlation, <b>không lật</b>); $Y$: đầu ra; $n$: kích thước; $p$: padding; $k$: kích thước bộ lọc; $s$: stride.`],
+/*13*/ [R`$$RF_L=1+L(k-1)\ \ (\text{stride }1),\qquad \#W=k^2C^2\ \text{mỗi lớp}$$`, R`$RF_L$: receptive field sau $L$ lớp; $k$: kích thước bộ lọc; $C$: số kênh vào = ra; bỏ bias.`],
+/*14*/ [R`$$1\times1\ \text{conv: } H\times W\times C_{in}\to H\times W\times C_{out},\qquad \#=(1\cdot1\cdot C_{in}+1)C_{out}$$`, R`Conv $1\times1$ (stride 1) giữ nguyên $H\times W$, chỉ trộn kênh; $C_{out}$: số bộ lọc.`],
+/*15*/ [R`$$\pi P=\pi,\ \ \sum_i\pi_i=1;\qquad 2\ \text{trạng thái: } \pi_1p_{12}=\pi_2p_{21}$$`, R`$\pi$: phân phối dừng (vectơ hàng); $P$: ma trận chuyển; $p_{ij}$: xác suất $i\to j$. Cân bằng dòng: dòng đi ra = dòng đi vào.`],
+/*16*/ [R`$$P(\tau=n)=(1-p)^{n-1}p,\qquad \mathbb E[\tau]=\frac1p$$`, R`$\tau$: số bước tới lần đầu "thành công" (tốt nghiệp); $p$: xác suất thành công mỗi bước. Hoặc giải $h=1+(1-p)h$.`],
+/*17*/ [R`$$\text{Evaluation } P(O\mid\lambda)\to\text{Forward};\quad \text{Decoding } \arg\max_Q P(Q\mid O,\lambda)\to\text{Viterbi};\quad \text{Learning } \arg\max_\lambda P(O\mid\lambda)\to\text{Baum–Welch}$$`, R`$\lambda=(\pi,A,B)$: tham số HMM; $O$: chuỗi quan sát; $Q$: chuỗi trạng thái ẩn.`],
+/*18*/ [R`$$\text{vét cạn: } N^T\ \text{chuỗi},\ \approx 2T N^T\ \text{phép tính};\qquad \text{Forward: } O(N^2T)$$`, R`$N$: số trạng thái; $T$: độ dài chuỗi quan sát.`],
+/*19*/ [R`$$\alpha_t(i)=P(o_1..o_t,\ q_t=i\mid\lambda),\qquad \beta_t(i)=P(o_{t+1}..o_T\mid q_t=i,\lambda)$$`, R`$\alpha$: Forward (quá khứ + hiện tại, đồng thời với trạng thái); $\beta$: Backward (tương lai, <i>có điều kiện</i> theo trạng thái).`],
+/*20*/ [R`$$\beta_T(i)=1,\qquad \beta_t(i)=\sum_{j=1}^{N}a_{ij}\,b_j(o_{t+1})\,\beta_{t+1}(j)$$`, R`$a_{ij}$: xác suất chuyển $i\to j$; $b_j(o_{t+1})$: xác suất $j$ phát ra quan sát <b>kế tiếp</b>; tính lùi từ $t=T$ về $1$.`],
+/*21*/ [R`$$\delta_1(i)=\pi_ib_i(o_1),\qquad \delta_t(j)=\max_i\big[\delta_{t-1}(i)a_{ij}\big]b_j(o_t),\qquad \psi_t(j)=\arg\max_i\big[\delta_{t-1}(i)a_{ij}\big]$$`, R`$\delta_t(j)$: xác suất đường tốt nhất kết thúc ở $j$ tại $t$; $\psi_t(j)$: trạng thái trước đó trên đường tốt nhất (con trỏ quay lui). Lưu ý $\psi$ không nhân $b_j$.`],
+/*22*/ [R`$$\xi_t(i,j)=\frac{\alpha_t(i)\,a_{ij}\,b_j(o_{t+1})\,\beta_{t+1}(j)}{P(O\mid\lambda)},\qquad P(O\mid\lambda)=\sum_i\alpha_t(i)\beta_t(i)\ (\forall t)$$`, R`$\xi_t(i,j)$: xác suất ở $i$ tại $t$ và $j$ tại $t+1$, biết toàn bộ $O$; $\alpha$, $\beta$: biến Forward, Backward.`],
+/*23*/ [R`$$\hat b_j(k)=\frac{\sum_{t:\,o_t=v_k}\gamma_t(j)}{\sum_{t=1}^{T}\gamma_t(j)},\qquad \gamma_t(j)=P(q_t=j\mid O,\lambda)$$`, R`$\hat b_j(k)$: ước lượng mới của xác suất $j$ phát ký hiệu $v_k$; $\gamma_t(j)$: xác suất hậu nghiệm ở $j$ tại $t$; tử số chỉ cộng những $t$ có $o_t=v_k$.`],
+/*24*/ [R`$$k=\underbrace{(N-1)}_{\pi}+\underbrace{N(N-1)}_{A}+\underbrace{N(M-1)}_{B}$$`, R`$N$: số trạng thái; $M$: số ký hiệu quan sát; mỗi phân phối xác suất có tổng bằng 1 nên mất một bậc tự do.`],
+/*25*/ [R`$$\log\delta_t(j)=\max_i\big[\log\delta_{t-1}(i)+\log a_{ij}\big]+\log b_j(o_t),\qquad \log\sum_i e^{x_i}=m+\log\sum_i e^{x_i-m}$$`, R`Viterbi: đổi nhân thành cộng trong log. Forward có tổng ⇒ dùng log-sum-exp với $m=\max_i x_i$, hoặc chuẩn hóa $\alpha$ mỗi bước (scaling).`]
+  ];
+  window.EXAMS['6101'].items.forEach((it, i) => { it.f = F[i]; });
+})();

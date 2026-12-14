@@ -140,3 +140,5 @@ h2.part{margin:26px 0 4px;font-size:18px}
 .legend{font-size:14.5px;color:var(--text);margin-top:4px}
 
 @media (max-width:520px){.fbox .katex-display{font-size:.9em}}
+.fbox .a4ref{margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);font-size:.9em}
+.fbox .a4ref .muted{opacity:.75}

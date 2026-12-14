@@ -345,3 +345,6 @@ window.EXAMS["6101"] = {
   ];
   window.EXAMS['6101'].items.forEach((it, i) => { it.f = F[i]; });
 })();
+
+/* Vị trí công thức trên tờ A4 viết tay */
+(function () { const A4 = [[1], [4], [6], [2], [2], [7], [8], [8], [8], [7], [11], [11], [11], [11], [13], [13], [14], [14], [15], [15], [16], [20], [20], [14], [16, 22]]; window.EXAMS['6101'].items.forEach((it, i) => { it.a4 = A4[i]; }); })();

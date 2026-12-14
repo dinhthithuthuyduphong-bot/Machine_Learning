@@ -47,10 +47,21 @@
     });
   }
 
+  // Mục trên tờ A4 viết tay (to_a4.html) – giữ đồng bộ với số mục trong trang đó
+  const A4SEC = {1:'Chuẩn hóa · Hồi quy tuyến tính',2:'Hồi quy Logistic',3:'Cây quyết định',4:'SVM',5:'PCA',
+    6:'Bias – Variance',7:'Mạng nơ-ron – lan truyền tiến',8:'Lan truyền ngược',9:'Softmax + cross-entropy',10:'Tối ưu',11:'CNN',12:'Hồi quy theo xác suất',
+    13:'Chuỗi Markov',14:'HMM',15:'Forward / Backward',16:'Viterbi',17:'Posterior decoding',18:'Đánh giá phân loại',19:'Số kiểm tra nhanh',
+    20:'Baum–Welch',21:'Hội tụ & bẫy khởi tạo',22:'Ổn định số',23:'Chọn mô hình · ứng dụng',24:'Naive Bayes',25:'K-Means',26:'KNN',27:'Checklist bẫy'};
+  const a4side = n => n <= 5 ? 'Tờ 1 mặt trước' : n <= 12 ? 'Tờ 1 mặt sau' : n <= 19 ? 'Tờ 2 mặt trước' : 'Tờ 2 mặt sau';
+  function a4ref(item) {
+    if (!item.a4) return '';
+    return '<div class="a4ref">📄 Trên <a href="to_a4.html">tờ A4</a>: ' + item.a4.map(n => `<b>mục ${n}</b> ${A4SEC[n]} <span class="muted">(${a4side(n)})</span>`).join(' · ') + '</div>';
+  }
+
   function fbox(item) {
     if (!item.f) return '';
     const kh = item.f[1] ? `<div class="legend"><b>Ký hiệu:</b> ${item.f[1]}</div>` : '';
-    return `<div class="fbox"><div class="fh">📐 ${item.f[2] || 'Công thức áp dụng'}</div>${splitDisplay(item.f[0])}${kh}</div><div class="fh">✍️ Lời giải từng bước</div>`;
+    return `<div class="fbox"><div class="fh">📐 ${item.f[2] || 'Công thức áp dụng'}</div>${splitDisplay(item.f[0])}${kh}${a4ref(item)}</div><div class="fh">✍️ Lời giải từng bước</div>`;
   }
 
   function mcq(item, box, idx) {

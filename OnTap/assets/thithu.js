@@ -165,7 +165,10 @@ ${wrong.length ? ` Câu sai: <b>${wrong.join(', ')}</b>.` : ''}${blank.length ? 
       else if (pick === it.ans) { mark.textContent = '✔ Đúng'; mark.className = 'mark verdict ok'; }
       else { mark.textContent = `✘ Sai (bạn chọn ${L[pick]})`; mark.className = 'mark verdict bad'; }
       const sol = box.querySelector('.sol');
-      const fb = it.f ? `<div class="fbox"><div class="fh">📐 Công thức áp dụng</div>${it.f[0]}<div class="legend"><b>Ký hiệu:</b> ${it.f[1]}</div></div>` : '';
+      const A4SEC = {1:'Chuẩn hóa · Hồi quy tuyến tính',2:'Hồi quy Logistic',3:'Cây quyết định',4:'SVM',5:'PCA',6:'Bias – Variance',7:'Mạng nơ-ron – lan truyền tiến',8:'Lan truyền ngược',9:'Softmax + cross-entropy',10:'Tối ưu',11:'CNN',12:'Hồi quy theo xác suất',13:'Chuỗi Markov',14:'HMM',15:'Forward / Backward',16:'Viterbi',17:'Posterior decoding',18:'Đánh giá phân loại',19:'Số kiểm tra nhanh',20:'Baum–Welch',21:'Hội tụ & bẫy khởi tạo',22:'Ổn định số',23:'Chọn mô hình · ứng dụng',24:'Naive Bayes',25:'K-Means',26:'KNN',27:'Checklist bẫy'};
+      const side = n => n <= 5 ? 'Tờ 1 mặt trước' : n <= 12 ? 'Tờ 1 mặt sau' : n <= 19 ? 'Tờ 2 mặt trước' : 'Tờ 2 mặt sau';
+      const a4 = it.a4 ? '<div class="a4ref">📄 Trên <a href="to_a4.html">tờ A4</a>: ' + it.a4.map(n => `<b>mục ${n}</b> ${A4SEC[n]} <span class="muted">(${side(n)})</span>`).join(' · ') + '</div>' : '';
+      const fb = it.f ? `<div class="fbox"><div class="fh">📐 Công thức áp dụng</div>${it.f[0]}<div class="legend"><b>Ký hiệu:</b> ${it.f[1]}</div>${a4}</div>` : '';
       sol.innerHTML = `<div><span class="lbl">Đáp án: ${L[it.ans]}</span></div>${fb}<div class="fh">✍️ Lời giải từng bước</div>${it.steps}`;
       sol.classList.add('show');
     });

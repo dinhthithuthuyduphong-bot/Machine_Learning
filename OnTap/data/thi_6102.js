@@ -264,3 +264,6 @@ cột thứ nhất của $B$ ứng với ký hiệu $a$. Chuỗi quan sát dài 
   ];
   window.EXAMS['6102'].items.forEach((it, i) => { it.f = F[i]; });
 })();
+
+/* Vị trí công thức trên tờ A4 viết tay */
+(function () { const A4 = [[18], [25], [5], [1], [4], [9], [9], [9], [9], [2], [11], [11], [11], [11], [13], [13], [20], [21], [15], [14, 27], [15], [16], [23], [13], [15]]; window.EXAMS['6102'].items.forEach((it, i) => { it.a4 = A4[i]; }); })();

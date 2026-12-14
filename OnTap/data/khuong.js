@@ -1,0 +1,183 @@
+/* Bộ câu hỏi – Thầy Khương (HMM-1, HMM-2). Mỗi câu ghi nguồn trong slide. */
+const R = String.raw;
+const SRV = R`<div class="note"><b>Server Health Monitor (slide HMM-1):</b> trạng thái {N, O}, quan sát {L, H}.
+$$\pi=(0.6,\ 0.4),\quad A=\begin{bmatrix}0.8&0.2\\0.3&0.7\end{bmatrix},\quad B=\begin{bmatrix}0.9&0.1\\0.2&0.8\end{bmatrix}$$ (hàng/cột theo thứ tự N, O; cột của $B$ theo thứ tự L, H).</div>`;
+const src = s => `<div class="src">Nguồn: ${s}</div>`;
+window.QUIZ = { sections: [
+/* ------------------------------------------------------------------ */
+{ id:'mc', short:'Chuỗi Markov', title:'1. Chuỗi Markov (HMM-1 §1)', desc:'Phân phối dừng, hội tụ, chu kỳ, thời gian chạm, Markov bậc 2.', items:[
+{ t:'mcq', topic:'Chu kỳ', q:R`Chuỗi Markov có $P=\begin{bmatrix}0&1&0\\0&0&1\\1&0&0\end{bmatrix}$. Phát biểu nào đúng?`+src('Self-check (1), HMM-1'),
+  opts:['Không có phân phối dừng','$\\pi^*=(1/3,1/3,1/3)$ và $P^n$ hội tụ về $\\pi^*$','$\\pi^*=(1/3,1/3,1/3)$ nhưng $P^n$ không bao giờ hội tụ','Có vô số phân phối dừng'], ans:2,
+  exp:R`$\pi^*=(1/3,1/3,1/3)$ thỏa $\pi^*P=\pi^*$, nhưng chu trình 3 bước có chu kỳ $d=3$ nên $P^n$ quay vòng mãi. Có $\pi^*$ duy nhất <b>không</b> bảo đảm hội tụ.` },
+{ t:'mcq', topic:'Hội tụ', q:R`Một chuỗi Markov hữu hạn, <b>tối giản</b>, có ít nhất một trạng thái có khuyên ($p_{ii}\gt0$). Chuỗi có luôn hội tụ về phân phối dừng duy nhất từ mọi phân phối ban đầu không?`+src('Check yourself, HMM-1 tr.11'),
+  opts:['Không, vì cần mọi trạng thái đều có khuyên','Có: tối giản + một khuyên ⇒ không tuần hoàn ⇒ ergodic ⇒ hội tụ','Không, vì chuỗi có thể có nhiều phân phối dừng','Chỉ hội tụ nếu bắt đầu từ trạng thái có khuyên'], ans:1,
+  exp:R`Trong chuỗi tối giản mọi trạng thái có cùng chu kỳ; một khuyên làm chu kỳ bằng 1 ⇒ không tuần hoàn. Tối giản + không tuần hoàn (hữu hạn) ⇒ $\mu^{(0)}P^n\to\pi^*$ với mọi $\mu^{(0)}$.` },
+{ t:'mcq', topic:'Phân phối dừng', q:R`Chuỗi 2 trạng thái có $p_{12}=0.25$, $p_{21}=0.75$. Phân phối dừng là`+src('Check yourself, HMM-1 tr.11'),
+  opts:['(0.25; 0.75)','(0.75; 0.25)','(0.5; 0.5)','(0.4; 0.6)'], ans:1,
+  exp:R`Cân bằng dòng: $0.25\pi_1=0.75\pi_2$ ⇒ $\pi_1=3\pi_2$ ⇒ $\pi^*=(0.75,0.25)$.` },
+{ t:'mcq', topic:'Markov bậc 2', q:R`Một HMM bậc 2 ($q_t$ phụ thuộc $q_{t-1},q_{t-2}$) trên $N$ trạng thái được đổi sang HMM bậc 1. Độ phức tạp thời gian Viterbi mới (tận dụng các chuyển hợp lệ thưa) là`+src('Self-check (8), HMM-1; Phụ lục A2'),
+  opts:['$O(TN^2)$','$O(TN^3)$','$O(TN^4)$','$O(T^2N^2)$'], ans:1,
+  exp:R`Có $N^2$ siêu trạng thái $(u,v)$, mỗi cái chỉ có $N$ cạnh hợp lệ tới $(v,w)$ ⇒ $T\cdot N^2\cdot N=O(TN^3)$. Làm ngây thơ trên $N^2$ trạng thái mới tốn $O(TN^4)$.` },
+{ t:'tl', topic:'Bài HMM-1-E1', q:R`Chuỗi 2 trạng thái có $P=\begin{bmatrix}0.6&0.4\\0.2&0.8\end{bmatrix}$. Tìm phân phối dừng $\pi^*$ và tính $P^2$. Vì sao $\mu^{(0)}P^n\to\pi^*$ với mọi $\mu^{(0)}$?`+src('Bài tập HMM-1-E1'),
+  fields:[{l:'π*₁',a:1/3,tol:0.0006,show:'1/3'},{l:'π*₂',a:2/3,tol:0.0006,show:'2/3'},{l:'(P²)₁₁',a:0.44},{l:'(P²)₁₂',a:0.56},{l:'(P²)₂₂',a:0.72}],
+  sol:R`<p>$0.4\pi_1=0.2\pi_2$ ⇒ $\pi_2=2\pi_1$ ⇒ $\pi^*=(1/3,\ 2/3)$.</p>
+<p>$P^2=\begin{bmatrix}0.6\cdot0.6+0.4\cdot0.2&0.6\cdot0.4+0.4\cdot0.8\\0.2\cdot0.6+0.8\cdot0.2&0.2\cdot0.4+0.8\cdot0.8\end{bmatrix}=\begin{bmatrix}0.44&0.56\\0.28&0.72\end{bmatrix}$.</p>
+<p>Mọi phần tử của $P$ đều dương ⇒ tối giản và không tuần hoàn (có khuyên) ⇒ theo định lý hội tụ ergodic, $\mu^{(0)}P^n\to\pi^*$ với mọi phân phối ban đầu.</p>` },
+{ t:'tl', topic:'Bài HMM-1-E2', q:R`Chuỗi hỏng hóc 3 trạng thái 0 (Healthy), 1 (Degraded), 2 (Failed), $D=\{2\}$, với $p_{00}=0.5,\ p_{01}=0.5$; $p_{10}=0.2,\ p_{11}=0.2,\ p_{12}=0.6$. Tính thời gian chạm kỳ vọng $h_0,h_1$.`+src('Bài tập HMM-1-E2 (biến thể của ví dụ tr.10, nơi $h_0=6.5$, $h_1=4.5$)'),
+  fields:[{l:'h₀',a:13/3,tol:0.002,show:'13/3 ≈ 4.3333'},{l:'h₁',a:7/3,tol:0.002,show:'7/3 ≈ 2.3333'}],
+  sol:R`<p>$h_0=1+0.5h_0+0.5h_1$ ⇒ $h_0=2+h_1$.</p><p>$h_1=1+0.2h_0+0.2h_1$ ⇒ $0.8h_1=1+0.2(2+h_1)$ ⇒ $0.6h_1=1.4$ ⇒ $h_1=\frac73\approx2.3333$, $h_0=\frac{13}{3}\approx4.3333$.</p><p>So với ví dụ gốc ($p_{12}=0.4$): xác suất hỏng tăng nên thời gian chạm giảm.</p>` },
+]},
+/* ------------------------------------------------------------------ */
+{ id:'model', short:'Mô hình HMM', title:'2. Mô hình HMM & độc lập có điều kiện (HMM-1 §2)', desc:'Tiên đề, d-separation, ý nghĩa vật lý, số tham số.', items:[
+{ t:'mcq', topic:'Độc lập có điều kiện', q:R`Trong một HMM, phát biểu độc lập có điều kiện nào <b>luôn</b> đúng?`+src('Self-check (2), HMM-1'),
+  opts:['$o_3\\perp o_1$','$o_3\\perp o_1\\mid o_2$','$o_3\\perp o_1\\mid q_2$','$q_3\\perp q_1\\mid o_2$'], ans:2,
+  exp:R`$q_2$ d-tách quá khứ $(o_1,q_1)$ khỏi tương lai $(q_3,o_3)$. Các quan sát không độc lập biên, và điều kiện theo $o_2$ không chặn được đường đi qua chuỗi ẩn.` },
+{ t:'mcq', topic:'Quan sát', q:R`Phát biểu nào về chuỗi quan sát $(o_t)$ của HMM là đúng?`+src('Slide tr.14 & “Common mistakes”, HMM-1'),
+  opts:['$(o_t)$ là chuỗi Markov bậc 1','Các $o_t$ độc lập với nhau','$(o_t)$ không phải chuỗi Markov bậc 1: $o_t$ phụ thuộc $o_1..o_{t-1}$ thông qua chuỗi ẩn','$o_t$ chỉ phụ thuộc $o_{t-1}$'], ans:2,
+  exp:R`Giả định chỉ áp lên chuỗi ẩn và phát xạ. Lề hóa $Q$ khiến $o_t$ phụ thuộc toàn bộ quá khứ quan sát.` },
+{ t:'mcq', topic:'Ý nghĩa vật lý', q:R`Trong HMM nhận dạng giọng nói (mô hình Bakis trái→phải), ma trận $A$ chủ yếu mô tả`+src('Bảng “Physical meaning of (π, A, B)”, HMM-1 tr.15'),
+  opts:['Phổ âm thanh (MFCC) của từng đơn vị âm','Thời lượng và thứ tự các đơn vị âm vị; $a_{ij}=0$ cấm nhảy ngược','Phân bố từ vựng','Tần suất nucleotide C/G'], ans:1,
+  exp:R`$B$ mô tả phổ âm thanh của từng đơn vị; $A$ mô tả thứ tự/thời lượng. Số 0 trong $A$ ép topology trái→phải và được Baum–Welch giữ nguyên.` },
+{ t:'mcq', topic:'Số tham số', q:R`HMM rời rạc $N=3$, $M=4$. Số tham số tự do là`+src('HMM-1 tr.13 (liên hệ Mock Exam HK261 Q24)'),
+  opts:['12','17','21','24'], ans:1,
+  exp:R`$(N-1)+N(N-1)+N(M-1)=2+6+9=17$. <b>Chú ý:</b> slide HMM-1 tr.13 ghi dạng rút gọn “$=N^2+NM-1$”, nhưng khai triển đúng là $N-1+N^2-N+NM-N=N^2+NM-N-1$ ($=9+12-3-1=17$); dùng “$N^2+NM-1$” sẽ ra 20 (đáp án nhiễu C). Nên dùng dạng $(N-1)+N(N-1)+N(M-1)$.` },
+]},
+/* ------------------------------------------------------------------ */
+{ id:'eval', short:'Forward/Backward', title:'3. Đánh giá: Forward, Backward, dữ liệu khuyết (HMM-1 §3)', desc:'Tính P(O|λ), γ, lề hóa quan sát khuyết bằng b_j(?) = 1.', items:[
+{ t:'mcq', topic:'Bất biến', q:R`Với chuỗi dài $T=10$, giá trị $\sum_{i=1}^N\alpha_2(i)\beta_2(i)$ bằng`+src('Self-check (3), HMM-1'),
+  opts:['$P(o_1,o_2\\mid\\lambda)$','$P(o_1,\\dots,o_{10}\\mid\\lambda)$','1','$P(q_2\\mid O,\\lambda)$'], ans:1,
+  exp:R`$\alpha_t(i)\beta_t(i)=P(O,q_t=i\mid\lambda)$; tổng theo $i$ cho $P(O\mid\lambda)$ với <b>mọi</b> $t$.` },
+{ t:'mcq', topic:'β_T', q:R`Trong Backward, vì sao $\beta_T(i)=1$ chứ không phải $b_i(o_T)$?`+src('Check yourself & Common mistakes, HMM-1'),
+  opts:['Vì $b_i(o_T)$ luôn bằng 1','Vì $\\beta_T$ là xác suất của phần quan sát tương lai sau $T$ – rỗng; $b_i(o_T)$ đã nằm trong $\\alpha_T(i)$, gán vào sẽ đếm trùng','Để tránh underflow','Vì Backward chạy từ $t=1$'], ans:1,
+  exp:R`$\beta_t(i)=P(o_{t+1}..o_T\mid q_t=i)$; tại $t=T$ không còn quan sát nào phía sau.` },
+{ t:'mcq', topic:'Dữ liệu khuyết', q:R`Để tính chính xác $P(o_1,?,o_3\mid\lambda)$ bằng Forward, giá trị thay cho $b_j(o_2)$ là`+src('Self-check (4), HMM-1'),
+  opts:['0','$1/M$','1','$\\max_kb_j(v_k)$'], ans:2,
+  exp:R`Lề hóa theo mọi ký hiệu: $\sum_kb_j(v_k)=1$. Dùng $1/M$ là sai (đó là thay bằng phân phối đều, không phải lề hóa).` },
+{ t:'tl', topic:'Bài HMM-1-E3', q:SRV+R`Tính $P(O\mid\lambda)$ bằng Forward cho $O=(H,L)$ và kiểm tra bằng cách liệt kê cả $2^2=4$ đường trạng thái.`+src('Bài tập HMM-1-E3'),
+  fields:[{l:'α₁(N)',a:0.06},{l:'α₁(O)',a:0.32},{l:'α₂(N)',a:0.1296,tol:0.00006},{l:'α₂(O)',a:0.0472,tol:0.00006},{l:'P(O|λ)',a:0.1768,tol:0.00006}],
+  sol:R`<p>$\alpha_1(N)=0.6\cdot0.1=0.06$; $\alpha_1(O)=0.4\cdot0.8=0.32$.</p>
+<p>$\alpha_2(N)=(0.06\cdot0.8+0.32\cdot0.3)\cdot0.9=0.144\cdot0.9=0.1296$; $\alpha_2(O)=(0.06\cdot0.2+0.32\cdot0.7)\cdot0.2=0.236\cdot0.2=0.0472$.</p>
+<p>$P=0.1296+0.0472=0.1768$.</p>
+<p>Vét cạn: NN $0.06\cdot0.8\cdot0.9=0.0432$; NO $0.06\cdot0.2\cdot0.2=0.0024$; ON $0.32\cdot0.3\cdot0.9=0.0864$; OO $0.32\cdot0.7\cdot0.2=0.0448$ ⇒ tổng $0.1768$ ✔ (slide HMM-2-E3 cũng ghi $P(H,L)=0.1768$).</p>` },
+{ t:'tl', topic:'Bài HMM-1-E4', q:SRV+R`Quan sát đầu bị khuyết: $O=(?,H)$. Tính bảng Forward và $P(O\mid\lambda)$, rồi kiểm tra với $P(L,H)+P(H,H)$.`+src('Bài tập HMM-1-E4'),
+  fields:[{l:'α₁(N)',a:0.6},{l:'α₁(O)',a:0.4},{l:'α₂(N)',a:0.06},{l:'α₂(O)',a:0.32},{l:'P(?,H)',a:0.38}],
+  sol:R`<p>$b_j(?)=1$ ⇒ $\alpha_1=\pi=(0.6,0.4)$.</p>
+<p>$\alpha_2(N)=(0.6\cdot0.8+0.4\cdot0.3)\cdot0.1=0.6\cdot0.1=0.06$; $\alpha_2(O)=(0.6\cdot0.2+0.4\cdot0.7)\cdot0.8=0.4\cdot0.8=0.32$. $P=0.38$.</p>
+<p>Kiểm tra: $P(L,H)=0.0456+0.1312=0.1768$ (slide tr.19); $P(H,H)=\alpha_2=(0.0144,\ 0.1888)$ ⇒ $0.2032$. Tổng $0.1768+0.2032=0.38$ ✔. (Để ý $\alpha_1=\pi$ nên $P(?,H)=\pi A\,b(H)=P(q_2\text{ phát }H)$.)</p>` },
+{ t:'tl', topic:'Khuyết ở giữa', q:SRV+R`Tính $P(H,?,L\mid\lambda)$ bằng Forward với $b_j(?)=1$.`+src('Bài luyện thêm theo mục “Missing observations”, HMM-1 tr.20'),
+  fields:[{l:'α₂(N)',a:0.144,tol:0.00006},{l:'α₂(O)',a:0.236,tol:0.00006},{l:'α₃(N)',a:0.1674,tol:0.00006},{l:'α₃(O)',a:0.0388,tol:0.00006},{l:'P(H,?,L)',a:0.2062,tol:0.00006}],
+  sol:R`<p>$\alpha_1=(0.06,0.32)$. $t=2$ (khuyết): $\alpha_2(N)=0.06\cdot0.8+0.32\cdot0.3=0.144$; $\alpha_2(O)=0.06\cdot0.2+0.32\cdot0.7=0.236$.</p>
+<p>$t=3$ ($L$): $\alpha_3(N)=(0.144\cdot0.8+0.236\cdot0.3)\cdot0.9=0.186\cdot0.9=0.1674$; $\alpha_3(O)=(0.144\cdot0.2+0.236\cdot0.7)\cdot0.2=0.194\cdot0.2=0.0388$.</p>
+<p>$P=0.2062=P(H,L,L)+P(H,H,L)=0.117848+0.088352$ ✔.</p>` },
+{ t:'tl', topic:'Backward & γ', q:SRV+R`Với $O=(H,L)$ (có $P=0.1768$), tính $\beta_1(N),\beta_1(O)$ và $\gamma_1(N),\gamma_2(N)$.`+src('Phần đầu bài tập HMM-2-E3'),
+  fields:[{l:'β₁(N)',a:0.76},{l:'β₁(O)',a:0.41},{l:'γ₁(N)',a:0.2579,tol:0.0006},{l:'γ₂(N)',a:0.7330,tol:0.0006}],
+  sol:R`<p>$\beta_2=(1,1)$. $\beta_1(N)=0.8\cdot0.9+0.2\cdot0.2=0.76$; $\beta_1(O)=0.3\cdot0.9+0.7\cdot0.2=0.41$. Kiểm tra: $0.06\cdot0.76+0.32\cdot0.41=0.0456+0.1312=0.1768$ ✔.</p>
+<p>$\gamma_1(N)=\frac{0.06\cdot0.76}{0.1768}=0.2579$, $\gamma_1(O)=0.7421$. $\gamma_2(N)=\frac{0.1296}{0.1768}=0.7330$, $\gamma_2(O)=0.2670$.</p>` },
+]},
+/* ------------------------------------------------------------------ */
+{ id:'dec', short:'Viterbi & Posterior', title:'4. Giải mã: Viterbi, log-space, Posterior decoding (HMM-1 §4)', desc:'Bellman, độ phức tạp, log 0 = −∞, chuỗi không hợp lệ.', items:[
+{ t:'mcq', topic:'Độ phức tạp', q:R`Độ phức tạp thời gian và bộ nhớ (cho bảng con trỏ ngược) của Viterbi với $N$ trạng thái, chiều dài $T$ là`+src('Self-check (5), HMM-1'),
+  opts:['Thời gian $O(TN)$, bộ nhớ $O(TN)$','Thời gian $O(TN^2)$, bộ nhớ $O(N)$','Thời gian $O(TN^2)$, bộ nhớ $O(TN)$','Thời gian $O(T^2N)$, bộ nhớ $O(TN)$'], ans:2,
+  exp:R`$T$ bước × $N^2$ chuyển ⇒ $O(TN^2)$; bảng $\psi$ cần $O(TN)$ để truy vết ($\delta$ chỉ cần $O(N)$ cuộn).` },
+{ t:'mcq', topic:'Bellman', q:R`Cơ sở để Viterbi dùng quy hoạch động là`+src('HMM-1 tr.25'),
+  opts:['Định lý Bayes','Nguyên lý tối ưu Bellman: mọi tiền tố của đường tối ưu tới $(t,j)$ cũng tối ưu cho đỉnh trước $(t-1,i)$, kết hợp tính Markov bậc 1','Bất đẳng thức Jensen','Tính lồi của log-likelihood'], ans:1,
+  exp:R`Nhờ tính Markov, phần tương lai sau $(t,j)$ không phụ thuộc cách đi tới $(t,j)$, nên chỉ cần giữ đường tốt nhất tới mỗi ô.` },
+{ t:'mcq', topic:'log 0', q:R`Trong Viterbi không gian log, nếu $a_{ij}=0$ thì $\log a_{ij}$ nên biểu diễn là`+src('Self-check (7), HMM-1'),
+  opts:['0','−1','$-\\infty$','$-10^{-6}$ hoặc $\\log(10^{-9})$'], ans:2,
+  exp:R`$-\infty$ là phần tử hấp thụ cho phép cộng và trung hòa cho max ⇒ cắt tỉa chính xác. Thay bằng số âm hữu hạn làm rò xác suất sang chuyển bị cấm.` },
+{ t:'mcq', topic:'Posterior decoding', q:R`Vì sao Posterior decoding có thể trả về chuỗi $Q$ với $P(O,Q\mid\lambda)=0$?`+src('Self-check (6), HMM-1'),
+  opts:['Do Forward–Backward bị underflow','Vì nó cực đại $\\gamma_t(i)$ độc lập tại từng $t$, bỏ qua việc $a_{\\hat q_t\\hat q_{t+1}}$ có thể bằng 0','Vì Viterbi chỉ là xấp xỉ','Vì $\\sum_i\\gamma_t(i)\\ne1$'], ans:1,
+  exp:R`Posterior tối thiểu lỗi Hamming từng bước, không ràng buộc tính hợp lệ của cả chuỗi. Viterbi tối đa xác suất toàn chuỗi (0–1 loss) nên luôn hợp lệ.` },
+{ t:'mcq', topic:'Viterbi vs Posterior', q:R`Phát biểu nào đúng?`+src('HMM-1 tr.24, Phụ lục A3'),
+  opts:['Nếu mọi $a_{ij}\\gt0$ thì Viterbi và Posterior luôn trùng nhau','Viterbi tối thiểu kỳ vọng số bước sai (Hamming)','Hai cách có thể khác nhau ngay cả khi mọi $a_{ij}\\gt0$: nhiều đường vừa phải qua A (tổng thắng) vs một đường tốt nhất qua B (max thắng)','Posterior luôn cho xác suất chung lớn hơn Viterbi'], ans:2,
+  exp:R`Posterior dùng tổng (sum-product), Viterbi dùng max (max-product) – hai semiring khác nhau trên cùng lưới trellis.` },
+{ t:'tl', topic:'Bài HMM-1-E5', q:SRV+R`Chạy Viterbi bằng tay cho $O=(H,L)$: tính $\delta_2(N),\delta_2(O)$, xác suất đường tốt nhất $P^*$ và tỷ lệ hậu nghiệm $P(Q_{Vit}\mid O,\lambda)$ (biết $P(O)=0.1768$). Nhập trạng thái tại $t=1$ của đường tốt nhất (1 = N, 2 = O).`+src('Bài tập HMM-1-E5'),
+  fields:[{l:'δ₂(N)',a:0.0864,tol:0.00006},{l:'δ₂(O)',a:0.0448,tol:0.00006},{l:'P*',a:0.0864,tol:0.00006},{l:'P(Q_Vit | O)',a:0.4887,tol:0.0006},{l:'q₁* (1=N, 2=O)',a:2,tol:0}],
+  sol:R`<p>$\delta_1=(0.06,\ 0.32)$.</p>
+<p>Tới N: $\max(0.06\cdot0.8,\ 0.32\cdot0.3)=\max(0.048,0.096)=0.096$ từ O ⇒ $\delta_2(N)=0.096\cdot0.9=0.0864$, $\psi_2(N)=O$.</p>
+<p>Tới O: $\max(0.06\cdot0.2,\ 0.32\cdot0.7)=0.224$ từ O ⇒ $\delta_2(O)=0.224\cdot0.2=0.0448$, $\psi_2(O)=O$.</p>
+<p>$q_2^*=N$ (vì $0.0864\gt0.0448$), $q_1^*=\psi_2(N)=O$ ⇒ $Q_{Vit}=(O,N)$, $P^*=0.0864$, tỷ lệ $0.0864/0.1768=48.87\%$.</p>` },
+{ t:'tl', topic:'Viterbi 3 bước', q:SRV+R`Chạy Viterbi cho $O=(H,H,L)$. Tính $\delta_2(O)$, $\delta_3(N)$, $\delta_3(O)$, $P^*$ và cho biết đường tốt nhất (nhập trạng thái $q_1^*,q_2^*,q_3^*$ với 1 = N, 2 = O).`+src('Bài luyện thêm theo ví dụ tr.27, HMM-1'),
+  fields:[{l:'δ₂(O)',a:0.1792,tol:0.00006},{l:'δ₃(N)',a:0.048384,tol:0.000006},{l:'δ₃(O)',a:0.025088,tol:0.000006},{l:'q₁*',a:2,tol:0},{l:'q₂*',a:2,tol:0},{l:'q₃*',a:1,tol:0}],
+  sol:R`<p>$\delta_1=(0.06,0.32)$. $t=2$ (H): $\delta_2(N)=\max(0.048,0.096)\cdot0.1=0.0096$ ($\psi=O$); $\delta_2(O)=\max(0.012,0.224)\cdot0.8=0.1792$ ($\psi=O$).</p>
+<p>$t=3$ (L): $\delta_3(N)=\max(0.0096\cdot0.8,\ 0.1792\cdot0.3)\cdot0.9=\max(0.00768,0.05376)\cdot0.9=0.048384$ ($\psi=O$);<br>$\delta_3(O)=\max(0.0096\cdot0.2,\ 0.1792\cdot0.7)\cdot0.2=0.12544\cdot0.2=0.025088$ ($\psi=O$).</p>
+<p>Truy vết: $q_3^*=N$, $q_2^*=\psi_3(N)=O$, $q_1^*=\psi_2(O)=O$ ⇒ $(O,O,N)$, $P^*=0.048384$ (đúng bằng đường lớn nhất khi vét cạn 8 đường; $P(O)=0.088352$).</p>` },
+{ t:'tl', topic:'Log-space', q:R`Viterbi log-space (log tự nhiên) với Server Health Monitor, $O=(L,H)$. Tính $\tilde\delta_1(N)=\log0.54$ và $\tilde\delta_2(O)$. Kiểm tra $e^{\tilde\delta_2(O)}$ bằng $\delta_2(O)=0.0864$ của slide.`+src('HMM-1 tr.27–28'),
+  fields:[{l:'δ̃₁(N)',a:Math.log(0.54),tol:0.0006,show:'ln 0.54 ≈ −0.6162'},{l:'δ̃₂(O)',a:Math.log(0.0864),tol:0.0006,show:'ln 0.0864 ≈ −2.4488'}],
+  sol:R`<p>$\tilde\delta_1(N)=\log0.6+\log0.9=-0.5108-0.1054=-0.6162$; $\tilde\delta_1(O)=\log0.4+\log0.2=-0.9163-1.6094=-2.5257$.</p>
+<p>$\tilde\delta_2(O)=\max(-0.6162+\log0.2,\ -2.5257+\log0.7)+\log0.8=\max(-2.2256,\ -2.8824)-0.2231=-2.4488$.</p>
+<p>$e^{-2.4488}=0.0864$ ✔. Nhân thành cộng, max giữ nguyên vì log đồng biến.</p>` },
+{ t:'tl', topic:'Bẫy Posterior', q:R`Phản ví dụ trong slide: 3 trạng thái, $\pi=(0.4,0.3,0.3)$, $A=\begin{bmatrix}0.5&0&0.5\\0&0.9&0.1\\0&0.9&0.1\end{bmatrix}$, $B=\begin{bmatrix}0.9&0.1\\0.5&0.5\\0.5&0.5\end{bmatrix}$ (cột $v_0,v_1$), $O=(v_0,v_1)$. Tính $P(O\mid\lambda)$, $\gamma_1(S_1)$, $\gamma_2(S_2)$ và xác suất của đường Viterbi.`+src('HMM-1 tr.29'),
+  fields:[{l:'P(O|λ)',a:0.258,tol:0.00006},{l:'γ₁(S₁)',a:0.4186,tol:0.0006},{l:'γ₂(S₂)',a:0.5233,tol:0.0006},{l:'P(O, Q_Vit)',a:0.09,tol:0.00006}],
+  sol:R`<p>$\alpha_1=(0.36,\ 0.15,\ 0.15)$. $\alpha_2(j)=\big[\sum_i\alpha_1(i)a_{ij}\big]b_j(v_1)$: $S_1$: $0.18\cdot0.1=0.018$; $S_2$: $(0.135+0.135)\cdot0.5=0.135$; $S_3$: $(0.18+0.015+0.015)\cdot0.5=0.105$ ⇒ $P=0.258$.</p>
+<p>$\beta_1(i)=\sum_ja_{ij}b_j(v_1)$: $\beta_1=(0.3,\ 0.5,\ 0.5)$ ⇒ $\gamma_1=(0.108,0.075,0.075)/0.258=(0.4186,0.2907,0.2907)$ → chọn $S_1$.</p>
+<p>$\gamma_2=\alpha_2/P=(0.0698,\ 0.5233,\ 0.4070)$ → chọn $S_2$. Nhưng $a_{12}=0$ ⇒ đường $(S_1,S_2)$ có xác suất 0!</p>
+<p>Viterbi: đường tốt nhất $(S_1,S_3)$: $0.36\cdot0.5\cdot0.5=0.09$.</p>` },
+]},
+/* ------------------------------------------------------------------ */
+{ id:'bw', short:'Baum–Welch', title:'5. Học: Baum–Welch (EM) & bẫy khởi tạo (HMM-2 §1)', desc:'γ, ξ, bước M, mẫu số T−1 vs T, khởi tạo A = I, đối xứng, số 0 cấu trúc.', items:[
+{ t:'mcq', topic:'Bảo đảm', q:R`Baum–Welch bảo đảm điều gì với $\ell(\lambda)=\log P(O\mid\lambda)$?`+src('Self-check (1), HMM-2'),
+  opts:['Đạt cực đại toàn cục sau hữu hạn bước','$\\ell(\\lambda^{(r+1)})\\ge\\ell(\\lambda^{(r)})$, hội tụ tới một điểm dừng','$\\ell$ lõm chặt','Không phụ thuộc khởi tạo'], ans:1,
+  exp:R`EM chỉ bảo đảm đơn điệu và hội tụ tới điểm dừng (cực đại địa phương hoặc điểm yên ngựa) ⇒ chạy nhiều lần khởi tạo ngẫu nhiên.` },
+{ t:'mcq', topic:'Số 0 cấu trúc', q:R`Khởi tạo $a^{(0)}_{23}=0$. Sau 50 vòng Baum–Welch, $a^{(50)}_{23}$ bằng`+src('Self-check (2), HMM-2'),
+  opts:['$1/N$','Tùy thuộc $O$','0','1'], ans:2,
+  exp:R`$\xi_t(2,3)\propto a_{23}=0$ ở mọi bước ⇒ tử số của $\hat a_{23}$ luôn 0. Tương tự với số 0 trong $\pi^{(0)}$ và $B^{(0)}$.` },
+{ t:'mcq', topic:'Khởi tạo A = I', q:R`Khởi tạo HMM 3 trạng thái với $A^{(0)}=I_3$ và $B^{(0)}$ ngẫu nhiên, chạy 100 vòng Baum–Welch. $A^{(100)}$ sẽ là`+src('Check yourself, HMM-2 tr.13; “Trap A” tr.11'),
+  opts:['Ma trận đều $1/3$','Vẫn là $I_3$: mọi $a_{ij}$ với $i\\ne j$ bằng 0 mãi, trạng thái không bao giờ chuyển được','Hội tụ về $A$ thật','Ngẫu nhiên'], ans:1,
+  exp:R`Đây là bẫy khởi tạo bằng ma trận đơn vị (đề cương HK252 nhắc trực tiếp). Sửa: khởi tạo ngẫu nhiên (Dirichlet) nhiều lần, hoặc dùng K-means khởi tạo $B^{(0)}$.` },
+{ t:'mcq', topic:'Khởi tạo đều', q:R`Nếu khởi tạo $\pi_i=1/N$, $a_{ij}=1/N$, $b_j(k)=1/M$ (đều tuyệt đối) thì`+src('“Trap B”, HMM-2 tr.11'),
+  opts:['EM hội tụ nhanh hơn','Mọi trạng thái có posterior giống nhau và mãi không phân biệt được (điểm bất động đối xứng)','Likelihood giảm dần','Bước M chia cho 0'], ans:1,
+  exp:R`Các trạng thái hoàn toàn đối xứng nên cập nhật y hệt nhau. Slide: cả $A^{(0)}=I$ lẫn khởi tạo đều dừng ở $\log P=-5.5452$ ngay vòng 2.` },
+{ t:'mcq', topic:'Mẫu số', q:R`Trong $\hat a_{ij}=\sum_{t=1}^{T-1}\xi_t(i,j)/\sum_{t=1}^{T-1}\gamma_t(i)$, vì sao mẫu số dừng ở $T-1$?`+src('Check yourself & “Denominator trap”, HMM-2'),
+  opts:['Để tránh underflow','Vì tại $t=T$ không còn chuyển trạng thái nào; tính tới $T$ làm $\\sum_j\\hat a_{ij}\\lt1$','Vì $\\gamma_T=0$','Vì $\\xi$ định nghĩa tới $T$'], ans:1,
+  exp:R`$\sum_{t=1}^{T-1}\gamma_t(i)$ = số lần kỳ vọng <b>rời</b> $i$. Ngược lại $\hat b_j(k)$ chia cho $\sum_{t=1}^T\gamma_t(j)$ (tính cả $t=T$ vì tại $T$ vẫn có phát xạ).` },
+{ t:'mcq', topic:'Viterbi training', q:R`Viterbi training khác Baum–Welch ở điểm nào?`+src('Self-check (8), HMM-2'),
+  opts:['Dùng đếm cứng theo một đường tốt nhất thay vì đếm mềm $\\gamma,\\xi$','Luôn đạt $P(O\\mid\\lambda)$ cao hơn','Tốn $O(TN^3)$','Không phụ thuộc khởi tạo'], ans:0,
+  exp:R`Hard EM / segmental K-means: nhanh, ít bộ nhớ, nhưng tối ưu $\max_QP(O,Q\mid\lambda)$ chứ không phải $P(O\mid\lambda)$, và có thể đánh giá thấp phương sai tham số.` },
+{ t:'mcq', topic:'Nhiều chuỗi', q:R`Huấn luyện trên $R$ chuỗi độc lập. Cách làm đúng là`+src('HMM-2 tr.10 & Common mistakes'),
+  opts:['Nối tất cả thành một chuỗi dài rồi chạy Baum–Welch','Chạy Forward–Backward trên từng chuỗi, cộng các số đếm kỳ vọng qua mọi chuỗi rồi mới chuẩn hóa','Huấn luyện $R$ mô hình rồi lấy trung bình tham số','Chỉ dùng chuỗi dài nhất'], ans:1,
+  exp:R`Nối chuỗi tạo các chuyển giả ở ranh giới và làm lệch $\hat\pi$. $\hat\pi_i=\frac1R\sum_r\gamma_1^{(r)}(i)$.` },
+{ t:'tl', topic:'Bài HMM-2-E3', q:SRV+R`Một vòng Baum–Welch trên $O=(H,L)$ ($P=0.1768$, $\alpha_1=(0.06,0.32)$, $\alpha_2=(0.1296,0.0472)$, $\beta_1=(0.76,0.41)$, $\beta_2=(1,1)$). Tính $\xi_1(N,N)$, $\xi_1(O,N)$, $\hat a_{NN}$, $\hat a_{ON}$, $\hat b_N(L)$.`+src('Bài tập HMM-2-E3'),
+  fields:[{l:'ξ₁(N,N)',a:0.2443,tol:0.0006},{l:'ξ₁(O,N)',a:0.4887,tol:0.0006},{l:'â_NN',a:0.9474,tol:0.0006},{l:'â_ON',a:0.6585,tol:0.0006},{l:'b̂_N(L)',a:0.7397,tol:0.0006}],
+  sol:R`<p>$\xi_1(i,j)=\alpha_1(i)a_{ij}b_j(L)\beta_2(j)/P$:<br>
+$\xi_1(N,N)=0.06\cdot0.8\cdot0.9/0.1768=0.0432/0.1768=0.2443$; $\xi_1(N,O)=0.06\cdot0.2\cdot0.2/0.1768=0.0136$;<br>
+$\xi_1(O,N)=0.32\cdot0.3\cdot0.9/0.1768=0.4887$; $\xi_1(O,O)=0.32\cdot0.7\cdot0.2/0.1768=0.2534$.</p>
+<p>$\gamma_1=(0.2579,0.7421)$ (= tổng hàng của $\xi_1$ ✔), $\gamma_2=(0.7330,0.2670)$.</p>
+<p>$\hat\pi=(0.2579,\ 0.7421)$. $\hat a_{NN}=0.2443/0.2579=0.9474$, $\hat a_{NO}=0.0526$; $\hat a_{ON}=0.4887/0.7421=0.6585$, $\hat a_{OO}=0.3415$ (với $T=2$, mẫu số chỉ có $t=1$).</p>
+<p>$\hat b_N(L)=\gamma_2(N)/(\gamma_1(N)+\gamma_2(N))=0.7330/0.9909=0.7397$, $\hat b_N(H)=0.2603$; $\hat b_O(L)=0.2670/1.0091=0.2646$, $\hat b_O(H)=0.7354$.</p>` },
+{ t:'tl', topic:'Bước M (dạng đề)', q:R`Sau bước E trên chuỗi $T=4$ có bảng: <div class="tbl"><table><tr><th>t</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><td>$o_t$</td><td>L</td><td>H</td><td>H</td><td>L</td></tr><tr><td>$\gamma_t(1)$</td><td>0.7</td><td>0.2</td><td>0.3</td><td>0.6</td></tr><tr><td>$\xi_t(1,1)$</td><td>0.1</td><td>0.1</td><td>0.2</td><td>–</td></tr></table></div>Tính $\hat\pi_1$, $\hat a_{11}$, $\hat b_1(L)$.`+src('Dạng bài theo công thức bước M, HMM-2 tr.8 (số liệu tự đặt)'),
+  fields:[{l:'π̂₁',a:0.7},{l:'â₁₁',a:1/3,tol:0.0006,show:'0.4/1.2 ≈ 0.3333'},{l:'b̂₁(L)',a:1.3/1.8,tol:0.0006,show:'1.3/1.8 ≈ 0.7222'}],
+  sol:R`<p>$\hat\pi_1=\gamma_1(1)=0.7$.</p><p>$\hat a_{11}=\frac{0.1+0.1+0.2}{0.7+0.2+0.3}=\frac{0.4}{1.2}=0.3333$ (mẫu số chỉ tới $T-1=3$).</p><p>$\hat b_1(L)=\frac{0.7+0.6}{0.7+0.2+0.3+0.6}=\frac{1.3}{1.8}=0.7222$ (mẫu số tới $T=4$).</p>` },
+]},
+/* ------------------------------------------------------------------ */
+{ id:'num', short:'Scaling & mở rộng', title:'6. Ổn định số & mở rộng (HMM-2 §2–4)', desc:'Scaling c_t, log-sum-exp, Gaussian HMM, thời gian lưu trú, HMM vs CRF.', items:[
+{ t:'mcq', topic:'Scaling', q:R`Với các hệ số scaling $c_1..c_T$ của Rabiner, $\log P(O\mid\lambda)$ bằng`+src('Self-check (3), HMM-2'),
+  opts:['$\\sum_t\\log c_t$','$-\\sum_t\\log c_t$','$\\log\\sum_tc_t$','$-\\log c_T$'], ans:1,
+  exp:R`$\prod_tc_t=1/P(O\mid\lambda)$ vì $\sum_j\hat\alpha_T(j)=1$.` },
+{ t:'mcq', topic:'γ scaled', q:R`Trong Baum–Welch có scaling, $\gamma_t(i)$ bằng`+src('Self-check (4), HMM-2'),
+  opts:['$\\hat\\alpha_t(i)\\hat\\beta_t(i)$','$c_t\\hat\\alpha_t(i)\\hat\\beta_t(i)$','$\\hat\\alpha_t(i)\\hat\\beta_t(i)/c_t$','$\\hat\\alpha_t(i)+\\hat\\beta_t(i)$'], ans:2,
+  exp:R`$\hat\alpha_t\hat\beta_t=C_tD_t\alpha_t\beta_t=\frac{c_t}{P}\alpha_t\beta_t=c_t\gamma_t$ ⇒ chia cho $c_t$. Quên chia là lỗi cài đặt số 1.` },
+{ t:'mcq', topic:'Underflow', q:R`Phát biểu nào đúng về tràn số dưới?`+src('HMM-1 tr.28; HMM-2 tr.14–17'),
+  opts:['Viterbi và Forward đều lấy log trực tiếp được','Viterbi lấy log trực tiếp (max–cộng); Forward có tổng nên cần scaling $c_t$ hoặc log-sum-exp','Chỉ cần dùng float64','Scaling chỉ dùng cho Viterbi'], ans:1,
+  exp:R`Slide: Forward không scaling tràn về 0.0 từ $T\approx1500$; scaling và LSE cho cùng $\log P$.` },
+{ t:'mcq', topic:'Gaussian HMM', q:R`Vì sao Viterbi của Gaussian HMM thắng phân lớp từng khung khi các mật độ chồng lấn?`+src('Self-check (5), HMM-2'),
+  opts:['Vì dùng nhiều tham số phát xạ hơn','Vì ma trận $A$ áp đặt tính bền theo thời gian, lọc bỏ các nhiễu đơn lẻ','Vì mật độ Gauss có tổng bằng 1','Vì tránh không gian log'], ans:1,
+  exp:R`Thí nghiệm trong slide: 91% so với 77% (+14 điểm %). $\log a_{01}\ll\log a_{00}$ phạt việc nhảy qua lại.` },
+{ t:'mcq', topic:'CRF', q:R`Ưu điểm mô hình hóa chính của Linear-chain CRF so với HMM rời rạc là`+src('Self-check (6), HMM-2'),
+  opts:['Giải mã nhanh hơn $O(TN^2)$','Không cần dữ liệu có nhãn','Cho phép đặc trưng chồng lấn tùy ý trên toàn bộ chuỗi $O$, không cần giả định độc lập đầu ra','Không cần hàm phân hoạch'], ans:2,
+  exp:R`CRF mô hình $P(Q\mid O)$ trực tiếp (phân biệt), huấn luyện lồi, nhưng cần nhãn. HMM là mô hình sinh $P(O,Q)$.` },
+{ t:'mcq', topic:'Thời gian lưu trú', q:R`Trong HMM chuẩn, số bước liên tiếp ở trạng thái $i$ (khuyên $a_{ii}$) có phân phối`+src('Self-check (7), HMM-2'),
+  opts:['Đều','Gauss','Hình học với trung bình $1/(1-a_{ii})$','Poisson'], ans:2,
+  exp:R`$P(d)=a_{ii}^{d-1}(1-a_{ii})$, mode luôn ở $d=1$. HSMM thay bằng phân phối thời lượng tường minh.` },
+{ t:'tl', topic:'Bài HMM-2-E5 & scaling', q:R`(a) Tính $\mathrm{LSE}(-1000,-1001)$ đến 4 chữ số thập phân mà không bị underflow. (b) Scaling 1000 bước cho mọi $c_t\approx2$: $\log_2P(O\mid\lambda)\approx$? (c) $a_{ii}=0.9$: thời gian lưu trú trung bình?`+src('Bài tập HMM-2-E5; Check yourself tr.18; Self-check (7)'),
+  fields:[{l:'(a) LSE',a:-999.6867,tol:0.0006},{l:'(b) log₂ P',a:-1000,tol:0.5},{l:'(c) Thời gian lưu trú',a:10}],
+  sol:R`<p>(a) $m=-1000$: $\mathrm{LSE}=-1000+\log(e^0+e^{-1})=-1000+\log1.3679=-1000+0.3133=-999.6867$. Tính trực tiếp $e^{-1000}$ sẽ tràn về 0 rồi $\log0=-\infty$.</p>
+<p>(b) $\log_2P=-\sum_t\log_2c_t\approx-1000\cdot1=-1000$, tức $P\approx2^{-1000}$.</p>
+<p>(c) $1/(1-0.9)=10$ bước.</p>` },
+{ t:'tl', topic:'Scaling bằng tay', q:SRV+R`Chạy Forward có scaling trên $O=(L,H,H)$: tính $c_1$, $\hat\alpha_1(N)$, $c_2$ và kiểm tra $-\sum_t\log c_t=\log0.088352$ (biết $c_3\approx2.0011$).`+src('Bài luyện theo HMM-2 tr.15 (số liệu ví dụ HMM-1)'),
+  fields:[{l:'c₁',a:1/0.62,tol:0.0006,show:'1/0.62 ≈ 1.6129'},{l:'α̂₁(N)',a:0.54/0.62,tol:0.0006,show:'0.8710'},{l:'c₂',a:3.5068,tol:0.001},{l:'log P = −Σ log c_t',a:Math.log(0.088352),tol:0.001,show:'≈ −2.4264'}],
+  sol:R`<p>$\tilde\alpha_1=(0.54,0.08)$, tổng $0.62$ ⇒ $c_1=1/0.62=1.6129$, $\hat\alpha_1=(0.8710,0.1290)$.</p>
+<p>$\tilde\alpha_2(N)=(0.8710\cdot0.8+0.1290\cdot0.3)\cdot0.1=0.07355$; $\tilde\alpha_2(O)=(0.8710\cdot0.2+0.1290\cdot0.7)\cdot0.8=0.21161$; tổng $0.28516$ ⇒ $c_2=3.5068$.</p>
+<p>$-(\ln1.6129+\ln3.5068+\ln2.0011)=-(0.4780+1.2547+0.6937)=-2.4264=\ln0.088352$ ✔.</p>` },
+]},
+]};

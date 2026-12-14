@@ -17,6 +17,8 @@
     <a class="active" href="index.html">Lý thuyết</a>
     <a href="thay_trang.html">Bài tập Thầy Trang</a>
     <a href="thay_lan.html">Bài tập Thầy Lân</a>
+    <a href="thay_khuong.html">Bài tập Thầy Khương</a>
+    <a href="on_thi_hk252.html">Ôn thi HK252</a>
     <a href="de_thi_thu.html">Đề thi thử 6101</a>
   </nav>
   <button class="theme-btn" id="themeBtn" title="Sáng / tối">🌓</button>
@@ -25,12 +27,14 @@
 <main class="wrap">
 <div class="hero">
   <h1>Tóm tắt lý thuyết &amp; công thức – Học máy và ứng dụng (CO5175)</h1>
-  <p>Tổng hợp từ slide của Thầy Trang (B1–B5) và Thầy Lân (B6–B9), kèm “bản đồ dạng bài” rút ra từ đề thi thử mã 6101. Bấm vào từng mục để mở.</p>
+  <p>Tổng hợp từ slide của Thầy Trang (B1–B5) và Thầy Lân (B6–B9), Thầy Khương (HMM-1, HMM-2) và giới hạn thi HK252, kèm “bản đồ dạng bài” rút ra từ đề thi thử mã 6101. Bấm vào từng mục để mở.</p>
 </div>
 
 <div class="cards">
   <a class="card trang" href="thay_trang.html"><b>📝 Luyện tập – Thầy Trang</b><span>Cây quyết định, hồi quy tuyến tính/logistic, regularization, mạng nơ-ron, SVM</span></a>
   <a class="card lan" href="thay_lan.html"><b>📝 Luyện tập – Thầy Lân</b><span>Chuỗi Markov, HMM, hồi quy theo MLE, MLP, tối ưu huấn luyện, CNN</span></a>
+  <a class="card kh" href="thay_khuong.html"><b>📝 Luyện tập – Thầy Khương</b><span>HMM: Forward/Backward, dữ liệu khuyết, Viterbi log-space, Posterior decoding, Baum–Welch, scaling</span></a>
+  <a class="card exam" href="on_thi_hk252.html"><b>🎯 Ôn thi HK252 (theo đề cương)</b><span>SVM, Logistic &amp; Precision/Recall, Naive Bayes, K-Means, KNN</span></a>
   <a class="card exam" href="de_thi_thu.html"><b>🎯 Đề thi thử 6101 (tương tác)</b><span>25 câu, bấm OK để xem đáp án và lời giải chi tiết</span></a>
 </div>
 
@@ -39,7 +43,9 @@
   <li><a href="#trang">Phần A – Thầy Trang</a></li>
   <li><a href="#lan">Phần B – Thầy Lân</a></li>
   <li><a href="#dang">Phần C – 25 dạng bài từ đề thi thử</a></li>
-  <li><a href="#a4">Phần D – Gợi ý 2 tờ A4 mang vào phòng thi</a></li>
+  <li><a href="#khuong">Phần D – Thầy Khương (HMM)</a></li>
+  <li><a href="#hk252">Phần E – Giới hạn thi HK252</a></li>
+  <li><a href="#a4">Phần F – Gợi ý 2 tờ A4 mang vào phòng thi</a></li>
 </ol></div>
 
 <!-- ============================ PHẦN A ============================ -->
@@ -318,8 +324,161 @@ Số tham số lớp conv: $(F\cdot F\cdot D+1)\cdot K$ &nbsp; (bỏ bias: $F^2D
 </table></div>
 </section>
 
+<!-- ============================ PHẦN E ============================ -->
+<section class="part" id="khuong">
+<h2>Phần D – Thầy Khương: HMM <span class="tag kh">HMM-1, HMM-2</span></h2>
+<p>Tóm tắt từ <i>CO5175_HMM-1_Markov-Evaluation-Decoding</i> và <i>CO5175_HMM-2_BaumWelch-Scaling-Applications</i> (TS. Nguyễn An Khương, v3.0). Ví dụ chạy xuyên suốt hai slide: <b>Server Health Monitor</b>.</p>
+<div class="formula">Trạng thái {N (Normal), O (Overloaded)}, quan sát {L (Low), H (High)}:
+$$\pi=(0.6,\ 0.4),\qquad A=\begin{bmatrix}0.8&0.2\\0.3&0.7\end{bmatrix},\qquad B=\begin{bmatrix}b_N(L)=0.9&b_N(H)=0.1\\b_O(L)=0.2&b_O(H)=0.8\end{bmatrix}$$</div>
+
+<details class="topic" open><summary>D1. Chuỗi Markov (HMM-1 §1)</summary><div class="body">
+<ul>
+<li><b>Ma trận ngẫu nhiên hàng</b> (row-stochastic): $p_{ij}\ge0$, mỗi hàng tổng bằng 1. Nếu $\mu^{(0)}$ là phân phối (vector hàng) thì $\mu^{(n)}=\mu^{(0)}P^n$.</li>
+<li><b>Markov bậc 1, thuần nhất</b>: $P(q_{t+1}=j\mid q_1,\dots,q_t=i)=P(q_{t+1}=j\mid q_t=i)=p_{ij}$. Chapman–Kolmogorov: xác suất $n$ bước là phần tử $(i,j)$ của $P^n$.</li>
+<li><b>Markov bậc 2</b>: $P(q_{t+1}\mid q_1..q_t)=P(q_{t+1}\mid q_{t-1},q_t)$ → đưa về chuỗi bậc 1 trên <b>siêu trạng thái</b> $(q_{t-1},q_t)$, có $N^2$ trạng thái. Mỗi siêu trạng thái $(u,v)$ chỉ có $N$ trạng thái kế tiếp hợp lệ $(v,w)$ ⇒ Forward/Viterbi tốn $O(TN^3)$ (thay vì $O(TN^4)$ nếu làm ngây thơ).</li>
+<li><b>Phân phối dừng</b> $\pi^*P=\pi^*$, $\sum\pi^*_i=1$; hai trạng thái: $\pi_1^*p_{12}=\pi_2^*p_{21}$. Ví dụ server: $0.2\pi_N=0.3\pi_O$ ⇒ $\pi^*=(0.6,0.4)$.</li>
+<li><b>Định lý hội tụ ergodic</b>: chuỗi hữu hạn <b>tối giản</b> + <b>không tuần hoàn</b> ($d(i)=\gcd\{n:(P^n)_{ii}\gt0\}=1$) ⇒ $\mu^{(0)}P^n\to\pi^*$ với mọi $\mu^{(0)}$. Phản ví dụ: $P=\begin{bmatrix}0&1\\1&0\end{bmatrix}$ có $\pi^*=(0.5,0.5)$ nhưng dao động mãi.</li>
+<li><b>Thời gian chạm kỳ vọng</b> (first-step analysis): $h_i=0$ nếu $i\in D$; $h_i=1+\sum_{j\notin D}p_{ij}h_j$ nếu $i\notin D$. Ví dụ chuỗi hỏng hóc 3 trạng thái trong slide: $h_1=4.5$, $h_0=6.5$.</li>
+</ul></div></details>
+
+<details class="topic" open><summary>D2. Mô hình HMM (HMM-1 §2)</summary><div class="body">
+<ul>
+<li>$\lambda=(\pi,A,B)$: $\pi_i=P(q_1=i)$, $a_{ij}=P(q_{t+1}=j\mid q_t=i)$, $b_j(k)=P(o_t=v_k\mid q_t=j)$.</li>
+<li><b>Số tham số tự do</b>: $(N-1)+N(N-1)+N(M-1)=N^2+NM-N-1$ (ví dụ $N=3,M=4$ ⇒ $2+6+9=17$). <i>Slide tr.13 ghi rút gọn “$N^2+NM-1$” – khai triển lại thì thiếu $-N$; ví dụ 17 của slide là đúng.</i></li>
+<li><b>Hai tiên đề độc lập có điều kiện</b>: (1) chuyển trạng thái Markov bậc 1: $P(q_t\mid q_{1:t-1},o_{1:t-1})=P(q_t\mid q_{t-1})$; (2) quan sát chỉ phụ thuộc trạng thái hiện tại: $P(o_t\mid q_{1:T},o_{\ne t})=P(o_t\mid q_t)$.</li>
+</ul>
+<div class="formula">$$P(O,Q\mid\lambda)=\pi_{q_1}b_{q_1}(o_1)\prod_{t=2}^T a_{q_{t-1}q_t}b_{q_t}(o_t)$$</div>
+<div class="note"><b>Lưu ý quan trọng:</b> các quan sát $o_1..o_T$ <b>không</b> độc lập biên và <b>không</b> tạo thành chuỗi Markov; chính việc điều kiện theo $q_t$ mới tách quá khứ khỏi tương lai (d-separation), ví dụ $o_3\perp o_1\mid q_2$.</div>
+<h4>Ý nghĩa vật lý của $(\pi,A,B)$</h4>
+<div class="tbl"><table><tr><th>Lĩnh vực</th><th>Trạng thái ẩn</th><th>Quan sát</th><th>Ý nghĩa A và B</th></tr>
+<tr><td>Nhận dạng giọng nói</td><td>Đơn vị âm vị con</td><td>Vector MFCC đã lượng tử hóa</td><td>A: thời lượng &amp; thứ tự âm vị (trái→phải); B: phổ âm thanh của từng đơn vị</td></tr>
+<tr><td>Tin sinh học (CpG island)</td><td>CpG island / nền</td><td>Nucleotide {A,C,G,T}</td><td>A: phân bố độ dài island; B: tần suất C/G cao bên trong island</td></tr>
+<tr><td>Giám sát server / mạng</td><td>Normal / Overloaded / Attack</td><td>Mức độ trễ, mất gói</td><td>A: độ bền của chế độ (lỗi theo đợt); B: hồ sơ đo đạc nhiễu theo chế độ</td></tr>
+<tr><td>Gán nhãn từ loại (NLP)</td><td>Nhãn ngữ pháp</td><td>Từ</td><td>A: ngữ pháp bigram; B: xác suất từ vựng</td></tr></table></div>
+<p>$a_{ij}=0$ cấm chuyển trực tiếp $i\to j$ (vd. mô hình Bakis trái→phải trong giọng nói). Trong Baum–Welch, số 0 cấu trúc này được giữ nguyên mãi.</p>
+<p><b>Ba bài toán (Rabiner 1989):</b> (1) Đánh giá $P(O\mid\lambda)$ → Forward–Backward $O(TN^2)$, dùng phân lớp $\arg\max_c P(O\mid\lambda^{(c)})$; (2) Giải mã $Q^*=\arg\max_QP(Q\mid O,\lambda)$ → Viterbi hoặc Posterior decoding; (3) Học $\lambda^*=\arg\max_\lambda P(O\mid\lambda)$ → Baum–Welch (EM). Vét cạn tốn $\Theta(TN^T)$; $N=10,T=100$ ⇒ $10^{100}$ đường đi.</p>
+</div></details>
+
+<details class="topic" open><summary>D3. Đánh giá: Forward, Backward, dữ liệu khuyết (HMM-1 §3)</summary><div class="body">
+<div class="formula">Forward: $\alpha_t(j)=P(o_1..o_t,q_t=j\mid\lambda)$; $\ \alpha_1(j)=\pi_jb_j(o_1)$; $\ \alpha_t(j)=\big[\sum_i\alpha_{t-1}(i)a_{ij}\big]b_j(o_t)$; $\ P(O\mid\lambda)=\sum_j\alpha_T(j)$.<br>
+Backward: $\beta_t(i)=P(o_{t+1}..o_T\mid q_t=i,\lambda)$; $\ \beta_T(i)=1$; $\ \beta_t(i)=\sum_ja_{ij}b_j(o_{t+1})\beta_{t+1}(j)$.<br>
+Bất biến: $P(O\mid\lambda)=\sum_i\alpha_t(i)\beta_t(i)$ với <b>mọi</b> $t$; $\ \gamma_t(i)=\alpha_t(i)\beta_t(i)/P(O\mid\lambda)$. Độ phức tạp $\Theta(TN^2)$.</div>
+<p><b>Ví dụ trong slide</b> $O=(L,H,H)$: $\alpha_1=(0.54,0.08)$, $\alpha_2=(0.0456,0.1312)$, $\alpha_3=(0.007584,0.080768)$ ⇒ $P(O\mid\lambda)=0.088352$ (khớp vét cạn 8 đường). $\beta_2=(0.24,0.59)$, $\beta_1=(0.1136,0.3376)$; $\gamma_1(N)=0.6943$, $\gamma_2(N)=0.1239$, $\gamma_3(N)=0.0858$.</p>
+<p><b>Vì sao $\beta_T(i)=1$ chứ không phải $b_i(o_T)$?</b> Vì $\alpha_T(i)$ đã chứa $b_i(o_T)$; phần “tương lai” sau $T$ là rỗng. Gán $b_i(o_T)$ sẽ đếm trùng.</p>
+<h4>Quan sát bị khuyết – lề hóa chính xác (marginalization)</h4>
+<div class="formula">Nếu $o_t=\,?$ thì $\sum_{k=1}^Mb_j(v_k)=1$ ⇒ đặt $\boxed{b_j(?)=1}$ cho mọi $j$ trong Forward (và Backward). Kết quả là $P(O_{obs}\mid\lambda)$ chính xác, vẫn $O(TN^2)$, không cần điền giá trị giả.</div>
+<p>Ví dụ slide: $O=(L,?,H)$ ⇒ $\alpha_2=(0.456,0.164)$, $\alpha_3=(0.0414,0.1648)$, $P=0.2062=P(L,L,H)+P(L,H,H)=0.117848+0.088352$. Hai giá trị khuyết liên tiếp: chỉ việc đặt $b_j(\cdot)=1$ ở cả hai bước.</p>
+</div></details>
+
+<details class="topic" open><summary>D4. Giải mã: Viterbi, log-space, Posterior decoding (HMM-1 §4)</summary><div class="body">
+<table><tr><th></th><th>Viterbi (MAP toàn cục)</th><th>Posterior decoding</th></tr>
+<tr><td>Mục tiêu</td><td>$\arg\max_QP(Q\mid O,\lambda)=\arg\max_QP(O,Q\mid\lambda)$</td><td>$\hat q_t=\arg\max_i\gamma_t(i)$ độc lập tại từng $t$</td></tr>
+<tr><td>Hàm mất mát tối thiểu</td><td>0–1 loss trên cả chuỗi</td><td>Kỳ vọng lỗi Hamming (số bước sai)</td></tr>
+<tr><td>Đường đi hợp lệ?</td><td>Luôn hợp lệ</td><td><b>Có thể không hợp lệ</b> (đi qua $a_{ij}=0$)</td></tr></table>
+<div class="formula"><b>Nguyên lý tối ưu Bellman</b>: mọi tiền tố của đường tối ưu kết thúc tại $(t,j)$ cũng tối ưu cho đỉnh trước đó ⇒ quy hoạch động:
+$$\delta_1(j)=\pi_jb_j(o_1),\quad\delta_t(j)=\max_i[\delta_{t-1}(i)a_{ij}]\,b_j(o_t),\quad\psi_t(j)=\arg\max_i[\delta_{t-1}(i)a_{ij}]$$
+Truy vết $q_T^*=\arg\max_j\delta_T(j)$, $q_t^*=\psi_{t+1}(q_{t+1}^*)$. <b>Thời gian $\Theta(TN^2)$, bộ nhớ $\Theta(TN)$</b> cho bảng $\psi$ ($\delta$ chỉ cần $O(N)$ cuộn).</div>
+<p>Ví dụ slide $O=(L,H,H)$: $\delta_1=(0.54,0.08)$, $\delta_2=(0.0432,0.0864)$, $\delta_3=(0.003456,0.048384)$ ⇒ $Q_{Vit}=(N,O,O)$, $P(O,Q_{Vit})=0.048384$, chiếm $54.76\%$ khối xác suất.</p>
+<h4>Viterbi trong không gian log</h4>
+<div class="formula">$$\tilde\delta_1(j)=\log\pi_j+\log b_j(o_1),\qquad\tilde\delta_t(j)=\max_i[\tilde\delta_{t-1}(i)+\log a_{ij}]+\log b_j(o_t)$$
+Xử lý xác suất 0: <b>$\log0=-\infty$</b>, với $(-\infty)+c=-\infty$, $\max(-\infty,x)=x$ ⇒ cắt tỉa sạch các chuyển/phát xạ bị cấm. <b>Không</b> thay bằng $\log(10^{-9})$ (làm rò xác suất sang chuyển bị cấm).</div>
+<p>Float64 tràn dưới khoảng $2.2\times10^{-308}$ (chuỗi $T\ge1000$). Log biến max-tích thành max-tổng; còn Forward có tổng nên cần log-sum-exp hoặc scaling (HMM-2).</p>
+<h4>Bẫy Posterior decoding (phản ví dụ trong slide)</h4>
+<p>3 trạng thái, $a_{12}=0$, $\pi=(0.4,0.3,0.3)$, $A=\begin{bmatrix}0.5&0&0.5\\0&0.9&0.1\\0&0.9&0.1\end{bmatrix}$, $B=\begin{bmatrix}0.9&0.1\\0.5&0.5\\0.5&0.5\end{bmatrix}$, $O=(v_0,v_1)$: $\gamma_1=(0.4186,0.2907,0.2907)$ → $S_1$; $\gamma_2=(0.0698,0.5233,0.4070)$ → $S_2$. Posterior cho $(S_1,S_2)$ có xác suất <b>0</b>; Viterbi cho $(S_1,S_3)$ với $0.09$.</p>
+<p>Ngay cả khi mọi $a_{ij}\gt0$, hai cách vẫn có thể khác nhau: nhiều đường xác suất vừa phải cùng đi qua A (tổng thắng) trong khi đường tốt nhất duy nhất đi qua B (max thắng). <b>Forward và Viterbi là cùng một quy hoạch động trên hai semiring</b>: tổng–tích và max–tích (hoặc max–cộng trong log).</p>
+<p>Thời gian lưu trú trong trạng thái $i$ có phân phối hình học $P(d)=a_{ii}^{d-1}(1-a_{ii})$, trung bình $1/(1-a_{ii})$. Theo dõi thời gian thực không dùng được Backward (cần tương lai) → dùng lọc $\alpha_t(i)/\sum_j\alpha_t(j)$.</p>
+</div></details>
+
+<details class="topic" open><summary>D5. Học: Baum–Welch (EM) và bẫy khởi tạo (HMM-2 §1)</summary><div class="body">
+<ul><li>Nếu biết $Q$ (có giám sát): đếm tần suất $\hat a_{ij}=\frac{\#(i\to j)}{\#(i\to\cdot)}$, $\hat b_j(k)=\frac{\#(j\text{ phát }v_k)}{\#(j)}$.</li>
+<li>$Q$ ẩn: $\ell(\lambda)=\log\sum_QP(O,Q\mid\lambda)$ – tổng nằm trong log ⇒ không có nghiệm dạng đóng, <b>không lồi</b>. EM dùng bất đẳng thức Jensen tạo cận dưới, hàm phụ $\mathcal Q(\lambda,\lambda^{(r)})=\sum_QP(Q\mid O,\lambda^{(r)})\log P(O,Q\mid\lambda)$ tách thành 3 bài toán con cho $\pi,A,B$.</li></ul>
+<div class="formula"><b>Bước E</b>: $$\gamma_t(i)=\frac{\alpha_t(i)\beta_t(i)}{P(O\mid\lambda)},\qquad\xi_t(i,j)=\frac{\alpha_t(i)\,a_{ij}\,b_j(o_{t+1})\,\beta_{t+1}(j)}{P(O\mid\lambda)}\ (t\le T-1),\qquad\gamma_t(i)=\sum_j\xi_t(i,j)$$
+$\sum_{t=1}^{T-1}\xi_t(i,j)$ = số lần kỳ vọng chuyển $i\to j$; $\sum_{t=1}^{T-1}\gamma_t(i)$ = số lần kỳ vọng rời $i$; $\sum_{t=1}^T\gamma_t(j)$ = số lần kỳ vọng ở $j$.<br>
+<b>Bước M</b> (nhân tử Lagrange): $$\hat\pi_i=\gamma_1(i),\qquad\hat a_{ij}=\frac{\sum_{t=1}^{T-1}\xi_t(i,j)}{\sum_{t=1}^{T-1}\gamma_t(i)},\qquad\hat b_j(k)=\frac{\sum_{t=1}^T\mathbb 1[o_t=v_k]\gamma_t(j)}{\sum_{t=1}^T\gamma_t(j)}$$
+<b>Bẫy mẫu số</b>: $\hat a$ chia tới $T-1$ (để $\sum_j\hat a_{ij}=1$), $\hat b$ chia tới $T$. Mỗi vòng $\Theta(TN^2)$.</div>
+<p>Ví dụ slide (một bước trên $O=(L,H,H)$): $\xi_1(N,O)=0.5770$, $\hat\pi=(0.6943,0.3057)$, $\hat a_{NN}=\frac{0.1173+0.0413}{0.6943+0.1239}=0.1939$, $\hat b_N(L)=0.7680$; likelihood tăng $0.088352\to0.351809$.</p>
+<h4>Hội tụ và bẫy khởi tạo</h4>
+<ul><li>Bảo đảm $\log P(O\mid\lambda^{(r+1)})\ge\log P(O\mid\lambda^{(r)})$, hội tụ tới <b>điểm dừng</b> (cực đại địa phương hoặc điểm yên ngựa), không nhất thiết toàn cục.</li>
+<li><b>Bẫy A – khởi tạo ma trận đơn vị $A^{(0)}=I$</b>: $\xi_t(i,j)\propto a^{(0)}_{ij}=0$ với $i\ne j$ ⇒ $\hat a_{ij}=0$ mãi mãi, <b>trạng thái không bao giờ chuyển được</b>.</li>
+<li><b>Bẫy B – đối xứng đều</b> ($\pi_i=1/N$, $a_{ij}=1/N$, $b_j(k)=1/M$): mọi trạng thái có $\gamma$ giống nhau và không bao giờ tách ra được (điểm bất động).</li>
+<li><b>Bất biến số 0 cấu trúc</b>: mọi số 0 trong $\pi^{(0)},A^{(0)},B^{(0)}$ giữ nguyên qua mọi vòng lặp – có ích để ép topology Bakis, là lỗi nếu vô tình.</li>
+<li>Cách sửa: khởi tạo ngẫu nhiên Dirichlet nhiều lần (giữ $\log P$ cao nhất) hoặc dùng K-means trên quan sát để khởi tạo $B^{(0)}$.</li>
+<li>Nhiều chuỗi: chạy Forward–Backward trên từng chuỗi rồi <b>cộng</b> số đếm kỳ vọng ($\hat\pi_i=\frac1R\sum_r\gamma_1^{(r)}(i)$); <b>không</b> nối các chuỗi thành một. <b>Viterbi training</b> (hard EM) dùng đếm cứng theo đường Viterbi – nhanh hơn nhưng tối ưu $\max_QP(O,Q)$ chứ không phải $P(O)$.</li></ul>
+</div></details>
+
+<details class="topic"><summary>D6. Ổn định số: scaling của Rabiner và log-sum-exp (HMM-2 §2)</summary><div class="body">
+<p>Forward không chuẩn hóa: chuỗi Dishonest Casino tràn về 0.0 khi $T=1500$ ⇒ Baum–Welch chia $0/0=$ NaN.</p>
+<div class="formula"><b>Scaling $c_t$</b>: $\tilde\alpha_t(j)=\big[\sum_i\hat\alpha_{t-1}(i)a_{ij}\big]b_j(o_t)$, $\ c_t=1/\sum_j\tilde\alpha_t(j)$, $\ \hat\alpha_t=c_t\tilde\alpha_t$ (tổng bằng 1). Backward dùng <b>cùng</b> $c_t$: $\hat\beta_T(i)=c_T$, $\hat\beta_t(i)=c_t\sum_ja_{ij}b_j(o_{t+1})\hat\beta_{t+1}(j)$.
+$$\prod_{t=1}^Tc_t=\frac{1}{P(O\mid\lambda)}\ \Rightarrow\ \log P(O\mid\lambda)=-\sum_{t=1}^T\log c_t$$
+Trong Baum–Welch các hệ số triệt tiêu: $\xi_t(i,j)=\hat\alpha_t(i)a_{ij}b_j(o_{t+1})\hat\beta_{t+1}(j)$ (không cần chia $P$), và $\gamma_t(i)=\hat\alpha_t(i)\hat\beta_t(i)/c_t$ (<b>quên chia $c_t$ là lỗi cài đặt số 1</b>).</div>
+<div class="formula"><b>Log-sum-exp</b>: $\mathrm{LSE}(x_1..x_N)=m+\log\sum_ie^{x_i-m}$, $m=\max_ix_i$ (nếu $m=-\infty$ thì trả $-\infty$). Vì $x_i-m\le0$ nên không tràn trên, và có ít nhất một số hạng bằng 1 nên không tràn dưới hoàn toàn.</div>
+<table><tr><th></th><th>Scaling $c_t$</th><th>Log-sum-exp</th></tr>
+<tr><td>Phép toán vòng trong</td><td>+, × (nhanh, hợp BLAS)</td><td>exp và log tại mọi $(t,j)$ (chậm hơn)</td></tr>
+<tr><td>Xác suất 0</td><td>Tự nhiên ($0\times x=0$)</td><td>Cần chặn $-\infty$</td></tr>
+<tr><td>Dải động cực lớn</td><td>Vẫn có thể tràn nếu một bước phát $10^{-320}$</td><td>Xử lý được mật độ log tùy ý (Gauss chiều cao)</td></tr></table>
+<p>Kiểm tra nhanh: $c_t\approx2$ cho 1000 bước ⇒ $\log_2P(O\mid\lambda)\approx-1000$. $\hat\alpha_T(j)$ chính là $\gamma_T(j)$ vì $\beta_T=1$ và $\hat\alpha_T$ đã chuẩn hóa.</p>
+</div></details>
+
+<details class="topic"><summary>D7. Phát xạ liên tục, mở rộng cấu trúc, HMM trong ML hiện đại (HMM-2 §3–4)</summary><div class="body">
+<ul><li><b>Gaussian HMM</b>: $b_j(o_t)=\mathcal N(o_t\mid\mu_j,\Sigma_j)$; bước E giữ nguyên; bước M là mô-men có trọng số $\gamma$: $\hat\mu_j=\frac{\sum_t\gamma_t(j)o_t}{\sum_t\gamma_t(j)}$, $\hat\Sigma_j=\frac{\sum_t\gamma_t(j)(o_t-\hat\mu_j)(o_t-\hat\mu_j)^T}{\sum_t\gamma_t(j)}$. <b>GMM-HMM</b>: $b_j=\sum_mw_{jm}\mathcal N(\cdot)$ (xương sống nhận dạng giọng nói cổ điển). Nếu $\Sigma_j\to0$ thì likelihood $\to+\infty$ ⇒ đặt sàn phương sai $\Sigma_j+\epsilon I$.</li>
+<li>Thí nghiệm trong slide: phân đoạn độ trễ server, hai chế độ chồng lấn mạnh: phân lớp từng khung (không dùng A) đạt 77%, Viterbi Gaussian HMM đạt 91% (+14 điểm %), vì $\log a_{01}\ll\log a_{00}$ đóng vai trò điều chuẩn theo thời gian.</li>
+<li><b>Topology Bakis</b> (trái→phải): $a_{ij}=0$ nếu $j\lt i$ hoặc $j\gt i+2$. <b>HSMM</b>: phân phối thời lượng tường minh, $O(TN^2D_{max})$. <b>Kalman filter</b>: trạng thái ẩn liên tục; Kalman smoothing là phiên bản liên tục của Forward–Backward.</li>
+<li><b>HMM (sinh – $P(O,Q)$) vs Linear-chain CRF (phân biệt – $P(Q\mid O)$)</b>: CRF huấn luyện lồi, cho phép đặc trưng chồng lấn trên toàn bộ $O$, vẫn giải mã bằng Viterbi, nhưng cần dữ liệu có nhãn. HMM hợp với: khám phá chế độ không giám sát, dữ liệu nhỏ, dữ liệu khuyết ($b_j(?)=1$), ràng buộc cấu trúc và dễ diễn giải, pipeline lai neural–xác suất (CTC, BiLSTM-CRF).</li>
+<li>So sánh: HMM $O(TN^2)$ nhớ ngắn; RNN/LSTM $O(Td^2)$; Transformer $O(T^2)$ toàn cục; SSM (S4/Mamba) $O(T)$ rất dài.</li>
+<li>Chọn $N$: log-likelihood trên tập giữ lại, BIC $=-2\log P+p\log T$. Ký hiệu chưa thấy khi huấn luyện: làm trơn Laplace/Dirichlet trong bước M.</li></ul>
+</div></details>
+</section>
+
+<!-- ============================ PHẦN F ============================ -->
+<section class="part" id="hk252">
+<h2>Phần E – Giới hạn thi HK252 (đề cương ôn tập) <span class="tag exam">Đề cương</span></h2>
+<div class="note">Đề cương gồm 6 chủ đề. Mục 1 (HMM) có đủ trong slide thầy Khương (Phần D). Các mục 2–6 được biên soạn <b>theo đề cương</b>: trong repo hiện <b>chưa có slide</b> về Naive Bayes, K-Means, KNN, Precision/Recall; phần SVM và Logistic dựa thêm vào slide Thầy Trang (Lecture 12, B4). Nên đối chiếu với slide gốc nếu bạn có. Bài tập luyện ở trang <a href="on_thi_hk252.html">Ôn thi HK252</a>.</div>
+<div class="tbl"><table><tr><th>Mục đề cương</th><th>Nội dung cần nắm</th><th>Xem ở</th></tr>
+<tr><td>1. HMM</td><td>Markov bậc 1/2, $\pi,A,B$ và ý nghĩa vật lý; Forward &amp; dữ liệu khuyết; Viterbi (Bellman, độ phức tạp, log-space, $\log0=-\infty$); Posterior decoding &amp; chuỗi không hợp lệ; Baum–Welch, $\xi$, khởi tạo $A=I$</td><td>D1–D6, <a href="thay_khuong.html">bài tập thầy Khương</a></td></tr>
+<tr><td>2. SVM</td><td>Tách tuyến tính 1D/2D/n chiều; lề $2/\|w\|$; soft-margin &amp; $C$; RBF, ma trận Gram, $\gamma\to\infty$; hinge loss vs logistic loss</td><td>A8, E1</td></tr>
+<tr><td>3. Logistic &amp; NN</td><td>Logit, odds ratio; ngưỡng vs Precision/Recall/F1; CE và đạo hàm theo $z$; MSE + sigmoid gây triệt tiêu gradient; L2</td><td>A4, A5, E2</td></tr>
+<tr><td>4. Naive Bayes</td><td>Định lý Bayes; giả định độc lập có điều kiện &amp; quá tự tin; Multinomial NB cho văn bản</td><td>E3</td></tr>
+<tr><td>5. K-Means</td><td>WCSS, không lồi, cực tiểu địa phương; Lloyd hội tụ hữu hạn bước; L1 → K-Medians</td><td>E4</td></tr>
+<tr><td>6. KNN</td><td>KD-Tree / Ball-Tree; ảnh hưởng của $K$ từ 1 đến $N$</td><td>E5</td></tr></table></div>
+
+<details class="topic"><summary>E1. SVM theo đề cương</summary><div class="body">
+<ul><li><b>Tách tuyến tính</b>: trong 1D biên quyết định là một <b>điểm</b> (ngưỡng); 2D là đường thẳng; $n$ chiều là siêu phẳng $w^Tx+b=0$ ($n-1$ chiều). Dữ liệu 1D kiểu “−, +, −” (lớp + nằm giữa) không tách được bằng một ngưỡng nhưng tách được sau khi ánh xạ $x\mapsto(x,x^2)$.</li>
+<li><b>Lề</b>: siêu phẳng lề $w^Tx+b=\pm1$ ⇒ độ rộng lề $=\dfrac{2}{\|w\|}$; khoảng cách điểm tới siêu phẳng $=\dfrac{|w^Tx+b|}{\|w\|}$. Hard-margin: $\min\frac12\|w\|^2$ s.t. $y_i(w^Tx_i+b)\ge1$.</li></ul>
+<div class="formula">Soft-margin: $$\min_{w,b,\xi}\ \frac12\|w\|^2+C\sum_i\xi_i\quad\text{s.t. } y_i(w^Tx_i+b)\ge1-\xi_i,\ \xi_i\ge0$$ $\xi_i$ (biến nới lỏng): $0$ = đúng và ngoài lề; $0\lt\xi_i\le1$ = trong lề nhưng đúng phía; $\xi_i\gt1$ = phân loại sai. $C$ lớn → phạt nặng lỗi, lề hẹp → dễ <b>overfit</b>; $C$ nhỏ → lề rộng, chấp nhận lỗi → dễ <b>underfit</b>.</div>
+<div class="formula">Kernel RBF: $K(x,z)=\exp(-\gamma\|x-z\|^2)$ (tương đương $\gamma=\frac1{2\sigma^2}$). Ma trận Gram $K_{ij}=K(x_i,x_j)$: đối xứng, nửa xác định dương, đường chéo bằng 1 (với RBF).<br>
+$\gamma\to\infty$: $K_{ij}\to0$ với $i\ne j$ ⇒ <b>$K\to I$</b>, mỗi điểm chỉ “giống” chính nó ⇒ mô hình ghi nhớ dữ liệu, lỗi huấn luyện về 0, overfit cực độ. $\gamma\to0$: mọi $K_{ij}\to1$ ⇒ biên quá trơn, underfit.</div>
+<ul><li><b>Hinge loss</b> $\max(0,1-yf(x))$ bằng 0 khi $yf\ge1$ ⇒ chỉ các điểm trên/trong lề (support vectors) ảnh hưởng nghiệm ⇒ nghiệm thưa, hình học “lề lớn”. <b>Logistic loss</b> $\log(1+e^{-yf})$ luôn dương ⇒ mọi điểm đều đóng góp, mô hình xác suất. Hinge không khả vi tại $yf=1$ và không cho xác suất.</li></ul>
+</div></details>
+
+<details class="topic"><summary>E2. Logistic regression, đánh giá, hàm mất mát</summary><div class="body">
+<div class="formula">Logit: $z=\log\dfrac{p}{1-p}=w^Tx+b$; odds $=e^z$. Khi $x_j$ tăng $\Delta$: <b>odds ratio</b> $=e^{w_j\Delta}$.</div>
+<div class="formula">Precision $=\dfrac{TP}{TP+FP}$, Recall $=\dfrac{TP}{TP+FN}$, $F_1=\dfrac{2PR}{P+R}$. Tăng ngưỡng quyết định → ít dự đoán dương hơn → Recall <b>giảm</b> (không tăng), Precision thường tăng; giảm ngưỡng thì ngược lại.</div>
+<div class="formula">Cross-entropy $L=-[y\log\sigma(z)+(1-y)\log(1-\sigma(z))]$ ⇒ $\dfrac{\partial L}{\partial z}=\sigma(z)-y$: đạo hàm $\sigma'(z)=\sigma(1-\sigma)$ bị <b>triệt tiêu</b> khỏi biểu thức, gradient không bị nhỏ khi sigmoid bão hòa.<br>
+MSE $L=\frac12(\sigma(z)-y)^2$ ⇒ $\dfrac{\partial L}{\partial z}=(\sigma-y)\,\sigma(1-\sigma)$: khi $|z|$ lớn, $\sigma(1-\sigma)\to0$ ⇒ gradient gần 0 ngay cả khi dự đoán <b>sai hoàn toàn</b> (gradient vanishing).</div>
+<p>L2: $J+\frac{\lambda}{2}\|w\|^2$ ⇒ cập nhật $w\leftarrow(1-\eta\lambda)w-\eta\nabla J$ (weight decay), co trọng số về 0, giảm phương sai.</p>
+</div></details>
+
+<details class="topic"><summary>E3. Naive Bayes</summary><div class="body">
+<div class="formula">$$P(c\mid x)=\frac{P(x\mid c)P(c)}{P(x)},\qquad P(x)=\sum_{c'}P(x\mid c')P(c')$$ Naive Bayes: $P(x_1..x_d\mid c)=\prod_iP(x_i\mid c)$ (độc lập có điều kiện khi biết lớp) ⇒ $\hat c=\arg\max_c\big[\log P(c)+\sum_i\log P(x_i\mid c)\big]$.</div>
+<ul><li><b>Hệ quả bất lợi</b>: khi các đặc trưng thực ra tương quan (ví dụ trùng lặp), bằng chứng bị nhân nhiều lần ⇒ posterior bị đẩy về gần 0 hoặc 1 (<b>quá tự tin</b>), xác suất kém hiệu chỉnh, dù nhãn dự đoán vẫn thường đúng.</li>
+<li><b>Multinomial NB cho văn bản</b>: $P(c\mid d)\propto P(c)\prod_{w}P(w\mid c)^{n_w(d)}$, với làm trơn Laplace $P(w\mid c)=\dfrac{\text{count}(w,c)+1}{\sum_{w'}\text{count}(w',c)+|V|}$ (tránh xác suất 0 cho từ chưa gặp).</li></ul>
+</div></details>
+
+<details class="topic"><summary>E4. K-Means</summary><div class="body">
+<div class="formula">$$\text{WCSS}=J(C,\mu)=\sum_{k=1}^K\sum_{x_i\in C_k}\|x_i-\mu_k\|^2$$ <b>Lloyd</b>: (1) gán mỗi điểm vào tâm gần nhất; (2) cập nhật $\mu_k=$ trung bình cụm. Mỗi bước không làm tăng $J$.</div>
+<ul><li><b>Hội tụ hữu hạn bước</b>: chỉ có hữu hạn cách phân hoạch ($\le K^n$); $J$ không tăng và không lặp lại phân hoạch (trừ khi đứng yên) ⇒ dừng sau hữu hạn vòng.</li>
+<li><b>Không lồi</b> theo phép gán cụm ⇒ chỉ đạt <b>cực tiểu địa phương</b>, phụ thuộc khởi tạo → chạy nhiều lần, k-means++.</li>
+<li><b>L1 / Manhattan</b>: $\sum_i|x_i-m|$ được tối thiểu bởi <b>trung vị</b> (theo từng chiều) ⇒ bước cập nhật đổi từ mean sang median = <b>K-Medians</b> (bền hơn với ngoại lai). Với khoảng cách Euclid bình phương, trung bình là nghiệm tối ưu.</li></ul>
+</div></details>
+
+<details class="topic"><summary>E5. K-Nearest Neighbors</summary><div class="body">
+<ul><li>Tìm kiếm tuần tự: $O(N\cdot D)$ cho mỗi truy vấn. <b>KD-Tree</b> (chia trục theo từng chiều) / <b>Ball-Tree</b> (chia theo siêu cầu) giảm xuống khoảng $O(\log N)$ trung bình khi số chiều thấp/vừa; số chiều rất cao thì hiệu quả giảm (lời nguyền số chiều). Ball-Tree thường tốt hơn KD-Tree khi $D$ lớn hơn.</li>
+<li>$K=1$: biên quyết định rất gồ ghề, <b>lỗi huấn luyện = 0</b> (nếu không có điểm trùng mang nhãn khác), variance cao. Tăng $K$: biên mượt dần, lỗi huấn luyện tăng. $K=N$: mọi truy vấn dự đoán <b>lớp đa số</b> ⇒ underfit / high bias tột độ.</li></ul>
+</div></details>
+</section>
+
 <section class="part" id="a4">
-<h2>Phần D – Gợi ý 2 tờ A4 viết tay</h2>
+<h2>Phần F – Gợi ý 2 tờ A4 viết tay</h2>
 <ul>
 <li><b>Tờ 1 (cổ điển + NN + CNN):</b> entropy/gini/gain; GD &amp; normal equation; sigmoid, odds, gradient CE; regularization &amp; bảng bias–variance; backprop 4 bước; đếm tham số MLP/conv; công thức $(N-F+2P)/S+1$; receptive field; SVM lề $2/\|w\|$ &amp; kernel Gaussian.</li>
 <li><b>Tờ 2 (Markov + HMM):</b> $\pi P=\pi$, cân bằng dòng, $h_i=1+\sum p_{ij}h_j$, gambler's ruin; Forward, Backward, Viterbi (khung bảng $t\times N$); $\gamma,\xi$; Baum–Welch; số tham số tự do; underflow.</li>

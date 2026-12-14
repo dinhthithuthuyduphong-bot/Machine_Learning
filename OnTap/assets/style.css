@@ -106,3 +106,8 @@ details.topic>.body,.q,.note,.formula{position:relative}
   .toolbar{top:0}
 }
 .theme-btn{font-size:16px;line-height:1}
+:root{--kh:#2f9e44;--kh-soft:#e6f6ea}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--kh:#69db7c;--kh-soft:#18301f}}
+:root[data-theme="dark"]{--kh:#69db7c;--kh-soft:#18301f}
+.tag.kh{background:var(--kh-soft);color:var(--kh)} .card.kh{border-top:4px solid var(--kh)}
+.src{font-size:12px;color:var(--muted);font-style:italic}

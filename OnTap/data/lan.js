@@ -298,3 +298,14 @@ $Y_{22}$: cột trái $1+1+0=2$, cột phải $0+1+2=3$ ⇒ $-1$.</p>
   let k = 0;
   for (const s of window.QUIZ.sections) for (const it of s.items) { k++; if (A4[k]) it.a4 = A4[k]; }
 })();
+
+/* Gợi ý từng câu: đọc mục lý thuyết nào (index.html#lt-…) */
+(function () {
+  const SEC = {"mc": "B1", "hmm": "B2", "pos": "B3", "reg": "B4", "mlp": "B6", "cnn": "B7"};
+  const OV = {"Phi tuyến": {"r": "B5", "t": "vai trò hàm kích hoạt phi tuyến"}, "R² (bổ sung, không có trong slide)": {"r": "B4", "t": "MSE, RMSE, R²"}, "Underflow": {"r": "B2", "t": "underflow"}, "Số tham số & độ phức tạp": {"r": "B2", "t": "số tham số và chi phí N²T"}, "Baum–Welch (bước M)": {"r": "B2", "t": "γ, ξ và bước M Baum–Welch"}, "γ và ξ": {"r": "B2", "t": "γ, ξ"}, "Viterbi POS": {"r": "B3", "t": "giải mã bằng Viterbi"}, "Mô hình": {"r": "B3", "t": "bigram nhãn & xác suất từ vựng"}, "GD logistic": {"r": "B4", "t": "gradient logistic Σ(p−y)x"}, "Kiến trúc LeNet": {"r": "B7", "t": "kiến trúc kinh điển"}, "Conv 1×1 & receptive field": {"r": "B7", "t": "conv 1×1 và vùng tiếp nhận"}, "Cross-correlation": {"r": "B7", "t": "tương quan chéo"}, "Kích thước": {"r": "B7", "t": "kích thước đầu ra"}, "Tham số": {"r": "B7", "t": "số tham số lớp conv"}};
+  window.QUIZ.sections.forEach(s => s.items.forEach(it => {
+    if (it.hint || !SEC[s.id]) return;
+    const o = OV[it.topic];
+    it.hint = o ? { r: o.r, t: o.t } : { r: SEC[s.id], t: 'phần ' + String(it.topic || '').replace(/\s*\(.*\)$/, '') };
+  }));
+})();

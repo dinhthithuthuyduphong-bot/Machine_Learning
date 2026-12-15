@@ -73,6 +73,7 @@
         opts.appendChild(lab);
       });
       box.appendChild(opts);
+      if (it.hint && !st.done) box.appendChild(el('details', 'hintbox', `<summary>💡 Gợi ý: nên đọc lại mục nào?</summary>${hintHTML(it, 'Đọc')}`));
       box.appendChild(el('div', 'sol'));
       root.appendChild(box);
     });
@@ -128,6 +129,22 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  /* ---------- Gợi ý: mục lý thuyết cần đọc ---------- */
+  const THEORY = {
+    A1:'A1. Tổng quan học máy',A2:'A2. Cây quyết định',A3:'A3. Hồi quy tuyến tính',A4:'A4. Hồi quy logistic',A5:'A5. Quá khớp, Regularization, Bias–Variance',
+    A6:'A6. Mạng nơ-ron: lan truyền tiến',A7:'A7. Mạng nơ-ron: lan truyền ngược',A8:'A8. SVM',
+    B1:'B1. Chuỗi Markov',B2:'B2. HMM',B3:'B3. Gán nhãn từ loại',B4:'B4. Hồi quy theo góc nhìn xác suất',B5:'B5. Multilayer Perceptron',B6:'B6. Thuật toán tối ưu',B7:'B7. CNN',
+    D1:'D1. Chuỗi Markov',D2:'D2. Mô hình HMM',D3:'D3. Forward, Backward, dữ liệu khuyết',D4:'D4. Viterbi, log-space, Posterior',D5:'D5. Baum–Welch & bẫy khởi tạo',D6:'D6. Ổn định số',D7:'D7. Phát xạ liên tục, mở rộng',
+    E1:'E1. SVM',E2:'E2. Logistic, đánh giá',E3:'E3. Naive Bayes',E4:'E4. K-Means',E5:'E5. KNN'};
+  const TEACHER = { A: 'Thầy Trang', B: 'Thầy Lân', D: 'Thầy Khương', E: 'đề cương HK252' };
+  function hintHTML(it, label) {
+    if (!it.hint) return '';
+    const rs = [].concat(it.hint.r || []);
+    const links = rs.map(r => `<a href="index.html#lt-${r}" target="_blank" rel="noopener">${THEORY[r] || r}</a> <span class="who">(${TEACHER[r[0]] || ''})</span>`).join(', ');
+    const a4 = it.a4 ? ` · 📄 <a href="to_a4.html" target="_blank" rel="noopener">Tờ A4</a> ${it.a4.map(n => 'mục ' + n).join(', ')}` : '';
+    return `<div class="hint">📖 ${label}: ${links || 'tờ A4'}${it.hint.t ? ` — <i>${it.hint.t}</i>` : ''}${a4}</div>`;
+  }
+
   /* ---------- Kết quả + lời giải ---------- */
   function results() {
     const n = ex.items.length;
@@ -169,7 +186,7 @@ ${wrong.length ? ` Câu sai: <b>${wrong.join(', ')}</b>.` : ''}${blank.length ? 
       const side = n => n <= 5 ? 'Tờ 1 mặt trước' : n <= 12 ? 'Tờ 1 mặt sau' : n <= 19 ? 'Tờ 2 mặt trước' : 'Tờ 2 mặt sau';
       const a4 = it.a4 ? '<div class="a4ref">📄 Trên <a href="to_a4.html">tờ A4</a>: ' + it.a4.map(n => `<b>mục ${n}</b> ${A4SEC[n]} <span class="muted">(${side(n)})</span>`).join(' · ') + '</div>' : '';
       const fb = it.f ? `<div class="fbox"><div class="fh">📐 Công thức áp dụng</div>${it.f[0]}<div class="legend"><b>Ký hiệu:</b> ${it.f[1]}</div>${a4}</div>` : '';
-      sol.innerHTML = `<div><span class="lbl">Đáp án: ${L[it.ans]}</span></div>${fb}<div class="fh">✍️ Lời giải từng bước</div>${it.steps}`;
+      sol.innerHTML = `<div><span class="lbl">Đáp án: ${L[it.ans]}</span></div>${fb}<div class="fh">✍️ Lời giải từng bước</div>${it.steps}${hintHTML(it, 'Ôn lại')}`;
       sol.classList.add('show');
     });
     math(root);

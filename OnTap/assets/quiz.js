@@ -67,11 +67,13 @@
     B1:'B1. Chuỗi Markov',B2:'B2. HMM',B3:'B3. Gán nhãn từ loại',B4:'B4. Hồi quy theo góc nhìn xác suất',B5:'B5. Multilayer Perceptron',B6:'B6. Thuật toán tối ưu',B7:'B7. CNN',
     D1:'D1. Chuỗi Markov',D2:'D2. Mô hình HMM',D3:'D3. Forward, Backward, dữ liệu khuyết',D4:'D4. Viterbi, log-space, Posterior',D5:'D5. Baum–Welch & bẫy khởi tạo',D6:'D6. Ổn định số',D7:'D7. Phát xạ liên tục, mở rộng',
     E1:'E1. SVM',E2:'E2. Logistic, đánh giá',E3:'E3. Naive Bayes',E4:'E4. K-Means',E5:'E5. KNN'};
+  const TEACHER = { A: 'Thầy Trang', B: 'Thầy Lân', D: 'Thầy Khương', E: 'đề cương HK252' };
   function hintHTML(item, label) {
     if (!item.hint) return '';
-    const h = item.hint, rs = [].concat(h.r);
-    const links = rs.map(r => `<a href="index.html#lt-${r}" target="_blank" rel="noopener">${THEORY[r] || r}</a>`).join(', ');
-    return `<div class="hint">📖 ${label || 'Đọc trước'}: ${links}${h.t ? ` — <i>${h.t}</i>` : ''}</div>`;
+    const h = item.hint, rs = [].concat(h.r || []);
+    const links = rs.map(r => `<a href="index.html#lt-${r}" target="_blank" rel="noopener">${THEORY[r] || r}</a> <span class="who">(${TEACHER[r[0]] || ''})</span>`).join(', ');
+    const a4 = item.a4 ? ` · 📄 <a href="to_a4.html" target="_blank" rel="noopener">Tờ A4</a> ${item.a4.map(n => 'mục ' + n).join(', ')}` : '';
+    return `<div class="hint">📖 ${label || 'Đọc trước'}: ${links || 'tờ A4'}${h.t ? ` — <i>${h.t}</i>` : ''}${a4}</div>`;
   }
 
   function fbox(item) {

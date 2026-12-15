@@ -313,3 +313,14 @@ $$\Theta^{(1)}=\begin{bmatrix}0.1&0.2&-0.1\\-0.3&0.1&0.4\end{bmatrix},\quad\Thet
   let k = 0;
   for (const s of window.QUIZ.sections) for (const it of s.items) { k++; if (A4[k]) it.a4 = A4[k]; }
 })();
+
+/* Gợi ý từng câu: đọc mục lý thuyết nào (index.html#lt-…) */
+(function () {
+  const SEC = {"dt": "A2", "lr": "A3", "log": "A4", "reg": "A5", "nn": "A6", "svm": "A8"};
+  const OV = {"Khởi tạo": {"r": "A7", "t": "khởi tạo ngẫu nhiên, phá đối xứng"}, "Gradient checking": {"r": "A7", "t": "gradient checking"}, "Không lồi": {"r": "A7", "t": "J(Θ) không lồi"}, "Forward + Backprop": {"r": ["A6", "A7"], "t": "lan truyền tiến rồi 5 bước backpropagation"}, "Learning curve (bổ sung, theo Câu 3 đề thi)": {"r": "A5", "t": "learning curve"}, "Chọn mô hình (bổ sung)": {"r": "A5", "t": "chọn mô hình bằng J<sub>cv</sub>"}, "Chẩn đoán (tự luận)": {"r": "A5", "t": "bảng chẩn đoán bias–variance"}, "Chẩn đoán": {"r": "A5", "t": "bảng chẩn đoán bias–variance"}, "Kích thước Θ": {"r": "A6", "t": "kích thước Θ"}, "Đếm tham số": {"r": "A6", "t": "số tham số"}, "Cổng logic": {"r": "A6", "t": "cổng logic"}, "XNOR": {"r": "A6", "t": "cổng logic AND, OR, NOR → XNOR"}, "Chọn thuật toán": {"r": "A8", "t": "chọn mô hình theo n, m"}, "σ²": {"r": "A8", "t": "bảng C, σ²"}, "Tham số C": {"r": "A8", "t": "bảng C, σ²"}, "Kernel Gaussian": {"r": "A8", "t": "kernel Gaussian"}, "GD vs Normal eq": {"r": "A3", "t": "so sánh GD và phương trình chuẩn"}, "Cost": {"r": "A4", "t": "hàm chi phí cross-entropy"}, "Tính lồi": {"r": "A4", "t": "vì sao không dùng MSE cho logistic"}, "λ lớn": {"r": "A5", "t": "λ quá lớn → underfit"}, "Cost có λ": {"r": "A5", "t": "hàm chi phí có λ"}, "Cập nhật": {"r": "A5", "t": "gradient descent có λ"}};
+  window.QUIZ.sections.forEach(s => s.items.forEach(it => {
+    if (it.hint || !SEC[s.id]) return;
+    const o = OV[it.topic];
+    it.hint = o ? { r: o.r, t: o.t } : { r: SEC[s.id], t: 'phần ' + String(it.topic || '').replace(/\s*\(.*\)$/, '') };
+  }));
+})();

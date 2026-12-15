@@ -276,3 +276,14 @@ $\xi_1(O,N)=0.32\cdot0.3\cdot0.9/0.1768=0.4887$; $\xi_1(O,O)=0.32\cdot0.7\cdot0.
   let k = 0;
   for (const s of window.QUIZ.sections) for (const it of s.items) { k++; if (A4[k]) it.a4 = A4[k]; }
 })();
+
+/* Gợi ý từng câu: đọc mục lý thuyết nào (index.html#lt-…) */
+(function () {
+  const SEC = {"mc": "D1", "model": "D2", "eval": "D3", "dec": "D4", "bw": "D5", "num": "D6"};
+  const OV = {"Bài HMM-1-E1": {"r": "D1", "t": "phân phối dừng và định lý hội tụ ergodic"}, "Bài HMM-1-E2": {"r": "D1", "t": "thời gian chạm kỳ vọng (first-step analysis)"}, "Bài HMM-1-E3": {"r": "D3", "t": "Forward trên ví dụ O = (L, H, H)"}, "Bài HMM-1-E4": {"r": "D3", "t": "Backward và γ"}, "Bài HMM-1-E5": {"r": "D4", "t": "Viterbi và truy vết ψ"}, "Bài HMM-2-E3": {"r": "D5", "t": "bước E (γ, ξ) và bước M"}, "Bài HMM-2-E5 & scaling": {"r": "D6", "t": "scaling c<sub>t</sub>"}, "Gaussian HMM": {"r": "D7", "t": "Gaussian HMM, bước M có trọng số γ"}, "CRF": {"r": "D7", "t": "HMM vs linear-chain CRF"}, "Thời gian lưu trú": {"r": "D4", "t": "thời gian lưu trú hình học, trung bình 1/(1−a<sub>ii</sub>)"}, "β<sub>T</sub>": {"r": "D3", "t": "vì sao β<sub>T</sub>(i) = 1"}, "Khuyết ở giữa": {"r": "D3", "t": "dữ liệu khuyết: b<sub>j</sub>(?) = 1"}, "Dữ liệu khuyết": {"r": "D3", "t": "dữ liệu khuyết: b<sub>j</sub>(?) = 1"}, "Bẫy Posterior": {"r": "D4", "t": "bẫy Posterior decoding"}, "Viterbi 3 bước": {"r": "D4", "t": "Viterbi trên ví dụ slide"}, "Khởi tạo A = I": {"r": "D5", "t": "bẫy khởi tạo"}, "Khởi tạo đều": {"r": "D5", "t": "bẫy khởi tạo đối xứng"}, "Bước M (dạng đề)": {"r": "D5", "t": "bước M"}, "Scaling bằng tay": {"r": "D6", "t": "scaling c<sub>t</sub>"}, "γ scaled": {"r": "D6", "t": "γ, ξ với giá trị đã scale"}, "Underflow": {"r": "D6", "t": "Forward tràn về 0"}, "Bảo đảm": {"r": "D5", "t": "tính đơn điệu của EM"}, "Số 0 cấu trúc": {"r": "D5", "t": "bất biến số 0 cấu trúc"}, "Mẫu số": {"r": "D5", "t": "mẫu số T−1 và T trong bước M"}, "Nhiều chuỗi": {"r": "D5", "t": "nhiều chuỗi huấn luyện"}};
+  window.QUIZ.sections.forEach(s => s.items.forEach(it => {
+    if (it.hint || !SEC[s.id]) return;
+    const o = OV[it.topic];
+    it.hint = o ? { r: o.r, t: o.t } : { r: SEC[s.id], t: 'phần ' + String(it.topic || '').replace(/\s*\(.*\)$/, '') };
+  }));
+})();

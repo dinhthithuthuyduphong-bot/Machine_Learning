@@ -190,3 +190,14 @@ window.QUIZ = { sections: [
   let k = 0;
   for (const s of window.QUIZ.sections) for (const it of s.items) { k++; if (A4[k]) it.a4 = A4[k]; }
 })();
+
+/* Gợi ý từng câu: đọc mục lý thuyết nào (index.html#lt-…) */
+(function () {
+  const SEC = {"svm": "E1", "lr": "E2", "nb": "E3", "km": "E4", "knn": "E5"};
+  const OV = {};
+  window.QUIZ.sections.forEach(s => s.items.forEach(it => {
+    if (it.hint || !SEC[s.id]) return;
+    const o = OV[it.topic];
+    it.hint = o ? { r: o.r, t: o.t } : { r: SEC[s.id], t: 'phần ' + String(it.topic || '').replace(/\s*\(.*\)$/, '') };
+  }));
+})();

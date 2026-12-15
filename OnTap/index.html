@@ -32,9 +32,9 @@
 </div>
 
 <div class="cards">
-  <a class="card trang" href="thay_trang.html"><b>📝 Luyện tập – Thầy Trang</b><span>Cây quyết định, hồi quy tuyến tính/logistic, regularization, mạng nơ-ron, SVM</span></a>
-  <a class="card lan" href="thay_lan.html"><b>📝 Luyện tập – Thầy Lân</b><span>Chuỗi Markov, HMM, hồi quy theo MLE, MLP, tối ưu huấn luyện, CNN</span></a>
-  <a class="card kh" href="thay_khuong.html"><b>📝 Luyện tập – Thầy Khương</b><span>HMM: Forward/Backward, dữ liệu khuyết, Viterbi log-space, Posterior decoding, Baum–Welch, scaling</span></a>
+  <a class="card trang" href="thay_trang.html"><b>📝 Thầy Trang: quiz lý thuyết → bài tập → đề tổng hợp</b><span>Cây quyết định, hồi quy tuyến tính/logistic, regularization, mạng nơ-ron, SVM</span></a>
+  <a class="card lan" href="thay_lan.html"><b>📝 Thầy Lân: quiz lý thuyết → bài tập → đề tổng hợp</b><span>Chuỗi Markov, HMM, hồi quy theo MLE, MLP, tối ưu huấn luyện, CNN</span></a>
+  <a class="card kh" href="thay_khuong.html"><b>📝 Thầy Khương: quiz lý thuyết → bài tập → đề tổng hợp</b><span>HMM: Forward/Backward, dữ liệu khuyết, Viterbi log-space, Posterior decoding, Baum–Welch, scaling</span></a>
   <a class="card exam" href="on_thi_hk252.html"><b>🎯 Ôn thi HK252 (theo đề cương)</b><span>SVM, Logistic &amp; Precision/Recall, Naive Bayes, K-Means, KNN</span></a>
   <a class="card exam" href="thi_thu.html"><b>⏱ Thi thử bấm giờ – Đề 6101 &amp; 6102</b><span>Làm cả đề 90 phút, nộp bài để xem điểm, câu sai và lời giải từng bước</span></a>
   <a class="card exam" href="to_a4.html"><b>✍️ 2 tờ A4 viết tay (4 mặt)</b><span>Bản mẫu đúng khổ A4, chữ viết tay cỡ thật – chép theo là đủ kiến thức cốt lõi, in được</span></a>
@@ -54,7 +54,7 @@
 <section class="part" id="trang">
 <h2>Phần A – Thầy Trang <span class="tag trang">B1 → B5</span></h2>
 
-<details class="topic" open><summary>A1. Tổng quan học máy (B1 – ghi chép buổi 1)</summary><div class="body">
+<details class="topic" id="lt-A1" open><summary>A1. Tổng quan học máy (B1 – ghi chép buổi 1)</summary><div class="body">
 <ul>
   <li>Nội dung môn phần Thầy Trang: <b>Cây quyết định + SVM</b> (và các mô hình hồi quy, mạng nơ-ron ở các buổi sau). Tài liệu tham khảo: machinelearningcoban.com.</li>
   <li><b>Machine Learning là gì?</b> Từ dữ liệu nghiên cứu → <b>mô hình</b> (phương thức) → đầu ra: máy được huấn luyện và có <b>knowledge</b>.</li>
@@ -66,7 +66,7 @@
 </ul>
 </div></details>
 
-<details class="topic"><summary>A2. Cây quyết định (B2 – Chương 5)</summary><div class="body">
+<details class="topic" id="lt-A2"None><summary>A2. Cây quyết định (B2 – Chương 5)</summary><div class="body">
 <h4>Độ vẩn đục (impurity) của một nút</h4>
 <div class="formula">Entropy: $$i(N) = -\sum_{j} P(\omega_j)\log_2 P(\omega_j)$$ Gini (variance impurity): $$i(N) = 1-\sum_j P(\omega_j)^2 = \sum_{i\ne j}P(\omega_i)P(\omega_j)$$ Misclassification: $i(N)=1-\max_j P(\omega_j)$</div>
 <p>Nút thuần nhất (một lớp) → $i=0$. Hai lớp chia đều → Entropy $=1$, Gini $=0.5$.</p>
@@ -83,7 +83,7 @@
 </ul>
 </div></details>
 
-<details class="topic"><summary>A3. Hồi quy tuyến tính (B3)</summary><div class="body">
+<details class="topic" id="lt-A3"None><summary>A3. Hồi quy tuyến tính (B3)</summary><div class="body">
 <div class="formula">Giả thuyết: $h_\theta(x)=\theta_0+\theta_1x_1+\dots+\theta_nx_n=\theta^Tx$ (với $x_0=1$)<br>Hàm chi phí (MSE): $$J(\theta)=\frac{1}{2m}\sum_{i=1}^{m}\big(h_\theta(x^{(i)})-y^{(i)}\big)^2$$</div>
 <h4>Gradient descent (cập nhật đồng thời mọi $j$)</h4>
 <div class="formula">$$\theta_j := \theta_j - \alpha\,\frac{1}{m}\sum_{i=1}^{m}\big(h_\theta(x^{(i)})-y^{(i)}\big)x_j^{(i)}$$</div>
@@ -103,7 +103,7 @@
 <p><b>Hồi quy đa thức</b>: tạo đặc trưng $x, x^2, x^3, \sqrt{x}$… vẫn là hồi quy tuyến tính theo $\theta$ (rất cần feature scaling).</p>
 </div></details>
 
-<details class="topic"><summary>A4. Hồi quy logistic (B4)</summary><div class="body">
+<details class="topic" id="lt-A4"None><summary>A4. Hồi quy logistic (B4)</summary><div class="body">
 <div class="formula">$$h_\theta(x)=g(\theta^Tx)=\frac{1}{1+e^{-\theta^Tx}},\qquad h_\theta(x)=P(y=1\mid x;\theta)$$</div>
 <ul>
   <li>$g(0)=0.5$; $g(z)\ge0.5 \iff z\ge0$. Dự đoán $y=1$ khi $\theta^Tx\ge 0$ → <b>biên quyết định</b> $\theta^Tx=0$ (đường thẳng, hoặc cong nếu dùng đặc trưng đa thức).</li>
@@ -117,7 +117,7 @@ $$\frac{\partial J}{\partial\theta_j}=\frac1m\sum_{i}\big(h_\theta(x^{(i)})-y^{(
 <p><b>Đa lớp – One-vs-all</b>: huấn luyện $K$ bộ phân lớp $h^{(k)}$, dự đoán $\arg\max_k h^{(k)}(x)$. Các phương pháp tối ưu nâng cao: Conjugate gradient, BFGS, L-BFGS (không cần chọn $\alpha$).</p>
 </div></details>
 
-<details class="topic"><summary>A5. Quá khớp, Regularization, Bias–Variance, Learning curve (B4)</summary><div class="body">
+<details class="topic" id="lt-A5"None><summary>A5. Quá khớp, Regularization, Bias–Variance, Learning curve (B4)</summary><div class="body">
 <ul><li><b>Underfitting</b> (high bias): mô hình quá đơn giản. <b>Overfitting</b> (high variance): khớp train rất tốt nhưng tổng quát hóa kém.</li>
 <li>Khắc phục quá khớp: giảm số đặc trưng, hoặc <b>regularization</b> (giữ đặc trưng, phạt $\theta$ lớn).</li></ul>
 <div class="formula">Hồi quy tuyến tính có regularization:
@@ -137,7 +137,7 @@ Logistic có regularization: $J(\theta)=-\frac1m\sum[\dots]+\frac{\lambda}{2m}\s
 <p>Theo bậc đa thức $d$: $J_{train}$ giảm dần; $J_{cv}$ hình chữ U. Theo $\lambda$: $J_{train}$ tăng; $J_{cv}$ hình chữ U. Chọn mô hình / $\lambda$ bằng $J_{cv}$, báo cáo bằng $J_{test}$.</p>
 </div></details>
 
-<details class="topic"><summary>A6. Mạng nơ-ron: biểu diễn &amp; lan truyền tiến (B5 – Lecture 8)</summary><div class="body">
+<details class="topic" id="lt-A6"None><summary>A6. Mạng nơ-ron: biểu diễn &amp; lan truyền tiến (B5 – Lecture 8)</summary><div class="body">
 <ul><li>$a_i^{(j)}$: kích hoạt của đơn vị $i$ ở lớp $j$; $\Theta^{(j)}$: ma trận trọng số từ lớp $j$ sang $j+1$.</li>
 <li>Nếu lớp $j$ có $s_j$ đơn vị và lớp $j+1$ có $s_{j+1}$ đơn vị thì $\Theta^{(j)}$ có kích thước $s_{j+1}\times(s_j+1)$ (cột đầu = bias).</li></ul>
 <div class="formula">$$a^{(1)}=x,\quad z^{(j+1)}=\Theta^{(j)}a^{(j)}\ (\text{thêm }a_0^{(j)}=1),\quad a^{(j+1)}=g(z^{(j+1)}),\quad h_\Theta(x)=a^{(L)}$$
@@ -155,7 +155,7 @@ Tổng số tham số mạng $s_1-s_2-\dots-s_L$: $\displaystyle\sum_{l=1}^{L-1}
 <tr><td>ReLU</td><td>$\max(0,z)$</td><td>$1$ nếu $z\gt0$, $0$ nếu $z\lt0$ (nơ-ron “chết” khi $z\lt0$)</td></tr></table>
 </div></details>
 
-<details class="topic"><summary>A7. Mạng nơ-ron: hàm chi phí &amp; lan truyền ngược (B5 – Lecture 9)</summary><div class="body">
+<details class="topic" id="lt-A7"None><summary>A7. Mạng nơ-ron: hàm chi phí &amp; lan truyền ngược (B5 – Lecture 9)</summary><div class="body">
 <div class="formula">$$J(\Theta)=-\frac1m\sum_{i=1}^m\sum_{k=1}^K\Big[y_k^{(i)}\log(h_\Theta(x^{(i)}))_k+(1-y_k^{(i)})\log(1-(h_\Theta(x^{(i)}))_k)\Big]+\frac{\lambda}{2m}\sum_{l}\sum_{i}\sum_{j\ge1}\big(\Theta_{ji}^{(l)}\big)^2$$</div>
 <h4>Backpropagation (một mẫu)</h4>
 <div class="formula">
@@ -173,7 +173,7 @@ Tổng số tham số mạng $s_1-s_2-\dots-s_L$: $\displaystyle\sum_{l=1}^{L-1}
 <div class="note">Mẹo đề thi: nơ-ron ReLU có $z\lt0$ thì $a=0$ và $g'=0$ → mọi gradient của trọng số <b>đi vào</b> nơ-ron đó bằng 0, và gradient của trọng số <b>đi ra</b> từ nó cũng bằng 0 (vì $a=0$).</div>
 </div></details>
 
-<details class="topic"><summary>A8. Support Vector Machine (B5 – Lecture 12)</summary><div class="body">
+<details class="topic" id="lt-A8"None><summary>A8. Support Vector Machine (B5 – Lecture 12)</summary><div class="body">
 <div class="formula">Mục tiêu tối ưu:
 $$\min_\theta\ C\sum_{i=1}^m\Big[y^{(i)}\text{cost}_1(\theta^Tx^{(i)})+(1-y^{(i)})\text{cost}_0(\theta^Tx^{(i)})\Big]+\frac12\sum_{j=1}^n\theta_j^2$$
 $\text{cost}_1(z)=\max(0,1-z)$, $\text{cost}_0(z)=\max(0,1+z)$ (hinge loss). $C$ đóng vai trò $\approx 1/\lambda$.</div>
@@ -194,7 +194,7 @@ Dự đoán: $\text{sign}(w^Tx+b)$. Điểm nằm <b>ngoài lề</b> nếu $|w^T
 <section class="part" id="lan">
 <h2>Phần B – Thầy Lân <span class="tag lan">B6 → B9</span></h2>
 
-<details class="topic" open><summary>B1. Chuỗi Markov (B6 – slide 1–31, 40–47)</summary><div class="body">
+<details class="topic" id="lt-B1" open><summary>B1. Chuỗi Markov (B6 – slide 1–31, 40–47)</summary><div class="body">
 <ul><li><b>Tính Markov</b>: $P(X_{n+1}=j\mid X_n=i,X_{n-1},\dots,X_0)=P(X_{n+1}=j\mid X_n=i)=p_{ij}$ (tương lai chỉ phụ thuộc hiện tại).</li>
 <li>Ma trận chuyển $P=(p_{ij})$: $p_{ij}\ge0$, mỗi <b>hàng</b> có tổng bằng 1.</li></ul>
 <div class="formula">Chapman–Kolmogorov: $$P^{(m+n)}=P^{(m)}P^{(n)}\ \Rightarrow\ P^{(n)}=P^n,\qquad p_{ij}^{(m+n)}=\sum_k p_{ik}^{(m)}p_{kj}^{(n)}$$ Phân phối tại bước $n$ (vector hàng): $p^{(n)}=p^{(0)}P^n$.</div>
@@ -215,7 +215,7 @@ Dự đoán: $\text{sign}(w^Tx+b)$. Điểm nằm <b>ngoài lề</b> nếu $|w^T
 $$P_i=\begin{cases}\dfrac{1-(q/p)^i}{1-(q/p)^N}& p\ne\tfrac12\\[2mm]\dfrac iN & p=\tfrac12\end{cases}$$</div>
 </div></details>
 
-<details class="topic" open><summary>B2. Mô hình Markov ẩn – HMM (B6, B7)</summary><div class="body">
+<details class="topic" id="lt-B2" open><summary>B2. Mô hình Markov ẩn – HMM (B6, B7)</summary><div class="body">
 <p>$\lambda=(\pi,A,B)$; $N$ trạng thái ẩn, $M$ ký hiệu quan sát. $\pi_i=P(q_1=i)$, $a_{ij}=P(q_{t+1}=j\mid q_t=i)$, $b_j(k)=P(o_t=v_k\mid q_t=j)$. Giả thiết: Markov bậc 1 của chuỗi trạng thái và quan sát $o_t$ chỉ phụ thuộc $q_t$.</p>
 <div class="formula">Số tham số tự do: $(N-1)+N(N-1)+N(M-1)$. &nbsp; Số chuỗi trạng thái: $N^T$.</div>
 <h4>Ba bài toán cơ bản</h4>
@@ -240,14 +240,14 @@ Bước M: $$\hat\pi_i=\gamma_1(i),\quad\hat a_{ij}=\frac{\sum_{t=1}^{T-1}\xi_t(
 <li><b>Underflow</b>: $\alpha,\delta$ giảm theo cấp số nhân. Viterbi → dùng $\log\delta$ (nhân → cộng, max giữ nguyên). Forward → chuẩn hóa (scaling) $\alpha_t$ mỗi bước ($\log P=-\sum_t\log c_t$) hoặc log-sum-exp: $\log\sum e^{x_i}=m+\log\sum e^{x_i-m}$.</li></ul>
 </div></details>
 
-<details class="topic"><summary>B3. Ứng dụng HMM – Gán nhãn từ loại (B7 – Chapter 6)</summary><div class="body">
+<details class="topic" id="lt-B3"None><summary>B3. Ứng dụng HMM – Gán nhãn từ loại (B7 – Chapter 6)</summary><div class="body">
 <ul><li>MLE: $P(e)\approx\dfrac{\text{count}(e)}{N}$; dữ liệu thưa (sparse data) → slide xử lý bằng cách cộng 0.5 vào mọi số đếm: $V_i=x_i+0.5$.</li>
 <li><b>Bigram</b> nhãn: $P(t_i\mid t_{i-1})\approx\dfrac{C(t_{i-1},t_i)}{C(t_{i-1})}$; <b>xác suất từ vựng</b> (lexical generation): $P(w\mid t)\approx\dfrac{C(w,t)}{C(t)}$.</li></ul>
 <div class="formula">$$\hat t_{1..n}=\arg\max_{t_1..t_n}\prod_{i=1}^n P(t_i\mid t_{i-1})\,P(w_i\mid t_i)$$ = bài toán giải mã HMM: trạng thái = nhãn, quan sát = từ → dùng <b>Viterbi</b>; xác suất từ vựng theo ngữ cảnh $P(w_t/T\mid w_1..w_n)$ dùng <b>Forward</b> (chuẩn hóa tổng).</div>
 <p>Mô hình ngôn ngữ $n$-gram, độ đo tương đồng cosin $\cos(v,w)=\dfrac{v\cdot w}{\|v\|\|w\|}$ (phần giới thiệu).</p>
 </div></details>
 
-<details class="topic"><summary>B4. Hồi quy tuyến tính &amp; logistic theo góc nhìn xác suất (B8)</summary><div class="body">
+<details class="topic" id="lt-B4"None><summary>B4. Hồi quy tuyến tính &amp; logistic theo góc nhìn xác suất (B8)</summary><div class="body">
 <div class="formula">Hồi quy tuyến tính: $y=w^Tx+\varepsilon$, $\varepsilon\sim\mathcal N(0,\sigma^2)$. Cực đại likelihood ⇔ cực tiểu tổng bình phương sai số:
 $$\hat w=\arg\min_w\sum_n(y_n-w^Tx_n)^2=(X^TX)^{-1}X^Ty$$ Gradient: $\nabla_wL=\frac{2}{N}X^T(Xw-y)$ (MSE). Đa mục tiêu: $W=(X^TX)^{-1}X^TY$.</div>
 <ul><li>Phi tuyến: biến đổi đặc trưng $\phi(x)$ (đa thức, RBF) rồi hồi quy tuyến tính trên $\phi(x)$.</li>
@@ -257,7 +257,7 @@ $$\hat w=\arg\min_w\sum_n(y_n-w^Tx_n)^2=(X^TX)^{-1}X^Ty$$ Gradient: $\nabla_wL=\
 $$\mathcal L(w)=-\sum_n\big[y_n\log p_n+(1-y_n)\log(1-p_n)\big],\qquad\nabla_w\mathcal L=\sum_n(p_n-y_n)x_n$$ Không có nghiệm dạng đóng → GD/Newton. Softmax đa lớp: $p_k=\dfrac{e^{z_k}}{\sum_j e^{z_j}}$, $\dfrac{\partial\mathcal L}{\partial z}=p-y$ (one-hot).</div>
 </div></details>
 
-<details class="topic"><summary>B5. Multilayer Perceptron (B8)</summary><div class="body">
+<details class="topic" id="lt-B5"None><summary>B5. Multilayer Perceptron (B8)</summary><div class="body">
 <ul><li>MLP = <b>bộ biến đổi đặc trưng</b> (các lớp ẩn: Linear → kích hoạt phi tuyến) + <b>bộ dự đoán</b> tuyến tính/logistic/softmax ở cuối.</li>
 <li>Lớp fully connected: $h=\sigma(Wx+b)$, $W\in\mathbb R^{d_{out}\times d_{in}}$ → $(d_{in}+1)d_{out}$ tham số.</li>
 <li>Không có hàm kích hoạt phi tuyến thì xếp chồng nhiều lớp tuyến tính vẫn chỉ là một ánh xạ tuyến tính: $W_2(W_1x)=(W_2W_1)x$.</li>
@@ -265,7 +265,7 @@ $$\mathcal L(w)=-\sum_n\big[y_n\log p_n+(1-y_n)\log(1-p_n)\big],\qquad\nabla_w\m
 <li>Huấn luyện bằng lan truyền ngược (chain rule): $\dfrac{\partial L}{\partial W^{(l)}}=\delta^{(l)}(h^{(l-1)})^T$, $\delta^{(l-1)}=(W^{(l)})^T\delta^{(l)}\odot\sigma'(z^{(l-1)})$.</li></ul>
 </div></details>
 
-<details class="topic"><summary>B6. Huấn luyện mạng nơ-ron – thuật toán tối ưu (B8 – TrainingANN)</summary><div class="body">
+<details class="topic" id="lt-B6"None><summary>B6. Huấn luyện mạng nơ-ron – thuật toán tối ưu (B8 – TrainingANN)</summary><div class="body">
 <div class="formula">
 Mini-batch SGD: $\theta\leftarrow\theta-\eta\,g$, $g=\frac1B\sum_{i\in batch}\nabla\ell_i$<br>
 Momentum: $v\leftarrow\beta v+g,\ \theta\leftarrow\theta-\eta v$ ($\beta\approx0.9$)<br>
@@ -278,7 +278,7 @@ AdamW: weight decay <b>tách rời</b> khỏi gradient: $\theta\leftarrow\theta-
 <li>Batch nhỏ → nhiễu nhiều (có tác dụng điều chuẩn), batch lớn → ước lượng gradient ổn định, cần lr lớn hơn.</li></ul>
 </div></details>
 
-<details class="topic"><summary>B7. Mạng nơ-ron tích chập – CNN (B9 – Lecture 7)</summary><div class="body">
+<details class="topic" id="lt-B7"None><summary>B7. Mạng nơ-ron tích chập – CNN (B9 – Lecture 7)</summary><div class="body">
 <ul><li>CNN = mạng nơ-ron với kết nối <b>cục bộ</b> và <b>chia sẻ trọng số</b> (cùng bộ lọc trượt khắp ảnh) → ít tham số, bất biến dịch chuyển.</li>
 <li>“Tích chập” trong CNN thực chất là <b>tương quan chéo</b> (không lật bộ lọc): $Y[i,j]=\sum_{u,v}X[i+u,j+v]K[u,v]$.</li></ul>
 <div class="formula">Kích thước đầu ra: $$M=\frac{N-F+2P}{S}+1$$ (ảnh $N\times N\times D$, bộ lọc $F\times F\times D$, padding $P$, stride $S$, $K$ bộ lọc → $M\times M\times K$)<br>
@@ -333,7 +333,7 @@ Số tham số lớp conv: $(F\cdot F\cdot D+1)\cdot K$ &nbsp; (bỏ bias: $F^2D
 <div class="formula">Trạng thái {N (Normal), O (Overloaded)}, quan sát {L (Low), H (High)}:
 $$\pi=(0.6,\ 0.4),\qquad A=\begin{bmatrix}0.8&0.2\\0.3&0.7\end{bmatrix},\qquad B=\begin{bmatrix}b_N(L)=0.9&b_N(H)=0.1\\b_O(L)=0.2&b_O(H)=0.8\end{bmatrix}$$</div>
 
-<details class="topic" open><summary>D1. Chuỗi Markov (HMM-1 §1)</summary><div class="body">
+<details class="topic" id="lt-D1" open><summary>D1. Chuỗi Markov (HMM-1 §1)</summary><div class="body">
 <ul>
 <li><b>Ma trận ngẫu nhiên hàng</b> (row-stochastic): $p_{ij}\ge0$, mỗi hàng tổng bằng 1. Nếu $\mu^{(0)}$ là phân phối (vector hàng) thì $\mu^{(n)}=\mu^{(0)}P^n$.</li>
 <li><b>Markov bậc 1, thuần nhất</b>: $P(q_{t+1}=j\mid q_1,\dots,q_t=i)=P(q_{t+1}=j\mid q_t=i)=p_{ij}$. Chapman–Kolmogorov: xác suất $n$ bước là phần tử $(i,j)$ của $P^n$.</li>
@@ -343,7 +343,7 @@ $$\pi=(0.6,\ 0.4),\qquad A=\begin{bmatrix}0.8&0.2\\0.3&0.7\end{bmatrix},\qquad B
 <li><b>Thời gian chạm kỳ vọng</b> (first-step analysis): $h_i=0$ nếu $i\in D$; $h_i=1+\sum_{j\notin D}p_{ij}h_j$ nếu $i\notin D$. Ví dụ chuỗi hỏng hóc 3 trạng thái trong slide: $h_1=4.5$, $h_0=6.5$.</li>
 </ul></div></details>
 
-<details class="topic" open><summary>D2. Mô hình HMM (HMM-1 §2)</summary><div class="body">
+<details class="topic" id="lt-D2" open><summary>D2. Mô hình HMM (HMM-1 §2)</summary><div class="body">
 <ul>
 <li>$\lambda=(\pi,A,B)$: $\pi_i=P(q_1=i)$, $a_{ij}=P(q_{t+1}=j\mid q_t=i)$, $b_j(k)=P(o_t=v_k\mid q_t=j)$.</li>
 <li><b>Số tham số tự do</b>: $(N-1)+N(N-1)+N(M-1)=N^2+NM-N-1$ (ví dụ $N=3,M=4$ ⇒ $2+6+9=17$). <i>Slide tr.13 ghi rút gọn “$N^2+NM-1$” – khai triển lại thì thiếu $-N$; ví dụ 17 của slide là đúng.</i></li>
@@ -361,7 +361,7 @@ $$\pi=(0.6,\ 0.4),\qquad A=\begin{bmatrix}0.8&0.2\\0.3&0.7\end{bmatrix},\qquad B
 <p><b>Ba bài toán (Rabiner 1989):</b> (1) Đánh giá $P(O\mid\lambda)$ → Forward–Backward $O(TN^2)$, dùng phân lớp $\arg\max_c P(O\mid\lambda^{(c)})$; (2) Giải mã $Q^*=\arg\max_QP(Q\mid O,\lambda)$ → Viterbi hoặc Posterior decoding; (3) Học $\lambda^*=\arg\max_\lambda P(O\mid\lambda)$ → Baum–Welch (EM). Vét cạn tốn $\Theta(TN^T)$; $N=10,T=100$ ⇒ $10^{100}$ đường đi.</p>
 </div></details>
 
-<details class="topic" open><summary>D3. Đánh giá: Forward, Backward, dữ liệu khuyết (HMM-1 §3)</summary><div class="body">
+<details class="topic" id="lt-D3" open><summary>D3. Đánh giá: Forward, Backward, dữ liệu khuyết (HMM-1 §3)</summary><div class="body">
 <div class="formula">Forward: $\alpha_t(j)=P(o_1..o_t,q_t=j\mid\lambda)$; $\ \alpha_1(j)=\pi_jb_j(o_1)$; $\ \alpha_t(j)=\big[\sum_i\alpha_{t-1}(i)a_{ij}\big]b_j(o_t)$; $\ P(O\mid\lambda)=\sum_j\alpha_T(j)$.<br>
 Backward: $\beta_t(i)=P(o_{t+1}..o_T\mid q_t=i,\lambda)$; $\ \beta_T(i)=1$; $\ \beta_t(i)=\sum_ja_{ij}b_j(o_{t+1})\beta_{t+1}(j)$.<br>
 Bất biến: $P(O\mid\lambda)=\sum_i\alpha_t(i)\beta_t(i)$ với <b>mọi</b> $t$; $\ \gamma_t(i)=\alpha_t(i)\beta_t(i)/P(O\mid\lambda)$. Độ phức tạp $\Theta(TN^2)$.</div>
@@ -372,7 +372,7 @@ Bất biến: $P(O\mid\lambda)=\sum_i\alpha_t(i)\beta_t(i)$ với <b>mọi</b> $
 <p>Ví dụ slide: $O=(L,?,H)$ ⇒ $\alpha_2=(0.456,0.164)$, $\alpha_3=(0.0414,0.1648)$, $P=0.2062=P(L,L,H)+P(L,H,H)=0.117848+0.088352$. Hai giá trị khuyết liên tiếp: chỉ việc đặt $b_j(\cdot)=1$ ở cả hai bước.</p>
 </div></details>
 
-<details class="topic" open><summary>D4. Giải mã: Viterbi, log-space, Posterior decoding (HMM-1 §4)</summary><div class="body">
+<details class="topic" id="lt-D4" open><summary>D4. Giải mã: Viterbi, log-space, Posterior decoding (HMM-1 §4)</summary><div class="body">
 <table><tr><th></th><th>Viterbi (MAP toàn cục)</th><th>Posterior decoding</th></tr>
 <tr><td>Mục tiêu</td><td>$\arg\max_QP(Q\mid O,\lambda)=\arg\max_QP(O,Q\mid\lambda)$</td><td>$\hat q_t=\arg\max_i\gamma_t(i)$ độc lập tại từng $t$</td></tr>
 <tr><td>Hàm mất mát tối thiểu</td><td>0–1 loss trên cả chuỗi</td><td>Kỳ vọng lỗi Hamming (số bước sai)</td></tr>
@@ -391,7 +391,7 @@ Xử lý xác suất 0: <b>$\log0=-\infty$</b>, với $(-\infty)+c=-\infty$, $\m
 <p>Thời gian lưu trú trong trạng thái $i$ có phân phối hình học $P(d)=a_{ii}^{d-1}(1-a_{ii})$, trung bình $1/(1-a_{ii})$. Theo dõi thời gian thực không dùng được Backward (cần tương lai) → dùng lọc $\alpha_t(i)/\sum_j\alpha_t(j)$.</p>
 </div></details>
 
-<details class="topic" open><summary>D5. Học: Baum–Welch (EM) và bẫy khởi tạo (HMM-2 §1)</summary><div class="body">
+<details class="topic" id="lt-D5" open><summary>D5. Học: Baum–Welch (EM) và bẫy khởi tạo (HMM-2 §1)</summary><div class="body">
 <ul><li>Nếu biết $Q$ (có giám sát): đếm tần suất $\hat a_{ij}=\frac{\#(i\to j)}{\#(i\to\cdot)}$, $\hat b_j(k)=\frac{\#(j\text{ phát }v_k)}{\#(j)}$.</li>
 <li>$Q$ ẩn: $\ell(\lambda)=\log\sum_QP(O,Q\mid\lambda)$ – tổng nằm trong log ⇒ không có nghiệm dạng đóng, <b>không lồi</b>. EM dùng bất đẳng thức Jensen tạo cận dưới, hàm phụ $\mathcal Q(\lambda,\lambda^{(r)})=\sum_QP(Q\mid O,\lambda^{(r)})\log P(O,Q\mid\lambda)$ tách thành 3 bài toán con cho $\pi,A,B$.</li></ul>
 <div class="formula"><b>Bước E</b>: $$\gamma_t(i)=\frac{\alpha_t(i)\beta_t(i)}{P(O\mid\lambda)},\qquad\xi_t(i,j)=\frac{\alpha_t(i)\,a_{ij}\,b_j(o_{t+1})\,\beta_{t+1}(j)}{P(O\mid\lambda)}\ (t\le T-1),\qquad\gamma_t(i)=\sum_j\xi_t(i,j)$$
@@ -408,7 +408,7 @@ $\sum_{t=1}^{T-1}\xi_t(i,j)$ = số lần kỳ vọng chuyển $i\to j$; $\sum_{
 <li>Nhiều chuỗi: chạy Forward–Backward trên từng chuỗi rồi <b>cộng</b> số đếm kỳ vọng ($\hat\pi_i=\frac1R\sum_r\gamma_1^{(r)}(i)$); <b>không</b> nối các chuỗi thành một. <b>Viterbi training</b> (hard EM) dùng đếm cứng theo đường Viterbi – nhanh hơn nhưng tối ưu $\max_QP(O,Q)$ chứ không phải $P(O)$.</li></ul>
 </div></details>
 
-<details class="topic"><summary>D6. Ổn định số: scaling của Rabiner và log-sum-exp (HMM-2 §2)</summary><div class="body">
+<details class="topic" id="lt-D6"None><summary>D6. Ổn định số: scaling của Rabiner và log-sum-exp (HMM-2 §2)</summary><div class="body">
 <p>Forward không chuẩn hóa: chuỗi Dishonest Casino tràn về 0.0 khi $T=1500$ ⇒ Baum–Welch chia $0/0=$ NaN.</p>
 <div class="formula"><b>Scaling $c_t$</b>: $\tilde\alpha_t(j)=\big[\sum_i\hat\alpha_{t-1}(i)a_{ij}\big]b_j(o_t)$, $\ c_t=1/\sum_j\tilde\alpha_t(j)$, $\ \hat\alpha_t=c_t\tilde\alpha_t$ (tổng bằng 1). Backward dùng <b>cùng</b> $c_t$: $\hat\beta_T(i)=c_T$, $\hat\beta_t(i)=c_t\sum_ja_{ij}b_j(o_{t+1})\hat\beta_{t+1}(j)$.
 $$\prod_{t=1}^Tc_t=\frac{1}{P(O\mid\lambda)}\ \Rightarrow\ \log P(O\mid\lambda)=-\sum_{t=1}^T\log c_t$$
@@ -421,7 +421,7 @@ Trong Baum–Welch các hệ số triệt tiêu: $\xi_t(i,j)=\hat\alpha_t(i)a_{i
 <p>Kiểm tra nhanh: $c_t\approx2$ cho 1000 bước ⇒ $\log_2P(O\mid\lambda)\approx-1000$. $\hat\alpha_T(j)$ chính là $\gamma_T(j)$ vì $\beta_T=1$ và $\hat\alpha_T$ đã chuẩn hóa.</p>
 </div></details>
 
-<details class="topic"><summary>D7. Phát xạ liên tục, mở rộng cấu trúc, HMM trong ML hiện đại (HMM-2 §3–4)</summary><div class="body">
+<details class="topic" id="lt-D7"None><summary>D7. Phát xạ liên tục, mở rộng cấu trúc, HMM trong ML hiện đại (HMM-2 §3–4)</summary><div class="body">
 <ul><li><b>Gaussian HMM</b>: $b_j(o_t)=\mathcal N(o_t\mid\mu_j,\Sigma_j)$; bước E giữ nguyên; bước M là mô-men có trọng số $\gamma$: $\hat\mu_j=\frac{\sum_t\gamma_t(j)o_t}{\sum_t\gamma_t(j)}$, $\hat\Sigma_j=\frac{\sum_t\gamma_t(j)(o_t-\hat\mu_j)(o_t-\hat\mu_j)^T}{\sum_t\gamma_t(j)}$. <b>GMM-HMM</b>: $b_j=\sum_mw_{jm}\mathcal N(\cdot)$ (xương sống nhận dạng giọng nói cổ điển). Nếu $\Sigma_j\to0$ thì likelihood $\to+\infty$ ⇒ đặt sàn phương sai $\Sigma_j+\epsilon I$.</li>
 <li>Thí nghiệm trong slide: phân đoạn độ trễ server, hai chế độ chồng lấn mạnh: phân lớp từng khung (không dùng A) đạt 77%, Viterbi Gaussian HMM đạt 91% (+14 điểm %), vì $\log a_{01}\ll\log a_{00}$ đóng vai trò điều chuẩn theo thời gian.</li>
 <li><b>Topology Bakis</b> (trái→phải): $a_{ij}=0$ nếu $j\lt i$ hoặc $j\gt i+2$. <b>HSMM</b>: phân phối thời lượng tường minh, $O(TN^2D_{max})$. <b>Kalman filter</b>: trạng thái ẩn liên tục; Kalman smoothing là phiên bản liên tục của Forward–Backward.</li>
@@ -443,7 +443,7 @@ Trong Baum–Welch các hệ số triệt tiêu: $\xi_t(i,j)=\hat\alpha_t(i)a_{i
 <tr><td>5. K-Means</td><td>WCSS, không lồi, cực tiểu địa phương; Lloyd hội tụ hữu hạn bước; L1 → K-Medians</td><td>E4</td></tr>
 <tr><td>6. KNN</td><td>KD-Tree / Ball-Tree; ảnh hưởng của $K$ từ 1 đến $N$</td><td>E5</td></tr></table></div>
 
-<details class="topic"><summary>E1. SVM theo đề cương</summary><div class="body">
+<details class="topic" id="lt-E1"None><summary>E1. SVM theo đề cương</summary><div class="body">
 <ul><li><b>Tách tuyến tính</b>: trong 1D biên quyết định là một <b>điểm</b> (ngưỡng); 2D là đường thẳng; $n$ chiều là siêu phẳng $w^Tx+b=0$ ($n-1$ chiều). Dữ liệu 1D kiểu “−, +, −” (lớp + nằm giữa) không tách được bằng một ngưỡng nhưng tách được sau khi ánh xạ $x\mapsto(x,x^2)$.</li>
 <li><b>Lề</b>: siêu phẳng lề $w^Tx+b=\pm1$ ⇒ độ rộng lề $=\dfrac{2}{\|w\|}$; khoảng cách điểm tới siêu phẳng $=\dfrac{|w^Tx+b|}{\|w\|}$. Hard-margin: $\min\frac12\|w\|^2$ s.t. $y_i(w^Tx_i+b)\ge1$.</li></ul>
 <div class="formula">Soft-margin: $$\min_{w,b,\xi}\ \frac12\|w\|^2+C\sum_i\xi_i\quad\text{s.t. } y_i(w^Tx_i+b)\ge1-\xi_i,\ \xi_i\ge0$$ $\xi_i$ (biến nới lỏng): $0$ = đúng và ngoài lề; $0\lt\xi_i\le1$ = trong lề nhưng đúng phía; $\xi_i\gt1$ = phân loại sai. $C$ lớn → phạt nặng lỗi, lề hẹp → dễ <b>overfit</b>; $C$ nhỏ → lề rộng, chấp nhận lỗi → dễ <b>underfit</b>.</div>
@@ -452,7 +452,7 @@ $\gamma\to\infty$: $K_{ij}\to0$ với $i\ne j$ ⇒ <b>$K\to I$</b>, mỗi điể
 <ul><li><b>Hinge loss</b> $\max(0,1-yf(x))$ bằng 0 khi $yf\ge1$ ⇒ chỉ các điểm trên/trong lề (support vectors) ảnh hưởng nghiệm ⇒ nghiệm thưa, hình học “lề lớn”. <b>Logistic loss</b> $\log(1+e^{-yf})$ luôn dương ⇒ mọi điểm đều đóng góp, mô hình xác suất. Hinge không khả vi tại $yf=1$ và không cho xác suất.</li></ul>
 </div></details>
 
-<details class="topic"><summary>E2. Logistic regression, đánh giá, hàm mất mát</summary><div class="body">
+<details class="topic" id="lt-E2"None><summary>E2. Logistic regression, đánh giá, hàm mất mát</summary><div class="body">
 <div class="formula">Logit: $z=\log\dfrac{p}{1-p}=w^Tx+b$; odds $=e^z$. Khi $x_j$ tăng $\Delta$: <b>odds ratio</b> $=e^{w_j\Delta}$.</div>
 <div class="formula">Precision $=\dfrac{TP}{TP+FP}$, Recall $=\dfrac{TP}{TP+FN}$, $F_1=\dfrac{2PR}{P+R}$. Tăng ngưỡng quyết định → ít dự đoán dương hơn → Recall <b>giảm</b> (không tăng), Precision thường tăng; giảm ngưỡng thì ngược lại.</div>
 <div class="formula">Cross-entropy $L=-[y\log\sigma(z)+(1-y)\log(1-\sigma(z))]$ ⇒ $\dfrac{\partial L}{\partial z}=\sigma(z)-y$: đạo hàm $\sigma'(z)=\sigma(1-\sigma)$ bị <b>triệt tiêu</b> khỏi biểu thức, gradient không bị nhỏ khi sigmoid bão hòa.<br>
@@ -460,20 +460,20 @@ MSE $L=\frac12(\sigma(z)-y)^2$ ⇒ $\dfrac{\partial L}{\partial z}=(\sigma-y)\,\
 <p>L2: $J+\frac{\lambda}{2}\|w\|^2$ ⇒ cập nhật $w\leftarrow(1-\eta\lambda)w-\eta\nabla J$ (weight decay), co trọng số về 0, giảm phương sai.</p>
 </div></details>
 
-<details class="topic"><summary>E3. Naive Bayes</summary><div class="body">
+<details class="topic" id="lt-E3"None><summary>E3. Naive Bayes</summary><div class="body">
 <div class="formula">$$P(c\mid x)=\frac{P(x\mid c)P(c)}{P(x)},\qquad P(x)=\sum_{c'}P(x\mid c')P(c')$$ Naive Bayes: $P(x_1..x_d\mid c)=\prod_iP(x_i\mid c)$ (độc lập có điều kiện khi biết lớp) ⇒ $\hat c=\arg\max_c\big[\log P(c)+\sum_i\log P(x_i\mid c)\big]$.</div>
 <ul><li><b>Hệ quả bất lợi</b>: khi các đặc trưng thực ra tương quan (ví dụ trùng lặp), bằng chứng bị nhân nhiều lần ⇒ posterior bị đẩy về gần 0 hoặc 1 (<b>quá tự tin</b>), xác suất kém hiệu chỉnh, dù nhãn dự đoán vẫn thường đúng.</li>
 <li><b>Multinomial NB cho văn bản</b>: $P(c\mid d)\propto P(c)\prod_{w}P(w\mid c)^{n_w(d)}$, với làm trơn Laplace $P(w\mid c)=\dfrac{\text{count}(w,c)+1}{\sum_{w'}\text{count}(w',c)+|V|}$ (tránh xác suất 0 cho từ chưa gặp).</li></ul>
 </div></details>
 
-<details class="topic"><summary>E4. K-Means</summary><div class="body">
+<details class="topic" id="lt-E4"None><summary>E4. K-Means</summary><div class="body">
 <div class="formula">$$\text{WCSS}=J(C,\mu)=\sum_{k=1}^K\sum_{x_i\in C_k}\|x_i-\mu_k\|^2$$ <b>Lloyd</b>: (1) gán mỗi điểm vào tâm gần nhất; (2) cập nhật $\mu_k=$ trung bình cụm. Mỗi bước không làm tăng $J$.</div>
 <ul><li><b>Hội tụ hữu hạn bước</b>: chỉ có hữu hạn cách phân hoạch ($\le K^n$); $J$ không tăng và không lặp lại phân hoạch (trừ khi đứng yên) ⇒ dừng sau hữu hạn vòng.</li>
 <li><b>Không lồi</b> theo phép gán cụm ⇒ chỉ đạt <b>cực tiểu địa phương</b>, phụ thuộc khởi tạo → chạy nhiều lần, k-means++.</li>
 <li><b>L1 / Manhattan</b>: $\sum_i|x_i-m|$ được tối thiểu bởi <b>trung vị</b> (theo từng chiều) ⇒ bước cập nhật đổi từ mean sang median = <b>K-Medians</b> (bền hơn với ngoại lai). Với khoảng cách Euclid bình phương, trung bình là nghiệm tối ưu.</li></ul>
 </div></details>
 
-<details class="topic"><summary>E5. K-Nearest Neighbors</summary><div class="body">
+<details class="topic" id="lt-E5"None><summary>E5. K-Nearest Neighbors</summary><div class="body">
 <ul><li>Tìm kiếm tuần tự: $O(N\cdot D)$ cho mỗi truy vấn. <b>KD-Tree</b> (chia trục theo từng chiều) / <b>Ball-Tree</b> (chia theo siêu cầu) giảm xuống khoảng $O(\log N)$ trung bình khi số chiều thấp/vừa; số chiều rất cao thì hiệu quả giảm (lời nguyền số chiều). Ball-Tree thường tốt hơn KD-Tree khi $D$ lớn hơn.</li>
 <li>$K=1$: biên quyết định rất gồ ghề, <b>lỗi huấn luyện = 0</b> (nếu không có điểm trùng mang nhãn khác), variance cao. Tăng $K$: biên mượt dần, lỗi huấn luyện tăng. $K=N$: mọi truy vấn dự đoán <b>lớp đa số</b> ⇒ underfit / high bias tột độ.</li></ul>
 </div></details>

@@ -306,13 +306,16 @@
     if (t.tagName === 'DETAILS') t.open = true;
     let p = t.parentElement; while (p) { if (p.tagName === 'DETAILS') p.open = true; p = p.parentElement; }
     const go = () => t.scrollIntoView({ block: 'start' });
-    [50, 400, 1000].forEach(ms => setTimeout(go, ms));
+    [50, 400, 1000, 2000].forEach(ms => setTimeout(go, ms)); window.addEventListener('load', () => setTimeout(go, 50));
   }
   window.addEventListener('hashchange', openHash);
 
   window.addEventListener('DOMContentLoaded', () => {
     theme(); build();
-    if (!window.QUIZ) renderMath(document.body);
+    if (!window.QUIZ) {
+      document.querySelectorAll('.easy .ev').forEach(e => { if (e.innerHTML.includes('$$')) e.innerHTML = splitDisplay(e.innerHTML); });
+      renderMath(document.body);
+    }
     openHash();
   });
 })();

@@ -315,6 +315,17 @@
     if (!window.QUIZ) {
       document.querySelectorAll('.easy .ev, .recap .ev').forEach(e => { if (e.innerHTML.includes('$$')) e.innerHTML = splitDisplay(e.innerHTML); });
       renderMath(document.body);
+      // Công thức dài: tự thu nhỏ cho vừa khung (tối thiểu 70%), quá nữa thì cuộn ngang
+      const fit = root => root.querySelectorAll('.lesson .katex-display, .recap .katex-display').forEach(d => {
+        d.style.fontSize = '';
+        const w = d.clientWidth, s = d.scrollWidth, f = parseFloat(getComputedStyle(d).fontSize);
+        if (w && s > w + 1) d.style.fontSize = Math.max(f * 0.7, f * (w / s) * 0.97).toFixed(2) + 'px';
+      });
+      fit(document);
+      window.addEventListener('load', () => fit(document));
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fit(document));
+      document.querySelectorAll('details.topic').forEach(dt => dt.addEventListener('toggle', () => dt.open && fit(dt)));
+      let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => fit(document), 150); });
     }
     openHash();
   });

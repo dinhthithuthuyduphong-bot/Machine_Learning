@@ -313,7 +313,7 @@
   window.addEventListener('DOMContentLoaded', () => {
     theme(); build();
     if (!window.QUIZ) {
-      document.querySelectorAll('.easy .ev').forEach(e => { if (e.innerHTML.includes('$$')) e.innerHTML = splitDisplay(e.innerHTML); });
+      document.querySelectorAll('.easy .ev, .recap .ev').forEach(e => { if (e.innerHTML.includes('$$')) e.innerHTML = splitDisplay(e.innerHTML); });
       renderMath(document.body);
     }
     openHash();

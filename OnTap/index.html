@@ -80,34 +80,95 @@
 </div></details>
 
 <details class="topic" id="lt-A2"><summary>A2. Cây quyết định (B2 – Chương 5)</summary><div class="body">
-<div class="easy"><div class="easy-h">🗣️ Kể cho dễ hiểu</div>
-<div class="story">
-<p>Hãy nghĩ tới trò "20 câu hỏi": người giỏi luôn hỏi câu <b>loại được nhiều khả năng nhất</b> trước. Cây quyết định làm y như vậy: ở mỗi nút, nó chọn câu hỏi (thuộc tính) chia dữ liệu thành các nhóm <b>càng thuần càng tốt</b>, nghĩa là mỗi nhóm gần như chỉ còn một lớp.</p>
-<p>Muốn biết nhóm nào "thuần" thì phải đo được độ lẫn lộn, gọi là <b>độ vẩn đục</b>. Một nút 8 mẫu toàn "Có" thì chẳng còn gì để hỏi: độ vẩn đục bằng 0. Một nút 4 "Có" 4 "Không" thì lẫn lộn nhất: Entropy = 1, Gini = 0.5. Kéo thanh trượt bên dưới để thấy hai thước đo này thay đổi gần như song song.</p>
-<p>Thuộc tính tốt là thuộc tính làm độ vẩn đục <b>giảm nhiều nhất</b> sau khi chia. Phần giảm đó gọi là <b>Information Gain</b>. Lưu ý: nhánh nào nhiều mẫu thì có tiếng nói lớn hơn, nên phải nhân trọng số $|T_v|/|T|$. Cây cứ hỏi mãi thì sẽ học thuộc cả nhiễu, nên cần <b>tỉa cây</b>.</p>
-</div>
+<div class="lesson"><div class="lesson-h">📖 Hiểu từ đầu đến cuối</div>
+<section class="step"><h4 class="step-h"><span>1</span>Bài toán: học ra một chuỗi câu hỏi "nếu… thì…"</h4>
+<p>Dữ liệu là một bảng: mỗi dòng là một mẫu, mỗi cột là một <b>thuộc tính</b> (attribute) như Trời, Gió, Độ ẩm, và cột cuối là <b>nhãn lớp</b> $\omega$ (Có đi chơi / Không). Ta muốn máy học ra một bộ luật mà người đọc được bằng mắt. <b>Cây quyết định</b> (decision tree) chính là bộ luật đó vẽ thành cây:</p>
+<ul>
+<li><b>nút trong</b> = một câu hỏi về một thuộc tính ("Trời = ?");</li>
+<li><b>nhánh</b> = một câu trả lời (Nắng / Mưa);</li>
+<li><b>lá</b> = kết luận lớp.</li>
+</ul>
+<p>Muốn phân lớp một mẫu mới, ta đi từ gốc xuống, trả lời từng câu hỏi, tới lá thì đọc ra nhãn.</p>
+<p>Với thuộc tính số, câu hỏi thường có dạng <b>song song trục</b> (axis-parallel) $x_i\le c$, cắt không gian bằng các đường thẳng đứng hoặc nằm ngang. Dạng tổng quát hơn là <b>phân chia xiên</b> (oblique) $\sum_i a_ix_i\le c$, cắt bằng đường nghiêng: linh hoạt hơn nhưng khó tìm và khó đọc hơn.</p>
+</section>
+
+<section class="step"><h4 class="step-h"><span>2</span>Câu hỏi then chốt: hỏi thuộc tính nào trước?</h4>
+<p>Một câu hỏi tốt là câu hỏi chia xong thì mỗi nhóm <b>gần như chỉ còn một lớp</b>. Một nhóm như vậy gọi là <b>thuần</b> (pure). Muốn so sánh các câu hỏi, ta cần một con số đo xem một nút <b>lẫn lộn</b> tới mức nào. Con số đó gọi là <b>độ vẩn đục</b> (impurity) $i(N)$. Có ba cách đo:</p>
+<div class="formula">$$\text{Entropy: } i(N)=-\sum_j P(\omega_j)\log_2P(\omega_j)$$
+$$\text{Gini: } i(N)=1-\sum_jP(\omega_j)^2=\sum_{i\ne j}P(\omega_i)P(\omega_j)$$
+$$\text{Misclassification: } i(N)=1-\max_jP(\omega_j)$$</div>
+<div class="sym"><b>Ký hiệu.</b> $N$: nút đang xét. $\omega_j$: lớp thứ $j$. $P(\omega_j)$: tỉ lệ mẫu thuộc lớp $\omega_j$ trong nút (có lúc viết là $p_k$). Quy ước $0\log_20=0$.</div>
+<p>Ý nghĩa của từng thước đo:</p>
+<ul>
+<li><b>Entropy</b> (đơn vị: bit) là số câu hỏi có/không trung bình cần hỏi thêm để biết lớp của một mẫu.</li>
+<li><b>Gini</b> là xác suất bốc ngẫu nhiên hai mẫu trong nút mà chúng <b>khác lớp</b>; đó chính là vế $\sum_{i\ne j}$.</li>
+<li><b>Misclassification</b> là tỉ lệ đoán sai nếu ta luôn đoán lớp đông nhất.</li>
+</ul>
+<p>Cả ba thước đo đều bằng <b>0 khi nút thuần</b> và <b>lớn nhất khi các lớp chia đều</b>. Với hai lớp 50/50: Entropy $=1$, Gini $=0.5$, Misclassification $=0.5$.</p>
 <figure class="fig" data-fig="entropy" ><figcaption>Kéo thanh trượt: nút càng lẫn lộn thì Entropy và Gini càng cao; nút toàn một màu thì bằng 0.</figcaption></figure>
-<div class="easy-sub">📌 Chốt lại để làm bài</div>
+</section>
+
+<section class="step"><h4 class="step-h"><span>3</span>Chấm điểm một phép chia: Information Gain</h4>
+<p>Chia nút $T$ theo thuộc tính $a$ sẽ được các nút con $T_v$, mỗi giá trị $v$ của $a$ cho một nút con. Độ vẩn đục "sau khi chia" là <b>trung bình có trọng số</b> độ vẩn đục của các con. Nhánh nào nhiều mẫu hơn thì có trọng lượng lớn hơn. Phần độ vẩn đục giảm được gọi là <b>độ lợi thông tin</b> (Information Gain):</p>
+<div class="formula">$$\text{Gain}(T,a)=i(T)-\sum_v\frac{|T_v|}{|T|}\,i(T_v)$$
+$$\text{Gini}_{split}(T,a)=\sum_v\frac{|T_v|}{|T|}\,\text{Gini}(T_v)$$</div>
+<div class="sym"><b>Ký hiệu.</b> $|T|$: số mẫu ở nút cha. $T_v$: nhóm mẫu có $a=v$. $\frac{|T_v|}{|T|}$: trọng số của nhánh $v$. Quy tắc chọn: <b>Gain lớn nhất</b>, hoặc tương đương $\text{Gini}_{split}$ <b>nhỏ nhất</b>.</div>
+<div class="calc"><b>Tính tay.</b> Nút gốc có 8 mẫu: 4 Có, 4 Không, nên $i(T)=1$.
+<ul>
+<li><b>Chia theo Trời.</b>
+ <ul>
+ <li>Nắng: 3 Có, 0 Không, nên $i=0$.</li>
+ <li>Mưa: 1 Có, 4 Không, nên $i=-(0.2\log_20.2+0.8\log_20.8)=0.4644+0.2575=0.7219$.</li>
+ <li>$\text{Gain}=1-\big(\tfrac38\cdot0+\tfrac58\cdot0.7219\big)=1-0.4512=\mathbf{0.5488}$.</li>
+ </ul></li>
+<li><b>Chia theo Gió.</b> Mạnh: 2 Có, 2 Không; Nhẹ: 2 Có, 2 Không. Mỗi nhánh có $i=1$, nên $\text{Gain}=1-1=\mathbf{0}$. Câu hỏi này vô ích.</li>
+<li><b>Kết luận:</b> chọn <b>Trời</b> làm gốc.</li>
+<li><b>Kiểm tra lại bằng Gini.</b> $\text{Gini}(\text{Mưa})=1-0.2^2-0.8^2=0.32$, nên $\text{Gini}_{split}(\text{Trời})=\tfrac58\cdot0.32=0.2$, nhỏ hơn $\text{Gini}_{split}(\text{Gió})=0.5$. Vẫn chọn Trời.</li>
+</ul></div>
+</section>
+
+<section class="step"><h4 class="step-h"><span>4</span>Dựng cả cây: thuật toán ID3</h4>
+<p><b>ID3</b> lặp lại bước 3 một cách <b>đệ quy</b>:</p>
+<ol>
+<li>Tại nút hiện tại, tính Gain cho mọi thuộc tính còn lại.</li>
+<li>Chọn thuộc tính có Gain lớn nhất, tạo một nhánh cho mỗi giá trị của nó.</li>
+<li>Làm lại từ bước 1 cho từng nút con.</li>
+</ol>
+<p>Thuật toán dừng ở một nút khi:</p>
+<ul>
+<li>nút đã <b>thuần</b>: thành lá mang lớp đó; hoặc</li>
+<li>đã <b>hết thuộc tính</b> để hỏi: thành lá mang <b>lớp đa số</b>.</li>
+</ul>
+<p>Trong ví dụ trên, nhánh Nắng đã thuần nên thành lá "Có" ngay. Nhánh Mưa (1 Có, 4 Không) còn lẫn, nên tiếp tục hỏi thuộc tính khác.</p>
+</section>
+
+<section class="step"><h4 class="step-h"><span>5</span>Một lỗ hổng của Gain, và cách C4.5 vá nó</h4>
+<p>Giả sử có cột <b>Mã khách hàng</b>, mỗi mẫu một mã khác nhau. Chia theo cột này được 8 nhánh, mỗi nhánh 1 mẫu nên thuần tuyệt đối. Gain $=1$, cao nhất có thể, nhưng câu hỏi này <b>không dùng được</b> cho khách hàng mới. Như vậy Information Gain <b>thiên vị thuộc tính có nhiều giá trị</b>.</p>
+<p><b>C4.5</b> sửa bằng cách chia Gain cho "độ phân mảnh" của chính phép chia:</p>
+<div class="formula">$$\text{GainRatio}(T,a)=\frac{\text{Gain}(T,a)}{\text{SplitInfo}(T,a)}$$
+$$\text{SplitInfo}(T,a)=-\sum_v\frac{|T_v|}{|T|}\log_2\frac{|T_v|}{|T|}$$</div>
+<div class="sym"><b>Ký hiệu.</b> SplitInfo là entropy của <b>kích thước các nhánh</b>, không phải của nhãn lớp. Chia càng vụn thì SplitInfo càng lớn, và thuộc tính bị "phạt" càng nặng.</div>
+<div class="calc"><b>Tính tay.</b>
+<ul>
+<li><b>Mã KH:</b> 8 nhánh, mỗi nhánh $\tfrac18$, nên $\text{SplitInfo}=\log_28=3$ và $\text{GainRatio}=1/3=0.333$.</li>
+<li><b>Trời:</b> $\text{SplitInfo}=-(\tfrac38\log_2\tfrac38+\tfrac58\log_2\tfrac58)=0.9544$, nên $\text{GainRatio}=0.5488/0.9544=\mathbf{0.575}$.</li>
+<li><b>Kết luận:</b> Trời lại thắng Mã KH.</li>
+</ul></div>
+</section>
+
+<section class="step"><h4 class="step-h"><span>6</span>Cây quá sâu thì học thuộc cả nhiễu: quá khớp và tỉa cây</h4>
+<p>Nếu cứ chia mãi tới khi mọi lá đều thuần, cây sẽ khớp cả những mẫu nhiễu. Khi đó sai số trên tập train tiếp tục giảm, nhưng sai số trên dữ liệu mới lại <b>tăng</b>. Đó là <b>quá khớp</b> (overfitting). Có hai cách chống quá khớp:</p>
+<ul>
+<li><b>Tiền tỉa</b> (pre-pruning, early stopping): dừng chia <b>ngay trong lúc dựng cây</b>, khi Gain nhỏ hơn một ngưỡng, khi nút có quá ít mẫu, hoặc khi đã chạm độ sâu tối đa. Cách này nhanh, nhưng có thể dừng quá sớm.</li>
+<li><b>Hậu tỉa</b> (post-pruning): cứ dựng cây đầy đủ, rồi đi ngược từ dưới lên. Cây con nào thay bằng một lá mà sai số trên <b>tập kiểm định</b> không tăng thì cắt đi. C4.5 (J48 trong WEKA) dùng cách này. Kết quả thường tốt hơn tiền tỉa, nhưng <b>tốn chi phí tính toán</b> hơn.</li>
+</ul>
+</section>
+</div>
+<div class="recap"><div class="recap-h">📌 Ôn nhanh 1 phút trước khi thi</div>
 <div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$\text{Entropy: } i(T)=-\sum_k p_k\log_2p_k\qquad \text{Gini: } i(T)=1-\sum_kp_k^2$$ $$\text{Gain}(T,a)=i(T)-\sum_v\frac{|T_v|}{|T|}\,i(T_v)\qquad \text{Gini}_{split}=\sum_v\frac{|T_v|}{|T|}\text{Gini}(T_v)$$<div class="lg">$p_k$: tỉ lệ mẫu lớp $k$ trong nút $T$; $T_v$: nhóm mẫu có thuộc tính $a=v$; $|T_v|/|T|$: trọng số = tỉ lệ mẫu rơi vào nhánh $v$. Chọn thuộc tính có <b>Gain lớn nhất</b> (hoặc $\text{Gini}_{split}$ <b>nhỏ nhất</b>).</div></div>
 <div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">Nút có 4 Có, 4 Không: $p=(0.5,0.5)$ ⇒ Entropy $=1$, Gini $=0.5$. Nút 4 Có, 0 Không ⇒ cả hai $=0$.</div></div>
 <div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">Quên nhân trọng số $|T_v|/|T|$ khi tính entropy sau chia. Cây quá sâu ⇒ <b>quá khớp</b> → cần tỉa (dừng sớm hoặc tỉa sau). Information Gain thiên vị thuộc tính nhiều giá trị (như mã số) → Gain ratio sửa lỗi này.</div></div>
 </div>
-<div class="detail-h">📚 Chi tiết theo slide <span>(tra cứu khi làm bài – các gợi ý 📖 trỏ vào đây)</span></div>
-
-<h4>Độ vẩn đục (impurity) của một nút</h4>
-<div class="formula">Entropy: $$i(N) = -\sum_{j} P(\omega_j)\log_2 P(\omega_j)$$ Gini (variance impurity): $$i(N) = 1-\sum_j P(\omega_j)^2 = \sum_{i\ne j}P(\omega_i)P(\omega_j)$$ Misclassification: $i(N)=1-\max_j P(\omega_j)$</div>
-<p>Nút thuần nhất (một lớp) → $i=0$. Hai lớp chia đều → Entropy $=1$, Gini $=0.5$.</p>
-<h4>Độ lợi thông tin (Information Gain) – ID3</h4>
-<div class="formula">$$\text{Gain}(T,a) = i(T) - \sum_{v} \frac{|T_v|}{|T|}\, i(T_v)$$</div>
-<p>Chọn thuộc tính có <b>Gain lớn nhất</b> làm nút phân chia; lặp đệ quy cho từng nhánh cho đến khi nút thuần nhất hoặc hết thuộc tính.</p>
-<p><span class="tag exam">bổ sung</span> <b>Gain ratio</b> (C4.5) khắc phục thiên vị thuộc tính nhiều giá trị: $\text{GainRatio}=\dfrac{\text{Gain}}{\text{SplitInfo}}$, $\text{SplitInfo}=-\sum_v \frac{|T_v|}{|T|}\log_2\frac{|T_v|}{|T|}$.</p>
-<h4>Phân chia &amp; quá khớp</h4>
-<ul>
-  <li>Phân chia song song trục (axis-parallel) $x_i \le c$ vs phân chia xiên (oblique) $\sum a_i x_i \le c$.</li>
-  <li><b>Quá khớp</b>: cây quá sâu, sai số train giảm nhưng sai số test tăng.</li>
-  <li><b>Tiền tỉa</b> (pre-pruning / early stopping): dừng khi gain nhỏ hơn ngưỡng, số mẫu nút quá ít, độ sâu tối đa…</li>
-  <li><b>Hậu tỉa</b> (post-pruning): cho cây phát triển đầy đủ rồi thay cây con bằng lá nếu sai số trên tập kiểm định không tăng (C4.5, J48 trong WEKA) – tốn chi phí tính toán.</li>
-</ul>
 </div></details>
 
 <details class="topic" id="lt-A3"><summary>A3. Hồi quy tuyến tính (B3)</summary><div class="body">
@@ -599,28 +660,111 @@ $$\pi=(0.6,\ 0.4),\qquad A=\begin{bmatrix}0.8&0.2\\0.3&0.7\end{bmatrix},\qquad B
 </div></details>
 
 <details class="topic" id="lt-D3" open><summary>D3. Đánh giá: Forward, Backward, dữ liệu khuyết (HMM-1 §3)</summary><div class="body">
-<div class="easy"><div class="easy-h">🗣️ Kể cho dễ hiểu</div>
-<div class="story">
-<p>Câu hỏi: chuỗi độ trễ L, H, H có "hợp" với mô hình server không? Liệt kê mọi kịch bản ẩn rồi cộng lại thì cần $N^T$ phép, không làm nổi. <b>Forward</b> đi từ trái sang phải trên một <b>lưới</b>. Mỗi ô $\alpha_t(j)$ là tổng xác suất của <b>tất cả</b> các đường đi tới trạng thái $j$ ở thời điểm $t$, đã khớp mọi quan sát tới lúc đó.</p>
-<p>Cách tính một ô: lấy các ô cột trước, nhân với xác suất chuyển sang $j$, <b>cộng</b> lại, rồi nhân với xác suất $j$ phát ra quan sát hiện tại. Ô đầu tiên: $0.6\cdot0.9=0.54$ (Normal) và $0.4\cdot0.2=0.08$ (Overloaded). Cộng cột cuối cùng là được $P(O\mid\lambda)$. Tổng chi phí chỉ là $\Theta(TN^2)$.</p>
-<p><b>Backward</b> $\beta$ làm điều ngược lại: tóm tắt phần <b>tương lai</b> từ phải sang trái, bắt đầu với $\beta_T=1$. Ghép $\alpha_t(i)\beta_t(i)$ là được mọi đường đi qua ô $(t,i)$, chia cho $P(O)$ thì thành $\gamma_t(i)$, xác suất server ở trạng thái $i$ lúc $t$. Quan sát bị mất thì coi $b_j(?)=1$.</p>
-</div>
+<div class="lesson"><div class="lesson-h">📖 Hiểu từ đầu đến cuối</div>
+<section class="step"><h4 class="step-h"><span>1</span>Bài toán đánh giá: chuỗi quan sát này "hợp" với mô hình tới mức nào?</h4>
+<p>Cho một HMM $\lambda=(\pi,A,B)$ và một chuỗi quan sát $O=(o_1,\dots,o_T)$. Câu hỏi là tính $P(O\mid\lambda)$, tức xác suất mô hình sinh ra đúng chuỗi này. Con số này dùng để so sánh các mô hình: chuỗi mới hợp với mô hình nào nhất thì xếp vào mô hình đó. Nó cũng là bước nền cho Viterbi (D4) và Baum–Welch (D5).</p>
+<p>Ví dụ dùng xuyên suốt là một <b>server</b> với $N=2$ trạng thái ẩn: Normal ($N$) và Overloaded ($O$). Quan sát là độ trễ: L (thấp) hoặc H (cao).</p>
+<div class="formula">$$\pi=(0.6,\ 0.4)$$
+$$A=\begin{bmatrix}0.8&0.2\\0.3&0.7\end{bmatrix}$$
+$$b_N(L)=0.9,\ b_N(H)=0.1,\ b_O(L)=0.2,\ b_O(H)=0.8$$</div>
+<div class="sym"><b>Ký hiệu.</b>
+<ul>
+<li>$\pi_i$: xác suất trạng thái đầu là $i$.</li>
+<li>$a_{ij}$: xác suất chuyển từ $i$ sang $j$; hàng 1 của $A$ ứng với Normal.</li>
+<li>$b_j(o)$: xác suất trạng thái $j$ phát ra quan sát $o$.</li>
+<li>$q_t$: trạng thái ẩn tại thời điểm $t$.</li>
+</ul></div>
+<p><b>Cách ngây thơ (vét cạn).</b> Liệt kê mọi chuỗi trạng thái ẩn $Q=(q_1,\dots,q_T)$ rồi cộng lại:</p>
+<div class="formula">$$P(O\mid\lambda)=\sum_{Q}\pi_{q_1}b_{q_1}(o_1)\prod_{t=2}^{T}a_{q_{t-1}q_t}\,b_{q_t}(o_t)$$</div>
+<p>Có $N^T$ chuỗi, mỗi chuỗi cần khoảng $2T$ phép nhân, nên chi phí cỡ $O(T\,N^T)$, tăng theo hàm mũ. Với $O=(L,H,H)$ thì mới có $2^3=8$ đường, nhưng với $T=100$ thì không máy nào chạy nổi.</p>
+</section>
+
+<section class="step"><h4 class="step-h"><span>2</span>Ý tưởng Forward: gộp các đường có chung đoạn đầu</h4>
+<p>Tám đường kia trùng nhau rất nhiều ở đoạn đầu. Thay vì nhớ từng đường, tại mỗi thời điểm $t$ ta chỉ cần nhớ, với <b>mỗi</b> trạng thái $j$, <b>tổng xác suất của mọi đường đi tới $j$</b>. Đó là <b>biến tiến</b> (forward variable):</p>
+<div class="formula">$$\alpha_t(j)=P(o_1,\dots,o_t,\ q_t=j\mid\lambda)$$</div>
+<div class="sym">Đọc là: xác suất <b>đồng thời</b> "đã thấy $t$ quan sát đầu tiên" <b>và</b> "đang ở trạng thái $j$ lúc $t$". Đây là xác suất đồng thời, chưa phải xác suất có điều kiện, nên các $\alpha_t(j)$ <b>không</b> cộng lại bằng 1.</div>
+<p>Muốn tới $j$ ở thời điểm $t$, ta phải đến từ một trạng thái $i$ nào đó ở $t-1$. Vì vậy ta cộng qua mọi $i$ phần "đã tới $i$" ($\alpha_{t-1}(i)$) nhân "chuyển $i\to j$" ($a_{ij}$), rồi nhân với "$j$ phát ra $o_t$" ($b_j(o_t)$):</p>
+<div class="formula">$$\underbrace{\alpha_1(j)=\pi_j\,b_j(o_1)}_{\text{khởi tạo}}$$
+$$\underbrace{\alpha_t(j)=\Big[\sum_{i=1}^{N}\alpha_{t-1}(i)\,a_{ij}\Big]b_j(o_t)}_{\text{đệ quy, }t=2..T}$$
+$$\underbrace{P(O\mid\lambda)=\sum_{j=1}^{N}\alpha_T(j)}_{\text{kết thúc}}$$</div>
+<p><b>Chi phí.</b> Mỗi ô cần $N$ phép nhân-cộng. Có $N$ ô mỗi cột và $T$ cột, nên tổng chi phí là $\Theta(TN^2)$: từ hàm mũ xuống tuyến tính theo $T$.</p>
 <figure class="fig" data-fig="trellis" data-mode="sum" data-obs="L,H,H"><figcaption>Tự thêm quan sát L/H và xem từng ô α được cộng dồn; số trong ô là α_t(j).</figcaption></figure>
-<div class="easy-sub">📌 Chốt lại để làm bài</div>
+</section>
+
+<section class="step"><h4 class="step-h"><span>3</span>Tính tay Forward với $O=(L,H,H)$</h4>
+<div class="calc">
+<ul>
+<li><b>$t=1$</b> (quan sát L):
+ <ul>
+ <li>$\alpha_1(N)=0.6\cdot0.9=0.54$</li>
+ <li>$\alpha_1(O)=0.4\cdot0.2=0.08$</li>
+ </ul></li>
+<li><b>$t=2$</b> (quan sát H):
+ <ul>
+ <li>$\alpha_2(N)=(0.54\cdot0.8+0.08\cdot0.3)\cdot0.1=0.456\cdot0.1=0.0456$</li>
+ <li>$\alpha_2(O)=(0.54\cdot0.2+0.08\cdot0.7)\cdot0.8=0.164\cdot0.8=0.1312$</li>
+ </ul></li>
+<li><b>$t=3$</b> (quan sát H):
+ <ul>
+ <li>$\alpha_3(N)=(0.0456\cdot0.8+0.1312\cdot0.3)\cdot0.1=0.007584$</li>
+ <li>$\alpha_3(O)=(0.0456\cdot0.2+0.1312\cdot0.7)\cdot0.8=0.080768$</li>
+ </ul></li>
+<li><b>Kết thúc:</b> $P(O\mid\lambda)=0.007584+0.080768=\mathbf{0.088352}$. Kết quả này khớp với vét cạn đủ 8 đường.</li>
+</ul></div>
+</section>
+
+<section class="step"><h4 class="step-h"><span>4</span>Backward: thêm phần "tương lai"</h4>
+<p>$\alpha_t(i)$ mới biết <b>quá khứ</b>. Muốn trả lời "lúc $t$ server ở trạng thái nào, khi đã thấy <b>cả</b> chuỗi?" thì còn cần các quan sát <b>sau</b> $t$. Ta định nghĩa <b>biến lùi</b> (backward variable), tính từ phải sang trái:</p>
+<div class="formula">$$\beta_t(i)=P(o_{t+1},\dots,o_T\mid q_t=i,\lambda)$$
+$$\beta_T(i)=1$$
+$$\beta_t(i)=\sum_{j=1}^{N}a_{ij}\,b_j(o_{t+1})\,\beta_{t+1}(j)$$</div>
+<div class="sym">Đọc là: "<b>biết</b> lúc $t$ đang ở $i$, thì xác suất thấy phần còn lại của chuỗi là bao nhiêu". Mỗi số hạng trong tổng gồm: chuyển sang $j$ ($a_{ij}$), $j$ phát ra $o_{t+1}$ ($b_j(o_{t+1})$), rồi tiếp phần tương lai từ $j$ ($\beta_{t+1}(j)$).</div>
+<p><b>Vì sao $\beta_T(i)=1$ chứ không phải $b_i(o_T)$?</b> Sau thời điểm $T$ không còn quan sát nào, nên "tương lai" là rỗng, và xác suất của sự kiện rỗng bằng 1. Còn $b_i(o_T)$ đã nằm sẵn trong $\alpha_T(i)$; gán thêm vào $\beta_T$ sẽ <b>đếm trùng</b>.</p>
+<div class="calc"><b>Tính tay</b> với $O=(L,H,H)$:
+<ul>
+<li>$\beta_3=(1,1)$</li>
+<li>$\beta_2(N)=0.8\cdot0.1\cdot1+0.2\cdot0.8\cdot1=0.24$</li>
+<li>$\beta_2(O)=0.3\cdot0.1+0.7\cdot0.8=0.59$</li>
+<li>$\beta_1(N)=0.8\cdot0.1\cdot0.24+0.2\cdot0.8\cdot0.59=0.1136$</li>
+<li>$\beta_1(O)=0.3\cdot0.1\cdot0.24+0.7\cdot0.8\cdot0.59=0.3376$</li>
+</ul></div>
+</section>
+
+<section class="step"><h4 class="step-h"><span>5</span>Ghép quá khứ với tương lai: bất biến và $\gamma$</h4>
+<p>Tích $\alpha_t(i)\beta_t(i)$ bằng tổng xác suất của mọi đường <b>đi qua ô $(t,i)$</b>. Ở bất kỳ thời điểm nào, mỗi đường đều phải đi qua đúng một trạng thái, nên cộng theo $i$ luôn ra cùng một kết quả là $P(O\mid\lambda)$. Chia cho $P(O\mid\lambda)$ thì được <b>xác suất hậu nghiệm</b> của trạng thái:</p>
+<div class="formula">$$P(O\mid\lambda)=\sum_{i}\alpha_t(i)\,\beta_t(i)\quad\text{với mọi }t$$
+$$\gamma_t(i)=P(q_t=i\mid O,\lambda)=\frac{\alpha_t(i)\,\beta_t(i)}{P(O\mid\lambda)}$$</div>
+<div class="sym">$\gamma_t(i)$ là xác suất ở trạng thái $i$ lúc $t$ khi đã biết <b>toàn bộ</b> chuỗi. Với mỗi $t$, $\sum_i\gamma_t(i)=1$.</div>
+<div class="calc"><b>Kiểm tra tại $t=1$.</b> $0.54\cdot0.1136+0.08\cdot0.3376=0.061344+0.027008=0.088352$. Khớp với kết quả Forward.
+<p><b>Suy ra:</b></p>
+<ul>
+<li>$\gamma_1(N)=0.061344/0.088352=0.6943$</li>
+<li>$\gamma_2(N)=0.0456\cdot0.24/0.088352=0.1239$</li>
+<li>$\gamma_3(N)=0.007584/0.088352=0.0858$</li>
+</ul>
+<p>Như vậy, phút đầu (L) server nhiều khả năng Normal; hai phút sau (H) nhiều khả năng đã quá tải.</p></div>
+<p><b>Bẫy:</b> riêng $\sum_i\alpha_t(i)$ <b>chỉ</b> bằng $P(O\mid\lambda)$ khi $t=T$, vì với $t\lt T$ nó mới tính phần quá khứ.</p>
+</section>
+
+<section class="step"><h4 class="step-h"><span>6</span>Quan sát bị khuyết: lề hóa chính xác (marginalization)</h4>
+<p>Nếu phút thứ 2 mất dữ liệu ($o_2=\,?$), cách đúng là cộng xác suất qua <b>mọi giá trị</b> mà $o_2$ có thể nhận. Vì $\sum_{k=1}^{M}b_j(v_k)=1$ (mỗi trạng thái chắc chắn phát ra <b>một</b> ký hiệu nào đó), phép cộng này rút gọn thành:</p>
+<div class="formula">$$o_t=\,?\ \Longrightarrow\ \boxed{b_j(?)=1\ \text{ với mọi } j}\ \text{ trong cả Forward lẫn Backward}$$</div>
+<div class="sym">$v_1..v_M$: bảng ký hiệu quan sát ($M=2$: L và H). Kết quả thu được là $P(O_{obs}\mid\lambda)$ chính xác, chi phí vẫn $O(TN^2)$, và không cần điền giá trị giả.</div>
+<div class="calc"><b>Tính tay</b> với $O=(L,?,H)$:
+<ul>
+<li>$\alpha_2=(0.456\cdot1,\ 0.164\cdot1)=(0.456,\ 0.164)$</li>
+<li>$\alpha_3(N)=(0.456\cdot0.8+0.164\cdot0.3)\cdot0.1=0.0414$</li>
+<li>$\alpha_3(O)=(0.456\cdot0.2+0.164\cdot0.7)\cdot0.8=0.1648$</li>
+<li>$P=0.2062=P(L,L,H)+P(L,H,H)=0.117848+0.088352$: đúng bằng tổng của hai trường hợp có thể xảy ra.</li>
+</ul>
+<p>Nếu khuyết hai giá trị liên tiếp, chỉ cần đặt $b_j(\cdot)=1$ ở cả hai bước.</p></div>
+</section>
+</div>
+<div class="recap"><div class="recap-h">📌 Ôn nhanh 1 phút trước khi thi</div>
 <div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$\alpha_1(j)=\pi_jb_j(o_1),\quad\alpha_t(j)=\Big[\sum_i\alpha_{t-1}(i)a_{ij}\Big]b_j(o_t);\qquad\beta_T(i)=1,\quad\beta_t(i)=\sum_ja_{ij}b_j(o_{t+1})\beta_{t+1}(j)$$ $$P(O\mid\lambda)=\sum_i\alpha_t(i)\beta_t(i)\ \ (\forall t),\qquad\gamma_t(i)=\frac{\alpha_t(i)\beta_t(i)}{P(O\mid\lambda)}$$<div class="lg">$\alpha_t(j)$: xác suất <b>đồng thời</b> thấy $o_1..o_t$ và ở $j$; $\beta_t(i)$: xác suất thấy $o_{t+1}..o_T$ khi biết đang ở $i$; $\gamma_t(i)$: xác suất ở $i$ tại $t$ khi biết cả chuỗi (tổng theo $i$ bằng 1).</div></div>
 <div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">Server, $o_1=L$: $\alpha_1=(0.6\cdot0.9;\ 0.4\cdot0.2)=(0.54;\ 0.08)$.</div></div>
 <div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">$\beta_T=1$, <b>không</b> phải $b_i(o_T)$ (đã nằm trong $\alpha_T$). $\sum_i\alpha_t(i)$ chỉ bằng $P(O)$ khi $t=T$.</div></div>
 </div>
-<div class="detail-h">📚 Chi tiết theo slide <span>(tra cứu khi làm bài – các gợi ý 📖 trỏ vào đây)</span></div>
-
-<div class="formula">Forward: $\alpha_t(j)=P(o_1..o_t,q_t=j\mid\lambda)$; $\ \alpha_1(j)=\pi_jb_j(o_1)$; $\ \alpha_t(j)=\big[\sum_i\alpha_{t-1}(i)a_{ij}\big]b_j(o_t)$; $\ P(O\mid\lambda)=\sum_j\alpha_T(j)$.<br>
-Backward: $\beta_t(i)=P(o_{t+1}..o_T\mid q_t=i,\lambda)$; $\ \beta_T(i)=1$; $\ \beta_t(i)=\sum_ja_{ij}b_j(o_{t+1})\beta_{t+1}(j)$.<br>
-Bất biến: $P(O\mid\lambda)=\sum_i\alpha_t(i)\beta_t(i)$ với <b>mọi</b> $t$; $\ \gamma_t(i)=\alpha_t(i)\beta_t(i)/P(O\mid\lambda)$. Độ phức tạp $\Theta(TN^2)$.</div>
-<p><b>Ví dụ trong slide</b> $O=(L,H,H)$: $\alpha_1=(0.54,0.08)$, $\alpha_2=(0.0456,0.1312)$, $\alpha_3=(0.007584,0.080768)$ ⇒ $P(O\mid\lambda)=0.088352$ (khớp vét cạn 8 đường). $\beta_2=(0.24,0.59)$, $\beta_1=(0.1136,0.3376)$; $\gamma_1(N)=0.6943$, $\gamma_2(N)=0.1239$, $\gamma_3(N)=0.0858$.</p>
-<p><b>Vì sao $\beta_T(i)=1$ chứ không phải $b_i(o_T)$?</b> Vì $\alpha_T(i)$ đã chứa $b_i(o_T)$; phần “tương lai” sau $T$ là rỗng. Gán $b_i(o_T)$ sẽ đếm trùng.</p>
-<h4>Quan sát bị khuyết – lề hóa chính xác (marginalization)</h4>
-<div class="formula">Nếu $o_t=\,?$ thì $\sum_{k=1}^Mb_j(v_k)=1$ ⇒ đặt $\boxed{b_j(?)=1}$ cho mọi $j$ trong Forward (và Backward). Kết quả là $P(O_{obs}\mid\lambda)$ chính xác, vẫn $O(TN^2)$, không cần điền giá trị giả.</div>
-<p>Ví dụ slide: $O=(L,?,H)$ ⇒ $\alpha_2=(0.456,0.164)$, $\alpha_3=(0.0414,0.1648)$, $P=0.2062=P(L,L,H)+P(L,H,H)=0.117848+0.088352$. Hai giá trị khuyết liên tiếp: chỉ việc đặt $b_j(\cdot)=1$ ở cả hai bước.</p>
 </div></details>
 
 <details class="topic" id="lt-D4" open><summary>D4. Giải mã: Viterbi, log-space, Posterior decoding (HMM-1 §4)</summary><div class="body">

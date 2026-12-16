@@ -202,7 +202,7 @@ $$\text{SplitInfo}(T,a)=-\sum_v\frac{|T_v|}{|T|}\log_2\frac{|T_v|}{|T|}$$</div>
 </section>
 </div>
 <div class="recap"><div class="recap-h">📌 Ôn nhanh 1 phút trước khi thi</div>
-<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$\text{Entropy: } i(T)=-\sum_k p_k\log_2p_k\qquad \text{Gini: } i(T)=1-\sum_kp_k^2$$ $$\text{Gain}(T,a)=i(T)-\sum_v\frac{|T_v|}{|T|}\,i(T_v)\qquad \text{Gini}_{split}=\sum_v\frac{|T_v|}{|T|}\text{Gini}(T_v)$$<div class="lg">$p_k$: tỉ lệ mẫu lớp $k$ trong nút $T$; $T_v$: nhóm mẫu có thuộc tính $a=v$; $|T_v|/|T|$: trọng số = tỉ lệ mẫu rơi vào nhánh $v$. Chọn thuộc tính có <b>Gain lớn nhất</b> (hoặc $\text{Gini}_{split}$ <b>nhỏ nhất</b>).</div></div>
+<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$\text{Entropy: } i(T)=-\sum_k p_k\log_2p_k\qquad \text{Gini: } i(T)=1-\sum_kp_k^2$$ $$\text{Gain}(T,a)=i(T)-\sum_v\frac{|T_v|}{|T|}\,i(T_v)\qquad \text{Gini}_{split}=\sum_v\frac{|T_v|}{|T|}\text{Gini}(T_v)$$<div class="lg">$p_k$: tỉ lệ mẫu lớp $k$ trong nút $T$; $T_v$: nhóm mẫu có thuộc tính $a=v$; $|T_v|/|T|$: trọng số = tỉ lệ mẫu rơi vào nhánh $v$. Chọn thuộc tính có <b>Gain lớn nhất</b> (hoặc $\text{Gini}_{split}$ <b>nhỏ nhất</b>).</div></div></div>
 <div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">Nút có 4 Có, 4 Không: $p=(0.5,0.5)$ ⇒ Entropy $=1$, Gini $=0.5$. Nút 4 Có, 0 Không ⇒ cả hai $=0$.</div></div>
 <div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">Quên nhân trọng số $|T_v|/|T|$ khi tính entropy sau chia. Cây quá sâu ⇒ <b>quá khớp</b> → cần tỉa (dừng sớm hoặc tỉa sau). Information Gain thiên vị thuộc tính nhiều giá trị (như mã số) → Gain ratio sửa lỗi này.</div></div>
 </div>
@@ -274,7 +274,7 @@ $$\text{Min-max: } x'=\frac{x-\min}{\max-\min}\in[0,1]$$</div>
 </section>
 </div>
 <div class="recap"><div class="recap-h">📌 Ôn nhanh 1 phút trước khi thi</div>
-<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$h_\theta(x)=\theta^Tx,\qquad J(\theta)=\frac1{2m}\sum_{i=1}^m\big(h_\theta(x^{(i)})-y^{(i)}\big)^2$$ $$\theta_j:=\theta_j-\alpha\frac1m\sum_i\big(h_\theta(x^{(i)})-y^{(i)}\big)x_j^{(i)}\qquad\theta=(X^TX)^{-1}X^Ty$$<div class="lg">$m$: số mẫu; $n$: số đặc trưng; $x_0=1$ (hệ số tự do); $\alpha$: tốc độ học (bước đi); $X$: ma trận $m\times(n+1)$, mỗi hàng là một mẫu; $y$: vector nhãn.</div></div>
+<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$h_\theta(x)=\theta^Tx,\qquad J(\theta)=\frac1{2m}\sum_{i=1}^m\big(h_\theta(x^{(i)})-y^{(i)}\big)^2$$ $$\theta_j:=\theta_j-\alpha\frac1m\sum_i\big(h_\theta(x^{(i)})-y^{(i)}\big)x_j^{(i)}\qquad\theta=(X^TX)^{-1}X^Ty$$<div class="lg">$m$: số mẫu; $n$: số đặc trưng; $x_0=1$ (hệ số tự do); $\alpha$: tốc độ học (bước đi); $X$: ma trận $m\times(n+1)$, mỗi hàng là một mẫu; $y$: vector nhãn.</div></div></div>
 <div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">Đặc trưng 100, 200, 300 chuẩn hóa $(x-\mu)/(\max-\min)$ với $\mu=200$, $s=200$ ⇒ $-0.5,\ 0,\ 0.5$. Chuẩn hóa giúp "cái bát" tròn đều ⇒ GD đi thẳng xuống đáy, hội tụ nhanh.</div></div>
 <div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">$\alpha$ quá lớn ⇒ $J$ tăng / dao động. Phương trình chuẩn tốn $O(n^3)$ (nghịch đảo ma trận) ⇒ chậm khi $n$ rất lớn; $X^TX$ không khả nghịch khi đặc trưng trùng lặp hoặc $m\le n$.</div></div>
 </div>
@@ -322,7 +322,7 @@ $$J(\theta)=-\frac1m\sum_{i=1}^{m}\Big[y^{(i)}\log h^{(i)}+(1-y^{(i)})\log(1-h^{
 </section>
 </div>
 <div class="recap"><div class="recap-h">📌 Ôn nhanh 1 phút trước khi thi</div>
-<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$h_\theta(x)=\sigma(\theta^Tx)=\frac1{1+e^{-\theta^Tx}},\qquad \begin{aligned}J(\theta)=&-\frac1m\sum_i\big[y^{(i)}\log h^{(i)}\\&+(1-y^{(i)})\log(1-h^{(i)})\big]\end{aligned}$$ $$\frac{\partial J}{\partial\theta_j}=\frac1m\sum_i\big(h^{(i)}-y^{(i)}\big)x_j^{(i)},\qquad\text{odds}=\frac h{1-h}=e^{\theta^Tx}$$<div class="lg">$h^{(i)}$: xác suất dự đoán của mẫu $i$; $y\in\{0,1\}$; odds: tỉ số "có / không".</div></div>
+<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$h_\theta(x)=\sigma(\theta^Tx)=\frac1{1+e^{-\theta^Tx}},\qquad \begin{aligned}J(\theta)=&-\frac1m\sum_i\big[y^{(i)}\log h^{(i)}\\&+(1-y^{(i)})\log(1-h^{(i)})\big]\end{aligned}$$ $$\frac{\partial J}{\partial\theta_j}=\frac1m\sum_i\big(h^{(i)}-y^{(i)}\big)x_j^{(i)},\qquad\text{odds}=\frac h{1-h}=e^{\theta^Tx}$$<div class="lg">$h^{(i)}$: xác suất dự đoán của mẫu $i$; $y\in\{0,1\}$; odds: tỉ số "có / không".</div></div></div>
 <div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">$z=-2+0.8x$. Khi $x$ tăng 1 thì $z$ tăng 0.8 ⇒ odds được <b>nhân</b> $e^{0.8}\approx2.23$ lần (không phải cộng).</div></div>
 <div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">Gradient trông <b>giống hệt</b> hồi quy tuyến tính nhưng $h$ là sigmoid. Không dùng MSE cho logistic vì $J$ không lồi. Nhiều lớp: <b>one-vs-all</b> – $K$ bộ phân lớp, chọn $\arg\max_k h^{(k)}(x)$.</div></div>
 </div>
@@ -388,7 +388,7 @@ $$L=\mathrm{diag}(0,1,\dots,1)$$</div>
 </section>
 </div>
 <div class="recap"><div class="recap-h">📌 Ôn nhanh 1 phút trước khi thi</div>
-<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$\begin{aligned}J(\theta)=\frac1{2m}\Big[&\sum_i(h_\theta(x^{(i)})-y^{(i)})^2\\&+\lambda\sum_{j=1}^n\theta_j^2\Big]\end{aligned}\qquad\theta=(X^TX+\lambda L)^{-1}X^Ty$$<div class="lg">$\lambda$: độ mạnh phạt; tổng bắt đầu từ $j=1$ (<b>không</b> phạt $\theta_0$); $L=\mathrm{diag}(0,1,\dots,1)$. $J_{train}, J_{cv}$: sai số trên tập huấn luyện / kiểm định.</div></div>
+<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$\begin{aligned}J(\theta)=\frac1{2m}\Big[&\sum_i(h_\theta(x^{(i)})-y^{(i)})^2\\&+\lambda\sum_{j=1}^n\theta_j^2\Big]\end{aligned}\qquad\theta=(X^TX+\lambda L)^{-1}X^Ty$$<div class="lg">$\lambda$: độ mạnh phạt; tổng bắt đầu từ $j=1$ (<b>không</b> phạt $\theta_0$); $L=\mathrm{diag}(0,1,\dots,1)$. $J_{train}, J_{cv}$: sai số trên tập huấn luyện / kiểm định.</div></div></div>
 <div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">$J_{train}=0.02$, $J_{cv}=0.40$ ⇒ khoảng cách lớn ⇒ <b>variance cao</b> ⇒ thêm dữ liệu / tăng $\lambda$. $J_{train}\approx J_{cv}\approx0.35$ đều cao ⇒ <b>bias cao</b> ⇒ thêm đặc trưng / giảm $\lambda$ (thêm dữ liệu vô ích).</div></div>
 <div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">Chọn mô hình / $\lambda$ bằng $J_{cv}$, <b>không</b> bằng $J_{test}$ ($J_{test}$ chỉ để báo cáo cuối).</div></div>
 </div>
@@ -453,7 +453,7 @@ $$h_\Theta(x)=a^{(L)}$$</div>
 </section>
 </div>
 <div class="recap"><div class="recap-h">📌 Ôn nhanh 1 phút trước khi thi</div>
-<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$z^{(j+1)}=\Theta^{(j)}a^{(j)},\quad a^{(j+1)}=g\big(z^{(j+1)}\big),\qquad \Theta^{(j)}\in\mathbb R^{s_{j+1}\times(s_j+1)}$$ $$\#\text{tham số}=\sum_l(s_l+1)\,s_{l+1}$$<div class="lg">$a^{(j)}$: vector kích hoạt lớp $j$ (thêm $a_0=1$ cho bias); $s_j$: số nơ-ron lớp $j$; $g$: sigmoid / tanh / ReLU; "+1" = cột bias.</div></div>
+<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$z^{(j+1)}=\Theta^{(j)}a^{(j)},\quad a^{(j+1)}=g\big(z^{(j+1)}\big),\qquad \Theta^{(j)}\in\mathbb R^{s_{j+1}\times(s_j+1)}$$ $$\#\text{tham số}=\sum_l(s_l+1)\,s_{l+1}$$<div class="lg">$a^{(j)}$: vector kích hoạt lớp $j$ (thêm $a_0=1$ cho bias); $s_j$: số nơ-ron lớp $j$; $g$: sigmoid / tanh / ReLU; "+1" = cột bias.</div></div></div>
 <div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">Mạng 400–25–10: $(400+1)\cdot25+(25+1)\cdot10=10025+260=10285$ tham số.</div></div>
 <div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">Kích thước $\Theta$ là (số nơ-ron lớp <b>sau</b>) × (số nơ-ron lớp <b>trước</b> + 1). Sigmoid có $g^{\prime}\le0.25$ ⇒ mạng sâu dễ bị <b>vanishing gradient</b>.</div></div>
 </div>
@@ -507,7 +507,7 @@ $$\varepsilon\approx10^{-4}$$ Cách này rất chậm, nên kiểm tra xong ph�
 </section>
 </div>
 <div class="recap"><div class="recap-h">📌 Ôn nhanh 1 phút trước khi thi</div>
-<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$\delta^{(L)}=a^{(L)}-y,\qquad \delta^{(l)}=\big(\Theta^{(l)}\big)^T\delta^{(l+1)}\odot g^{\prime}\big(z^{(l)}\big),\qquad\frac{\partial L}{\partial\Theta^{(l)}_{ij}}=a^{(l)}_j\,\delta^{(l+1)}_i$$<div class="lg">$\delta^{(l)}$: lỗi tại lớp $l$; $\odot$: nhân từng phần tử; $g^{\prime}(z)=a(1-a)$ với sigmoid, $=1$ hoặc $0$ với ReLU; công thức $\delta^{(L)}=a-y$ đúng cho sigmoid/softmax + cross-entropy.</div></div>
+<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$\delta^{(L)}=a^{(L)}-y,\qquad \delta^{(l)}=\big(\Theta^{(l)}\big)^T\delta^{(l+1)}\odot g^{\prime}\big(z^{(l)}\big),\qquad\frac{\partial L}{\partial\Theta^{(l)}_{ij}}=a^{(l)}_j\,\delta^{(l+1)}_i$$<div class="lg">$\delta^{(l)}$: lỗi tại lớp $l$; $\odot$: nhân từng phần tử; $g^{\prime}(z)=a(1-a)$ với sigmoid, $=1$ hoặc $0$ với ReLU; công thức $\delta^{(L)}=a-y$ đúng cho sigmoid/softmax + cross-entropy.</div></div></div>
 <div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">Đầu ra $a=0.7$, nhãn $y=1$ ⇒ $\delta^{(L)}=-0.3$. Trọng số nối nơ-ron ẩn có $a_j=2$ vào đầu ra ⇒ gradient $=2\cdot(-0.3)=-0.6$.</div></div>
 <div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">Khởi tạo mọi trọng số = 0 ⇒ mọi nơ-ron ẩn giống hệt nhau mãi ⇒ phải <b>khởi tạo ngẫu nhiên</b>. Gradient checking chỉ để kiểm tra, nhớ <b>tắt</b> khi huấn luyện. ReLU có $z\lt0$ ⇒ gradient qua nó bằng 0.</div></div>
 </div>
@@ -568,7 +568,7 @@ $$\text{khoảng cách từ }x\text{ tới siêu phẳng}=\frac{|w^Tx+b|}{\|w\|}
 </section>
 </div>
 <div class="recap"><div class="recap-h">📌 Ôn nhanh 1 phút trước khi thi</div>
-<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$\begin{aligned}\min_\theta\ C\sum_i\big[&y^{(i)}\text{cost}_1(\theta^Tx^{(i)})\\&+(1-y^{(i)})\text{cost}_0(\theta^Tx^{(i)})\big]\\&+\frac12\sum_j\theta_j^2\end{aligned}$$ $$\text{lề}=\frac2{\|w\|},\qquad d(x)=\frac{|w^Tx+b|}{\|w\|},\qquad f_i=\exp\Big(-\frac{\|x-l^{(i)}\|^2}{2\sigma^2}\Big)$$<div class="lg">$\text{cost}_1(z)=\max(0,1-z)$, $\text{cost}_0(z)=\max(0,1+z)$ (hinge); $C\approx1/\lambda$; $w,b$: pháp tuyến và hệ số tự do của siêu phẳng; $\sigma^2$: độ rộng kernel.</div></div>
+<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$\begin{aligned}\min_\theta\ C\sum_i\big[&y^{(i)}\text{cost}_1(\theta^Tx^{(i)})\\&+(1-y^{(i)})\text{cost}_0(\theta^Tx^{(i)})\big]\\&+\frac12\sum_j\theta_j^2\end{aligned}$$ $$\text{lề}=\frac2{\|w\|},\qquad d(x)=\frac{|w^Tx+b|}{\|w\|},\qquad f_i=\exp\Big(-\frac{\|x-l^{(i)}\|^2}{2\sigma^2}\Big)$$<div class="lg">$\text{cost}_1(z)=\max(0,1-z)$, $\text{cost}_0(z)=\max(0,1+z)$ (hinge); $C\approx1/\lambda$; $w,b$: pháp tuyến và hệ số tự do của siêu phẳng; $\sigma^2$: độ rộng kernel.</div></div></div>
 <div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">$w=(8,6)$ ⇒ $\|w\|=10$ ⇒ lề $=2/10=0.2$.</div></div>
 <div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">$C$ lớn ≈ $\lambda$ nhỏ ⇒ variance cao. $\sigma^2$ lớn ⇒ kernel mượt ⇒ bias cao. Nhớ chuẩn hóa đặc trưng trước khi dùng kernel Gaussian.</div></div>
 </div>
@@ -644,7 +644,7 @@ $$h_i=0\quad(i\in D)$$</div>
 </section>
 </div>
 <div class="recap"><div class="recap-h">📌 Ôn nhanh 1 phút trước khi thi</div>
-<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$p^{(n)}=p^{(0)}P^n,\qquad \pi P=\pi,\ \sum_i\pi_i=1,\qquad m_i=\frac1{\pi_i}$$ $$h_i=1+\sum_{j\notin D}p_{ij}h_j\ (i\notin D),\quad h_i=0\ (i\in D)$$<div class="lg">$p^{(n)}$: vector hàng phân phối ở bước $n$; $\pi_i$: tỉ lệ thời gian dài hạn ở $i$; $m_i$: số bước trung bình để quay lại $i$; $h_i$: số bước trung bình từ $i$ tới tập đích $D$.</div></div>
+<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$p^{(n)}=p^{(0)}P^n,\qquad \pi P=\pi,\ \sum_i\pi_i=1,\qquad m_i=\frac1{\pi_i}$$ $$h_i=1+\sum_{j\notin D}p_{ij}h_j\ (i\notin D),\quad h_i=0\ (i\in D)$$<div class="lg">$p^{(n)}$: vector hàng phân phối ở bước $n$; $\pi_i$: tỉ lệ thời gian dài hạn ở $i$; $m_i$: số bước trung bình để quay lại $i$; $h_i$: số bước trung bình từ $i$ tới tập đích $D$.</div></div></div>
 <div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">Hai trạng thái: $\pi_1p_{12}=\pi_2p_{21}$ ("dòng chảy đi = dòng chảy về"). $p_{12}=0.1$, $p_{21}=0.4$ ⇒ $\pi_1=0.4/0.5=0.8$.</div></div>
 <div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">Phân phối là vector <b>hàng</b>, nhân <b>bên trái</b> $P$. Có phân phối dừng chưa chắc hội tụ (chuỗi tuần hoàn chu kỳ 2 dao động mãi). Trạng thái hấp thụ: $p_{ii}=1$.</div></div>
 </div>
@@ -748,7 +748,7 @@ $$\hat b_j(k)=\frac{\sum_{t:o_t=v_k}\gamma_t(j)}{\sum_{t=1}^{T}\gamma_t(j)}$$</d
 </section>
 </div>
 <div class="recap"><div class="recap-h">📌 Ôn nhanh 1 phút trước khi thi</div>
-<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$\alpha_t(j)=\Big[\sum_i\alpha_{t-1}(i)a_{ij}\Big]b_j(o_t),\qquad \delta_t(j)=\max_i\big[\delta_{t-1}(i)a_{ij}\big]b_j(o_t)$$ $$\gamma_t(i)=\frac{\alpha_t(i)\beta_t(i)}{P(O\mid\lambda)},\qquad P(O\mid\lambda)=\sum_j\alpha_T(j)$$<div class="lg">$\lambda=(\pi,A,B)$: xác suất ban đầu, chuyển $a_{ij}$, phát xạ $b_j(o)$; $\alpha_t(j)$: xác suất thấy $o_1..o_t$ và đang ở $j$; $\beta_t(i)$: xác suất thấy phần còn lại $o_{t+1}..o_T$ khi đang ở $i$; $\delta$: xác suất của đường tốt nhất; $\gamma_t(i)$: xác suất ở $i$ tại $t$ khi biết cả chuỗi.</div></div>
+<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$\alpha_t(j)=\Big[\sum_i\alpha_{t-1}(i)a_{ij}\Big]b_j(o_t),\qquad \delta_t(j)=\max_i\big[\delta_{t-1}(i)a_{ij}\big]b_j(o_t)$$ $$\gamma_t(i)=\frac{\alpha_t(i)\beta_t(i)}{P(O\mid\lambda)},\qquad P(O\mid\lambda)=\sum_j\alpha_T(j)$$<div class="lg">$\lambda=(\pi,A,B)$: xác suất ban đầu, chuyển $a_{ij}$, phát xạ $b_j(o)$; $\alpha_t(j)$: xác suất thấy $o_1..o_t$ và đang ở $j$; $\beta_t(i)$: xác suất thấy phần còn lại $o_{t+1}..o_T$ khi đang ở $i$; $\delta$: xác suất của đường tốt nhất; $\gamma_t(i)$: xác suất ở $i$ tại $t$ khi biết cả chuỗi.</div></div></div>
 <div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">$N=2$, $T=10$: vét cạn $2T\cdot N^T=20\,480$ phép tính; Forward $N^2T=40$.</div></div>
 <div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">Forward dùng <b>tổng</b>, Viterbi dùng <b>max</b>. $\beta_T(i)=1$. Xác suất nhỏ dần theo cấp số nhân ⇒ tràn số dưới (underflow) ⇒ Viterbi dùng log, Forward dùng scaling.</div></div>
 </div>
@@ -795,7 +795,7 @@ $$\text{Xác suất sinh từ (lexical generation): }P(w\mid t)\approx\frac{C(w,
 </section>
 </div>
 <div class="recap"><div class="recap-h">📌 Ôn nhanh 1 phút trước khi thi</div>
-<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$\hat t_{1..n}=\arg\max_{t_1..t_n}\prod_iP(t_i\mid t_{i-1})\,P(w_i\mid t_i),\qquad P(t_i\mid t_{i-1})\approx\frac{C(t_{i-1},t_i)}{C(t_{i-1})},\quad P(w\mid t)\approx\frac{C(w,t)}{C(t)}$$<div class="lg">$C(\cdot)$: số lần đếm trong kho ngữ liệu; $P(w\mid t)$: xác suất sinh từ vựng (lexical generation).</div></div>
+<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$\hat t_{1..n}=\arg\max_{t_1..t_n}\prod_iP(t_i\mid t_{i-1})\,P(w_i\mid t_i),\qquad P(t_i\mid t_{i-1})\approx\frac{C(t_{i-1},t_i)}{C(t_{i-1})},\quad P(w\mid t)\approx\frac{C(w,t)}{C(t)}$$<div class="lg">$C(\cdot)$: số lần đếm trong kho ngữ liệu; $P(w\mid t)$: xác suất sinh từ vựng (lexical generation).</div></div></div>
 <div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">N xuất hiện 200 lần, cặp (N, V) 50 lần ⇒ $P(V\mid N)=0.25$.</div></div>
 <div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">Cặp chưa từng gặp có xác suất 0 làm cả tích bằng 0 ⇒ cộng 0.5 vào mọi số đếm. Hỏi "chuỗi nhãn tốt nhất" → Viterbi; hỏi "xác suất một từ mang nhãn X trong ngữ cảnh" → Forward.</div></div>
 </div>
@@ -853,7 +853,7 @@ $$\frac{\partial\mathcal L}{\partial z}=p-y$$</div>
 </section>
 </div>
 <div class="recap"><div class="recap-h">📌 Ôn nhanh 1 phút trước khi thi</div>
-<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$\hat w=(X^TX)^{-1}X^Ty,\qquad\text{Ridge: }\hat w=(X^TX+\lambda I)^{-1}X^Ty$$ $$\nabla_w\mathcal L=\sum_n(p_n-y_n)x_n,\qquad p_k=\frac{e^{z_k}}{\sum_je^{z_j}},\quad\frac{\partial\mathcal L}{\partial z}=p-y$$<div class="lg">$p_n=\sigma(w^Tx_n)$: xác suất dự đoán; $\lambda$: độ mạnh phạt L2; softmax $p_k$: xác suất lớp $k$; $y$: one-hot.</div></div>
+<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$\hat w=(X^TX)^{-1}X^Ty,\qquad\text{Ridge: }\hat w=(X^TX+\lambda I)^{-1}X^Ty$$ $$\nabla_w\mathcal L=\sum_n(p_n-y_n)x_n,\qquad p_k=\frac{e^{z_k}}{\sum_je^{z_j}},\quad\frac{\partial\mathcal L}{\partial z}=p-y$$<div class="lg">$p_n=\sigma(w^Tx_n)$: xác suất dự đoán; $\lambda$: độ mạnh phạt L2; softmax $p_k$: xác suất lớp $k$; $y$: one-hot.</div></div></div>
 <div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">Logit $(0,0,0)$ ⇒ softmax $(\frac13,\frac13,\frac13)$ ⇒ loss $=\ln3\approx1.0986$. MSE $=4$ ⇒ RMSE $=2$.</div></div>
 <div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">Logistic <b>không</b> có nghiệm dạng đóng (sigmoid phi tuyến) ⇒ GD/Newton. Lasso (L1) cho nghiệm thưa, Ridge (L2) chỉ co nhỏ.</div></div>
 </div>
@@ -896,7 +896,7 @@ $$\delta^{(l-1)}=(W^{(l)})^T\delta^{(l)}\odot\sigma'(z^{(l-1)})$$</div>
 </section>
 </div>
 <div class="recap"><div class="recap-h">📌 Ôn nhanh 1 phút trước khi thi</div>
-<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$h=\sigma(Wx+b),\quad W\in\mathbb R^{d_{out}\times d_{in}}\ \Rightarrow\ (d_{in}+1)\,d_{out}\ \text{tham số}$$<div class="lg">$d_{in}, d_{out}$: số chiều vào / ra của lớp; "+1" là bias.</div></div>
+<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$h=\sigma(Wx+b),\quad W\in\mathbb R^{d_{out}\times d_{in}}\ \Rightarrow\ (d_{in}+1)\,d_{out}\ \text{tham số}$$<div class="lg">$d_{in}, d_{out}$: số chiều vào / ra của lớp; "+1" là bias.</div></div></div>
 <div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">Lớp 784 → 128: $(784+1)\cdot128=100\,480$ tham số.</div></div>
 <div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">Bỏ hàm kích hoạt: $W_2(W_1x)=(W_2W_1)x$ – nhiều lớp vẫn chỉ là một lớp tuyến tính. Xấp xỉ vạn năng nói "biểu diễn được", <b>không</b> nói "học được dễ dàng".</div></div>
 </div>
@@ -975,7 +975,7 @@ $$\theta\leftarrow\theta-\eta\frac{\hat m}{\sqrt{\hat v}+\epsilon}$$</div>
 </section>
 </div>
 <div class="recap"><div class="recap-h">📌 Ôn nhanh 1 phút trước khi thi</div>
-<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$v\leftarrow\beta v+g,\ \ \theta\leftarrow\theta-\eta v\qquad s\leftarrow\rho s+(1-\rho)g^2,\ \ \theta\leftarrow\theta-\frac{\eta}{\sqrt s+\epsilon}g$$ $$\text{Adam: }\hat m=\frac{m}{1-\beta_1^t},\ \hat v=\frac{v}{1-\beta_2^t},\ \ \theta\leftarrow\theta-\eta\frac{\hat m}{\sqrt{\hat v}+\epsilon}$$<div class="lg">$g$: gradient; $\eta$: tốc độ học; $\beta,\beta_1\approx0.9$; $\beta_2\approx0.999$; $\epsilon\approx10^{-8}$ (tránh chia 0); $t$: số bước đã chạy.</div></div>
+<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$v\leftarrow\beta v+g,\ \ \theta\leftarrow\theta-\eta v\qquad s\leftarrow\rho s+(1-\rho)g^2,\ \ \theta\leftarrow\theta-\frac{\eta}{\sqrt s+\epsilon}g$$ $$\text{Adam: }\hat m=\frac{m}{1-\beta_1^t},\ \hat v=\frac{v}{1-\beta_2^t},\ \ \theta\leftarrow\theta-\eta\frac{\hat m}{\sqrt{\hat v}+\epsilon}$$<div class="lg">$g$: gradient; $\eta$: tốc độ học; $\beta,\beta_1\approx0.9$; $\beta_2\approx0.999$; $\epsilon\approx10^{-8}$ (tránh chia 0); $t$: số bước đã chạy.</div></div></div>
 <div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">Momentum $\beta=0.9$, gradient không đổi $g$ ⇒ $v\to g/(1-0.9)=10g$: bước hiệu dụng dài gấp 10.</div></div>
 <div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">AdaGrad <b>cộng dồn</b> $g^2$ mãi ⇒ tốc độ học giảm về 0; RMSProp dùng <b>trung bình trượt</b> nên không bị. Early stopping: dừng khi loss trên tập <b>validation</b> hết giảm.</div></div>
 </div>
@@ -1046,7 +1046,7 @@ $$\#\text{tham số lớp conv}=(F\cdot F\cdot D+1)\cdot K$$</div>
 </section>
 </div>
 <div class="recap"><div class="recap-h">📌 Ôn nhanh 1 phút trước khi thi</div>
-<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$M=\frac{N-F+2P}{S}+1,\qquad\#\text{tham số}=(F\cdot F\cdot D+1)\cdot K,\qquad\text{vùng tiếp nhận}=1+L(F-1)$$<div class="lg">$N$: cạnh ảnh vào; $F$: cạnh bộ lọc; $P$: padding; $S$: stride (bước trượt); $D$: số kênh vào; $K$: số bộ lọc = số kênh ra; $L$: số lớp conv $F\times F$ stride 1 xếp chồng.</div></div>
+<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$M=\frac{N-F+2P}{S}+1,\qquad\#\text{tham số}=(F\cdot F\cdot D+1)\cdot K,\qquad\text{vùng tiếp nhận}=1+L(F-1)$$<div class="lg">$N$: cạnh ảnh vào; $F$: cạnh bộ lọc; $P$: padding; $S$: stride (bước trượt); $D$: số kênh vào; $K$: số bộ lọc = số kênh ra; $L$: số lớp conv $F\times F$ stride 1 xếp chồng.</div></div></div>
 <div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">Ảnh $28\times28\times1$, 32 bộ lọc $5\times5$, $P=0$, $S=1$ ⇒ $24\times24\times32$, tham số $(25+1)\cdot32=832$ – không phụ thuộc kích thước ảnh.</div></div>
 <div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">Pooling <b>không có tham số</b> và giữ nguyên số kênh. "Tích chập" trong CNN thực chất là tương quan chéo (không lật bộ lọc). Quên "+1" bias.</div></div>
 </div>
@@ -1149,7 +1149,7 @@ $$h_i=1+\sum_{j\notin D}p_{ij}h_j\ \ (i\notin D)$$</div>
 </section>
 </div>
 <div class="recap"><div class="recap-h">📌 Ôn nhanh 1 phút trước khi thi</div>
-<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$\mu^{(n)}=\mu^{(0)}P^n,\qquad\pi^*P=\pi^*,\qquad h_i=1+\sum_{j\notin D}p_{ij}h_j$$<div class="lg">$\mu^{(n)}$: phân phối ở bước $n$ (vector hàng); $\pi^*$: phân phối dừng; $h_i$: số bước kỳ vọng từ $i$ tới tập đích $D$; bậc 2 với $N$ trạng thái ⇒ $N^2$ siêu trạng thái.</div></div>
+<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$\mu^{(n)}=\mu^{(0)}P^n,\qquad\pi^*P=\pi^*,\qquad h_i=1+\sum_{j\notin D}p_{ij}h_j$$<div class="lg">$\mu^{(n)}$: phân phối ở bước $n$ (vector hàng); $\pi^*$: phân phối dừng; $h_i$: số bước kỳ vọng từ $i$ tới tập đích $D$; bậc 2 với $N$ trạng thái ⇒ $N^2$ siêu trạng thái.</div></div></div>
 <div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">Server: $p_{NO}=0.2$, $p_{ON}=0.3$ ⇒ $0.2\pi_N=0.3\pi_O$ ⇒ $\pi^*=(0.6;\,0.4)$: về lâu dài 60% thời gian Normal.</div></div>
 <div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">$P=\begin{bmatrix}0&1\\1&0\end{bmatrix}$ có $\pi^*=(0.5,0.5)$ nhưng <b>không</b> hội tụ (chu kỳ 2).</div></div>
 </div>
@@ -1209,7 +1209,7 @@ $$=N^2+NM-N-1$$</div>
 </section>
 </div>
 <div class="recap"><div class="recap-h">📌 Ôn nhanh 1 phút trước khi thi</div>
-<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$P(O,Q\mid\lambda)=\pi_{q_1}b_{q_1}(o_1)\prod_{t=2}^Ta_{q_{t-1}q_t}\,b_{q_t}(o_t),\qquad\begin{aligned}&\#\text{tham số tự do}\\&=(N-1)+N(N-1)+N(M-1)\end{aligned}$$<div class="lg">$N$: số trạng thái ẩn; $M$: số ký hiệu quan sát; $a_{ij}$: xác suất chuyển $i\to j$; $b_j(k)$: xác suất trạng thái $j$ phát ký hiệu $v_k$; mỗi phân phối mất 1 bậc tự do vì tổng bằng 1.</div></div>
+<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$P(O,Q\mid\lambda)=\pi_{q_1}b_{q_1}(o_1)\prod_{t=2}^Ta_{q_{t-1}q_t}\,b_{q_t}(o_t),\qquad\begin{aligned}&\#\text{tham số tự do}\\&=(N-1)+N(N-1)+N(M-1)\end{aligned}$$<div class="lg">$N$: số trạng thái ẩn; $M$: số ký hiệu quan sát; $a_{ij}$: xác suất chuyển $i\to j$; $b_j(k)$: xác suất trạng thái $j$ phát ký hiệu $v_k$; mỗi phân phối mất 1 bậc tự do vì tổng bằng 1.</div></div></div>
 <div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">$N=3$, $M=4$ ⇒ $2+6+9=17$ tham số. $N=10$, $T=100$ ⇒ $10^{100}$ chuỗi trạng thái – không thể vét cạn.</div></div>
 <div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">Các quan sát <b>không độc lập</b> với nhau (chúng liên hệ qua chuỗi ẩn); chỉ độc lập khi đã biết trạng thái. $a_{ij}=0$ = cấm chuyển (topology Bakis trái→phải).</div></div>
 </div>
@@ -1317,7 +1317,7 @@ $$\gamma_t(i)=P(q_t=i\mid O,\lambda)=\frac{\alpha_t(i)\,\beta_t(i)}{P(O\mid\lamb
 </section>
 </div>
 <div class="recap"><div class="recap-h">📌 Ôn nhanh 1 phút trước khi thi</div>
-<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$\alpha_1(j)=\pi_jb_j(o_1),\quad\alpha_t(j)=\Big[\sum_i\alpha_{t-1}(i)a_{ij}\Big]b_j(o_t);\qquad\beta_T(i)=1,\quad\beta_t(i)=\sum_ja_{ij}b_j(o_{t+1})\beta_{t+1}(j)$$ $$P(O\mid\lambda)=\sum_i\alpha_t(i)\beta_t(i)\ \ (\forall t),\qquad\gamma_t(i)=\frac{\alpha_t(i)\beta_t(i)}{P(O\mid\lambda)}$$<div class="lg">$\alpha_t(j)$: xác suất <b>đồng thời</b> thấy $o_1..o_t$ và ở $j$; $\beta_t(i)$: xác suất thấy $o_{t+1}..o_T$ khi biết đang ở $i$; $\gamma_t(i)$: xác suất ở $i$ tại $t$ khi biết cả chuỗi (tổng theo $i$ bằng 1).</div></div>
+<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$\alpha_1(j)=\pi_jb_j(o_1),\quad\alpha_t(j)=\Big[\sum_i\alpha_{t-1}(i)a_{ij}\Big]b_j(o_t);\qquad\beta_T(i)=1,\quad\beta_t(i)=\sum_ja_{ij}b_j(o_{t+1})\beta_{t+1}(j)$$ $$P(O\mid\lambda)=\sum_i\alpha_t(i)\beta_t(i)\ \ (\forall t),\qquad\gamma_t(i)=\frac{\alpha_t(i)\beta_t(i)}{P(O\mid\lambda)}$$<div class="lg">$\alpha_t(j)$: xác suất <b>đồng thời</b> thấy $o_1..o_t$ và ở $j$; $\beta_t(i)$: xác suất thấy $o_{t+1}..o_T$ khi biết đang ở $i$; $\gamma_t(i)$: xác suất ở $i$ tại $t$ khi biết cả chuỗi (tổng theo $i$ bằng 1).</div></div></div>
 <div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">Server, $o_1=L$: $\alpha_1=(0.6\cdot0.9;\ 0.4\cdot0.2)=(0.54;\ 0.08)$.</div></div>
 <div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">$\beta_T=1$, <b>không</b> phải $b_i(o_T)$ (đã nằm trong $\alpha_T$). $\sum_i\alpha_t(i)$ chỉ bằng $P(O)$ khi $t=T$.</div></div>
 </div>
@@ -1385,7 +1385,7 @@ $$O=(v_0,v_1)$$</div>
 </section>
 </div>
 <div class="recap"><div class="recap-h">📌 Ôn nhanh 1 phút trước khi thi</div>
-<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$\delta_t(j)=\max_i\big[\delta_{t-1}(i)a_{ij}\big]b_j(o_t),\quad\psi_t(j)=\arg\max_i\big[\delta_{t-1}(i)a_{ij}\big],\quad q_t^*=\psi_{t+1}(q_{t+1}^*)$$ $$\text{thời gian lưu trú: }P(d)=a_{ii}^{d-1}(1-a_{ii}),\ \ E[d]=\frac1{1-a_{ii}}$$<div class="lg">$\delta_t(j)$: xác suất của đường tốt nhất kết thúc ở $j$ tại $t$; $\psi_t(j)$: trạng thái trước đó trên đường ấy; $d$: số bước liên tiếp ở trạng thái $i$.</div></div>
+<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$\delta_t(j)=\max_i\big[\delta_{t-1}(i)a_{ij}\big]b_j(o_t),\quad\psi_t(j)=\arg\max_i\big[\delta_{t-1}(i)a_{ij}\big],\quad q_t^*=\psi_{t+1}(q_{t+1}^*)$$ $$\text{thời gian lưu trú: }P(d)=a_{ii}^{d-1}(1-a_{ii}),\ \ E[d]=\frac1{1-a_{ii}}$$<div class="lg">$\delta_t(j)$: xác suất của đường tốt nhất kết thúc ở $j$ tại $t$; $\psi_t(j)$: trạng thái trước đó trên đường ấy; $d$: số bước liên tiếp ở trạng thái $i$.</div></div></div>
 <div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">$a_{ii}=0.8$ ⇒ ở lại trung bình $1/0.2=5$ bước. Trong log: $\log0=-\infty$, $\max(-\infty,-3)=-3$ ⇒ chuyển bị cấm tự bị loại.</div></div>
 <div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">Không thay $\log0$ bằng $\log10^{-9}$. Theo dõi thời gian thực không có tương lai ⇒ dùng $\alpha_t/\sum\alpha_t$ (lọc), không dùng $\gamma$.</div></div>
 </div>
@@ -1458,7 +1458,7 @@ $$\hat b_j(k)=\frac{\sum_{t=1}^T\mathbb 1[o_t=v_k]\,\gamma_t(j)}{\sum_{t=1}^T\ga
 </section>
 </div>
 <div class="recap"><div class="recap-h">📌 Ôn nhanh 1 phút trước khi thi</div>
-<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$\xi_t(i,j)=\frac{\alpha_t(i)a_{ij}b_j(o_{t+1})\beta_{t+1}(j)}{P(O\mid\lambda)},\qquad\hat a_{ij}=\frac{\sum_{t=1}^{T-1}\xi_t(i,j)}{\sum_{t=1}^{T-1}\gamma_t(i)},\qquad\hat b_j(k)=\frac{\sum_{t:o_t=v_k}\gamma_t(j)}{\sum_{t=1}^T\gamma_t(j)},\qquad\hat\pi_i=\gamma_1(i)$$<div class="lg">$\xi_t(i,j)$: xác suất ở $i$ tại $t$ và ở $j$ tại $t+1$; $\sum_t\xi$ = số lần chuyển $i\to j$ kỳ vọng; $\sum_t\gamma$ = số lần ở $i$ kỳ vọng. Chi phí mỗi vòng $\Theta(TN^2)$.</div></div>
+<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$\xi_t(i,j)=\frac{\alpha_t(i)a_{ij}b_j(o_{t+1})\beta_{t+1}(j)}{P(O\mid\lambda)},\qquad\hat a_{ij}=\frac{\sum_{t=1}^{T-1}\xi_t(i,j)}{\sum_{t=1}^{T-1}\gamma_t(i)},\qquad\hat b_j(k)=\frac{\sum_{t:o_t=v_k}\gamma_t(j)}{\sum_{t=1}^T\gamma_t(j)},\qquad\hat\pi_i=\gamma_1(i)$$<div class="lg">$\xi_t(i,j)$: xác suất ở $i$ tại $t$ và ở $j$ tại $t+1$; $\sum_t\xi$ = số lần chuyển $i\to j$ kỳ vọng; $\sum_t\gamma$ = số lần ở $i$ kỳ vọng. Chi phí mỗi vòng $\Theta(TN^2)$.</div></div></div>
 <div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">Có nhãn: rời $i$ 10 lần, 7 lần sang $j$ ⇒ $\hat a_{ij}=0.7$. Baum–Welch làm y như vậy nhưng "7" và "10" là số đếm kỳ vọng (số thực).</div></div>
 <div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">Mẫu số của $\hat a$ tới $T-1$, của $\hat b$ tới $T$. Số 0 ban đầu giữ nguyên mãi. Khởi tạo đối xứng (mọi trạng thái giống nhau) ⇒ không bao giờ tách ra. Log-likelihood giảm ⇒ có bug.</div></div>
 </div>
@@ -1514,7 +1514,7 @@ $$m=\max_ix_i$$</div>
 </section>
 </div>
 <div class="recap"><div class="recap-h">📌 Ôn nhanh 1 phút trước khi thi</div>
-<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$c_t=\frac1{\sum_j\tilde\alpha_t(j)},\quad\hat\alpha_t=c_t\tilde\alpha_t,\quad\log P(O\mid\lambda)=-\sum_t\log c_t$$ $$\mathrm{LSE}(x_1..x_N)=m+\log\sum_ie^{x_i-m},\ \ m=\max_ix_i$$<div class="lg">$\tilde\alpha_t$: $\alpha$ chưa chuẩn hóa tính từ $\hat\alpha_{t-1}$; $\hat\alpha_t(j)=P(q_t=j\mid o_{1..t})$; với giá trị đã scale: $\gamma_t(i)=\hat\alpha_t(i)\hat\beta_t(i)/c_t$.</div></div>
+<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$c_t=\frac1{\sum_j\tilde\alpha_t(j)},\quad\hat\alpha_t=c_t\tilde\alpha_t,\quad\log P(O\mid\lambda)=-\sum_t\log c_t$$ $$\mathrm{LSE}(x_1..x_N)=m+\log\sum_ie^{x_i-m},\ \ m=\max_ix_i$$<div class="lg">$\tilde\alpha_t$: $\alpha$ chưa chuẩn hóa tính từ $\hat\alpha_{t-1}$; $\hat\alpha_t(j)=P(q_t=j\mid o_{1..t})$; với giá trị đã scale: $\gamma_t(i)=\hat\alpha_t(i)\hat\beta_t(i)/c_t$.</div></div></div>
 <div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">$c=(2,4,5)$ ⇒ $\prod c_t=40$ ⇒ $P(O)=1/40=0.025$. $\mathrm{LSE}(-1000,-1001)=-1000+\log(1+e^{-1})\approx-999.69$ (tính thẳng ra 0).</div></div>
 <div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">Quên chia $c_t$ khi tính $\gamma$ – lỗi số 1. $\xi$ tính từ $\hat\alpha,\hat\beta$ thì <b>không</b> chia $P(O)$ nữa.</div></div>
 </div>
@@ -1593,7 +1593,7 @@ $$\hat\Sigma_j=\frac{\sum_t\gamma_t(j)(o_t-\hat\mu_j)(o_t-\hat\mu_j)^T}{\sum_t\g
 </section>
 </div>
 <div class="recap"><div class="recap-h">📌 Ôn nhanh 1 phút trước khi thi</div>
-<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$\hat\mu_j=\frac{\sum_t\gamma_t(j)\,o_t}{\sum_t\gamma_t(j)},\qquad\hat\sigma_j^2=\frac{\sum_t\gamma_t(j)(o_t-\hat\mu_j)^2}{\sum_t\gamma_t(j)},\qquad\text{BIC}=-2\log P+p\log T$$<div class="lg">$p$: số tham số tự do; $T$: độ dài dữ liệu; chọn mô hình có BIC <b>nhỏ nhất</b>.</div></div>
+<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$\hat\mu_j=\frac{\sum_t\gamma_t(j)\,o_t}{\sum_t\gamma_t(j)},\qquad\hat\sigma_j^2=\frac{\sum_t\gamma_t(j)(o_t-\hat\mu_j)^2}{\sum_t\gamma_t(j)},\qquad\text{BIC}=-2\log P+p\log T$$<div class="lg">$p$: số tham số tự do; $T$: độ dài dữ liệu; chọn mô hình có BIC <b>nhỏ nhất</b>.</div></div></div>
 <div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">$T=1000$: A ($\log P=-700$, $p=10$) có BIC $=1469$; B ($\log P=-690$, $p=20$) có BIC $=1518$ ⇒ chọn A dù likelihood thấp hơn.</div></div>
 <div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">$\sigma_j\to0$ ⇒ likelihood $\to\infty$ (suy biến) ⇒ đặt sàn phương sai. CRF cần dữ liệu <b>có nhãn</b>; HMM học được không giám sát. Độ phức tạp: HMM $O(TN^2)$, Transformer $O(T^2)$, SSM $O(T)$.</div></div>
 </div>
@@ -1675,7 +1675,7 @@ $$\text{Logistic: }\log(1+e^{-yf(x)})$$</div>
 </section>
 </div>
 <div class="recap"><div class="recap-h">📌 Ôn nhanh 1 phút trước khi thi</div>
-<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$\min_{w,b,\xi}\frac12\|w\|^2+C\sum_i\xi_i\qquad\text{s.t. }y_i(w^Tx_i+b)\ge1-\xi_i,\ \xi_i\ge0\qquad K(x,z)=e^{-\gamma\|x-z\|^2}$$<div class="lg">$y_i\in\{-1,+1\}$; $\xi_i$: biến nới lỏng; $C$ lớn ⇒ phạt nặng lỗi ⇒ lề hẹp, dễ overfit; $\gamma=\frac1{2\sigma^2}$.</div></div>
+<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$\min_{w,b,\xi}\frac12\|w\|^2+C\sum_i\xi_i\qquad\text{s.t. }y_i(w^Tx_i+b)\ge1-\xi_i,\ \xi_i\ge0\qquad K(x,z)=e^{-\gamma\|x-z\|^2}$$<div class="lg">$y_i\in\{-1,+1\}$; $\xi_i$: biến nới lỏng; $C$ lớn ⇒ phạt nặng lỗi ⇒ lề hẹp, dễ overfit; $\gamma=\frac1{2\sigma^2}$.</div></div></div>
 <div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">1D dạng "−, +, −" không tách bằng một ngưỡng; ánh xạ $x\mapsto(x,x^2)$ thì tách được bằng một đường thẳng.</div></div>
 <div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">$\gamma\to\infty$ ⇒ ma trận Gram $\to I$ ⇒ overfit; $\gamma\to0$ ⇒ mọi $K_{ij}\to1$ ⇒ underfit. Hinge loss chỉ phụ thuộc support vectors, không cho xác suất.</div></div>
 </div>
@@ -1733,7 +1733,7 @@ $$\Rightarrow\ \frac{\partial L}{\partial z}=(\sigma-y)\,\sigma(1-\sigma)$$</div
 </section>
 </div>
 <div class="recap"><div class="recap-h">📌 Ôn nhanh 1 phút trước khi thi</div>
-<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$P=\frac{TP}{TP+FP},\quad R=\frac{TP}{TP+FN},\quad F_1=\frac{2PR}{P+R}$$ $$\text{CE: }\frac{\partial L}{\partial z}=\sigma(z)-y\qquad\text{MSE: }\frac{\partial L}{\partial z}=(\sigma-y)\,\sigma(1-\sigma)$$<div class="lg">$TP$: dương đoán dương; $FP$: âm đoán dương; $FN$: dương đoán âm; $z=w^Tx+b$ (logit).</div></div>
+<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$P=\frac{TP}{TP+FP},\quad R=\frac{TP}{TP+FN},\quad F_1=\frac{2PR}{P+R}$$ $$\text{CE: }\frac{\partial L}{\partial z}=\sigma(z)-y\qquad\text{MSE: }\frac{\partial L}{\partial z}=(\sigma-y)\,\sigma(1-\sigma)$$<div class="lg">$TP$: dương đoán dương; $FP$: âm đoán dương; $FN$: dương đoán âm; $z=w^Tx+b$ (logit).</div></div></div>
 <div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">$TP=30$, $FP=20$, $FN=10$ ⇒ $P=0.6$, $R=0.75$, $F_1=0.667$.</div></div>
 <div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">MSE + sigmoid: khi đoán sai mà $|z|$ lớn, $\sigma(1-\sigma)\approx0$ ⇒ gradient gần 0 ⇒ học không nhúc nhích. Odds ratio khi $x_j$ tăng $\Delta$: $e^{w_j\Delta}$.</div></div>
 </div>
@@ -1784,7 +1784,7 @@ $$P(w\mid c)=\frac{\text{count}(w,c)+1}{\sum_{w'}\text{count}(w',c)+|V|}$$</div>
 </section>
 </div>
 <div class="recap"><div class="recap-h">📌 Ôn nhanh 1 phút trước khi thi</div>
-<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$P(c\mid x)=\frac{P(x\mid c)P(c)}{P(x)},\qquad\begin{aligned}\hat c=\arg\max_c\Big[&\log P(c)\\&+\sum_i\log P(x_i\mid c)\Big]\end{aligned},\qquad P(w\mid c)=\frac{\text{count}(w,c)+1}{\sum_{w^{\prime}}\text{count}(w^{\prime},c)+|V|}$$<div class="lg">$P(c)$: tiên nghiệm của lớp; $P(x_i\mid c)$: khả năng của đặc trưng $i$; $|V|$: kích thước từ điển; "+1": làm trơn Laplace.</div></div>
+<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$P(c\mid x)=\frac{P(x\mid c)P(c)}{P(x)},\qquad\begin{aligned}\hat c=\arg\max_c\Big[&\log P(c)\\&+\sum_i\log P(x_i\mid c)\Big]\end{aligned},\qquad P(w\mid c)=\frac{\text{count}(w,c)+1}{\sum_{w^{\prime}}\text{count}(w^{\prime},c)+|V|}$$<div class="lg">$P(c)$: tiên nghiệm của lớp; $P(x_i\mid c)$: khả năng của đặc trưng $i$; $|V|$: kích thước từ điển; "+1": làm trơn Laplace.</div></div></div>
 <div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">Từ "free" chưa từng xuất hiện trong thư thường: không làm trơn ⇒ $P=0$ ⇒ mọi thư chứa "free" có xác suất là thư thường bằng 0. Làm trơn ⇒ một số nhỏ dương.</div></div>
 <div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">Đặc trưng tương quan (lặp lại) ⇒ bằng chứng bị nhân nhiều lần ⇒ xác suất <b>quá tự tin</b> (gần 0 hoặc 1), dù nhãn vẫn thường đúng.</div></div>
 </div>
@@ -1826,7 +1826,7 @@ $$P(w\mid c)=\frac{\text{count}(w,c)+1}{\sum_{w'}\text{count}(w',c)+|V|}$$</div>
 </section>
 </div>
 <div class="recap"><div class="recap-h">📌 Ôn nhanh 1 phút trước khi thi</div>
-<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$J=\sum_{k=1}^K\sum_{x_i\in C_k}\|x_i-\mu_k\|^2,\qquad\mu_k=\frac1{|C_k|}\sum_{x_i\in C_k}x_i$$<div class="lg">$C_k$: tập điểm thuộc cụm $k$; $\mu_k$: tâm cụm $k$.</div></div>
+<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$J=\sum_{k=1}^K\sum_{x_i\in C_k}\|x_i-\mu_k\|^2,\qquad\mu_k=\frac1{|C_k|}\sum_{x_i\in C_k}x_i$$<div class="lg">$C_k$: tập điểm thuộc cụm $k$; $\mu_k$: tâm cụm $k$.</div></div></div>
 <div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">Cụm có các điểm 1, 2, 6 ⇒ tâm mới $=3$. Nếu dùng khoảng cách L1 thì tâm tốt nhất là <b>trung vị</b> $=2$ (K-Medians, bền với ngoại lai).</div></div>
 <div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">Hàm mục tiêu không lồi ⇒ chỉ tới cực tiểu <b>địa phương</b>, phụ thuộc khởi tạo ⇒ chạy nhiều lần / k-means++.</div></div>
 </div>
@@ -1861,7 +1861,7 @@ $$\hat y=\text{nhãn chiếm đa số trong }K\text{ điểm gần nhất}$$</di
 </section>
 </div>
 <div class="recap"><div class="recap-h">📌 Ôn nhanh 1 phút trước khi thi</div>
-<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$d(x,z)=\sqrt{\sum_j(x_j-z_j)^2},\qquad\hat y=\text{đa số nhãn của }K\text{ điểm gần nhất}$$<div class="lg">Tìm tuần tự: $O(N\cdot D)$ mỗi truy vấn ($N$ điểm, $D$ chiều); cây KD/Ball: khoảng $O(\log N)$ khi $D$ thấp/vừa.</div></div>
+<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$d(x,z)=\sqrt{\sum_j(x_j-z_j)^2},\qquad\hat y=\text{đa số nhãn của }K\text{ điểm gần nhất}$$<div class="lg">Tìm tuần tự: $O(N\cdot D)$ mỗi truy vấn ($N$ điểm, $D$ chiều); cây KD/Ball: khoảng $O(\log N)$ khi $D$ thấp/vừa.</div></div></div>
 <div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">$K=1$: lỗi huấn luyện = 0 (mỗi điểm là hàng xóm gần nhất của chính nó). $K=N$: luôn đoán lớp đa số.</div></div>
 <div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">Phải chuẩn hóa đặc trưng (thang đo lớn lấn át khoảng cách). Số chiều rất cao ⇒ cây tìm kiếm mất hiệu quả (lời nguyền số chiều).</div></div>
 </div>

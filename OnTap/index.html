@@ -132,24 +132,25 @@
 <section class="step"><h4 class="step-h"><span>2</span>Câu hỏi then chốt: hỏi thuộc tính nào trước?</h4>
 <p>Một câu hỏi tốt là câu hỏi chia xong thì mỗi nhóm <b>gần như chỉ còn một lớp</b>. Một nhóm như vậy gọi là <b>thuần</b> (pure). Muốn so sánh các câu hỏi, ta cần một con số đo xem một nút <b>lẫn lộn</b> tới mức nào. Con số đó gọi là <b>độ vẩn đục</b> (impurity) $i(N)$. Có ba cách đo:</p>
 <div class="formula">$$\text{Entropy: } i(N)=-\sum_j P(\omega_j)\log_2P(\omega_j)$$
-$$\text{Gini: } i(N)=1-\sum_jP(\omega_j)^2=\sum_{i\ne j}P(\omega_i)P(\omega_j)$$
+$$\text{Gini (slide): } i(N)=\sum_{i\ne j}P(\omega_i)P(\omega_j)=\tfrac12\Big[1-\sum_jP(\omega_j)^2\Big]$$
 $$\text{Misclassification: } i(N)=1-\max_jP(\omega_j)$$</div>
 <div class="sym"><b>Ký hiệu.</b> $N$: nút đang xét. $\omega_j$: lớp thứ $j$. $P(\omega_j)$: tỉ lệ mẫu thuộc lớp $\omega_j$ trong nút (có lúc viết là $p_k$). Quy ước $0\log_20=0$.</div>
 <p>Ý nghĩa của từng thước đo:</p>
 <ul>
 <li><b>Entropy</b> (đơn vị: bit) là số câu hỏi có/không trung bình cần hỏi thêm để biết lớp của một mẫu.</li>
-<li><b>Gini</b> là xác suất bốc ngẫu nhiên hai mẫu trong nút mà chúng <b>khác lớp</b>; đó chính là vế $\sum_{i\ne j}$.</li>
+<li><b>Gini</b> đo khả năng hai mẫu bốc ngẫu nhiên trong nút <b>khác lớp</b>. Slide thầy Trang (theo Duda–Hart) đếm mỗi cặp lớp một lần nên được $\tfrac12\big[1-\sum_jP(\omega_j)^2\big]$; với 2 lớp là $P(\omega_1)P(\omega_2)$. Nhiều sách và thư viện (CART, scikit-learn) dùng $1-\sum_jp_j^2$, <b>gấp đôi</b> dạng slide. Hai dạng luôn chọn cùng một thuộc tính, chỉ khác con số, nên khi thi hãy <b>viết rõ công thức mình dùng</b>.</li>
 <li><b>Misclassification</b> là tỉ lệ đoán sai nếu ta luôn đoán lớp đông nhất.</li>
 </ul>
-<p>Cả ba thước đo đều bằng <b>0 khi nút thuần</b> và <b>lớn nhất khi các lớp chia đều</b>. Với hai lớp 50/50: Entropy $=1$, Gini $=0.5$, Misclassification $=0.5$.</p>
+<p>Cả ba thước đo đều bằng <b>0 khi nút thuần</b> và <b>lớn nhất khi các lớp chia đều</b>. Với hai lớp 50/50: Entropy $=1$, Gini $=0.25$ theo slide ($0.5$ nếu dùng $1-\sum p^2$), Misclassification $=0.5$. Ví dụ slide với tỉ lệ 0.4/0.5/0.1: Gini $=\tfrac12(1-0.16-0.25-0.01)=0.29$, Misclassification $=0.5$.</p>
 <figure class="fig" data-fig="entropy" ><figcaption>Kéo thanh trượt: nút càng lẫn lộn thì Entropy và Gini càng cao; nút toàn một màu thì bằng 0.</figcaption></figure>
 </section>
 
 <section class="step"><h4 class="step-h"><span>3</span>Chấm điểm một phép chia: Information Gain</h4>
-<p>Chia nút $T$ theo thuộc tính $a$ sẽ được các nút con $T_v$, mỗi giá trị $v$ của $a$ cho một nút con. Độ vẩn đục "sau khi chia" là <b>trung bình có trọng số</b> độ vẩn đục của các con. Nhánh nào nhiều mẫu hơn thì có trọng lượng lớn hơn. Phần độ vẩn đục giảm được gọi là <b>độ lợi thông tin</b> (Information Gain):</p>
-<div class="formula">$$\text{Gain}(T,a)=i(T)-\sum_v\frac{|T_v|}{|T|}\,i(T_v)$$
+<p>Chia nút $T$ theo thuộc tính $a$ sẽ được các nút con $T_v$, mỗi giá trị $v$ của $a$ cho một nút con. Độ vẩn đục "sau khi chia" là <b>trung bình có trọng số</b> độ vẩn đục của các con. Nhánh nào nhiều mẫu hơn thì có trọng lượng lớn hơn. Phần độ vẩn đục giảm được slide gọi là <b>mức giảm vẩn đục</b> $\Delta i(N)$; khi đo bằng entropy, nó chính là <b>độ lợi thông tin</b> (Information Gain):</p>
+<div class="formula">$$\Delta i(N)=i(N)-P_L\,i(N_L)-(1-P_L)\,i(N_R)$$
+$$\text{Gain}(T,a)=i(T)-\sum_v\frac{|T_v|}{|T|}\,i(T_v)$$
 $$\text{Gini}_{split}(T,a)=\sum_v\frac{|T_v|}{|T|}\,\text{Gini}(T_v)$$</div>
-<div class="sym"><b>Ký hiệu.</b> $|T|$: số mẫu ở nút cha. $T_v$: nhóm mẫu có $a=v$. $\frac{|T_v|}{|T|}$: trọng số của nhánh $v$. Quy tắc chọn: <b>Gain lớn nhất</b>, hoặc tương đương $\text{Gini}_{split}$ <b>nhỏ nhất</b>.</div>
+<div class="sym"><b>Ký hiệu.</b> $N_L,N_R$: nút con trái, phải; $P_L$: tỉ lệ mẫu đi sang trái (nhiều nhánh: $\Delta i(N)=i(N)-\sum_jP_j\,i(N_j)$). $|T|$: số mẫu ở nút cha. $T_v$: nhóm mẫu có $a=v$. $\frac{|T_v|}{|T|}$: trọng số của nhánh $v$. Quy tắc chọn: <b>Gain lớn nhất</b>, hoặc tương đương $\text{Gini}_{split}$ <b>nhỏ nhất</b>.</div>
 <div class="calc"><b>Tính tay.</b> Nút gốc có 8 mẫu: 4 Có, 4 Không, nên $i(T)=1$.
 <ul>
 <li><b>Chia theo Trời.</b>
@@ -160,7 +161,7 @@ $$\text{Gini}_{split}(T,a)=\sum_v\frac{|T_v|}{|T|}\,\text{Gini}(T_v)$$</div>
  </ul></li>
 <li><b>Chia theo Gió.</b> Mạnh: 2 Có, 2 Không; Nhẹ: 2 Có, 2 Không. Mỗi nhánh có $i=1$, nên $\text{Gain}=1-1=\mathbf{0}$. Câu hỏi này vô ích.</li>
 <li><b>Kết luận:</b> chọn <b>Trời</b> làm gốc.</li>
-<li><b>Kiểm tra lại bằng Gini.</b> $\text{Gini}(\text{Mưa})=1-0.2^2-0.8^2=0.32$, nên $\text{Gini}_{split}(\text{Trời})=\tfrac58\cdot0.32=0.2$, nhỏ hơn $\text{Gini}_{split}(\text{Gió})=0.5$. Vẫn chọn Trời.</li>
+<li><b>Kiểm tra lại bằng Gini.</b> $\text{Gini}(\text{Mưa})=1-0.2^2-0.8^2=0.32$, nên $\text{Gini}_{split}(\text{Trời})=\tfrac58\cdot0.32=0.2$, nhỏ hơn $\text{Gini}_{split}(\text{Gió})=0.5$. Vẫn chọn Trời. (Theo dạng slide $\tfrac12[\cdot]$ mọi số chia đôi: 0.16; 0.1; 0.25, kết luận giữ nguyên.)</li>
 </ul></div>
 </section>
 
@@ -202,7 +203,7 @@ $$\text{SplitInfo}(T,a)=-\sum_v\frac{|T_v|}{|T|}\log_2\frac{|T_v|}{|T|}$$</div>
 </section>
 </div>
 <div class="recap"><div class="recap-h">📌 Ôn nhanh 1 phút trước khi thi</div>
-<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$\text{Entropy: } i(T)=-\sum_k p_k\log_2p_k\qquad \text{Gini: } i(T)=1-\sum_kp_k^2$$ $$\text{Gain}(T,a)=i(T)-\sum_v\frac{|T_v|}{|T|}\,i(T_v)\qquad \text{Gini}_{split}=\sum_v\frac{|T_v|}{|T|}\text{Gini}(T_v)$$<div class="lg">$p_k$: tỉ lệ mẫu lớp $k$ trong nút $T$; $T_v$: nhóm mẫu có thuộc tính $a=v$; $|T_v|/|T|$: trọng số = tỉ lệ mẫu rơi vào nhánh $v$. Chọn thuộc tính có <b>Gain lớn nhất</b> (hoặc $\text{Gini}_{split}$ <b>nhỏ nhất</b>).</div></div></div>
+<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$\text{Entropy: } i(T)=-\sum_k p_k\log_2p_k\qquad \text{Gini: } i(T)=1-\sum_kp_k^2$$ $$\text{Gain}(T,a)=i(T)-\sum_v\frac{|T_v|}{|T|}\,i(T_v)\qquad \text{Gini}_{split}=\sum_v\frac{|T_v|}{|T|}\text{Gini}(T_v)$$<div class="lg">$p_k$: tỉ lệ mẫu lớp $k$ trong nút $T$; $T_v$: nhóm mẫu có thuộc tính $a=v$; $|T_v|/|T|$: trọng số = tỉ lệ mẫu rơi vào nhánh $v$. Chọn thuộc tính có <b>Gain lớn nhất</b> (hoặc $\text{Gini}_{split}$ <b>nhỏ nhất</b>). Slide gọi Gain là mức giảm vẩn đục $\Delta i(N)$ và viết Gini $=\tfrac12[1-\sum_jP(\omega_j)^2]$ (50/50 ⇒ 0.25, dạng $1-\sum p^2$ ⇒ 0.5): ghi rõ dạng đang dùng.</div></div></div>
 <div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">Nút có 4 Có, 4 Không: $p=(0.5,0.5)$ ⇒ Entropy $=1$, Gini $=0.5$. Nút 4 Có, 0 Không ⇒ cả hai $=0$.</div></div>
 <div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">Quên nhân trọng số $|T_v|/|T|$ khi tính entropy sau chia. Cây quá sâu ⇒ <b>quá khớp</b> → cần tỉa (dừng sớm hoặc tỉa sau). Information Gain thiên vị thuộc tính nhiều giá trị (như mã số) → Gain ratio sửa lỗi này.</div></div>
 </div>
@@ -917,30 +918,30 @@ $$\theta\leftarrow\theta-\eta\,g$$</div>
 
 <section class="step"><h4 class="step-h"><span>2</span>Vấn đề khe hẹp, và Momentum</h4>
 <p>Mặt lỗi thường là một <b>khe hẹp</b>: dốc đứng theo một chiều, thoải theo chiều kia. SGD cứ đập qua đập lại giữa hai vách mà tiến rất chậm dọc theo đáy khe. <b>Momentum</b> cho tham số một "vận tốc" $v$ có quán tính:</p>
-<div class="formula">$$v\leftarrow\beta v+g$$
-$$\theta\leftarrow\theta-\eta v$$
-$$(\beta\approx0.9)$$</div>
-<div class="sym">$v$ là tổng có suy giảm của các gradient cũ. Các thành phần dao động qua lại <b>triệt tiêu nhau</b>, còn thành phần đi đúng hướng thì <b>cộng dồn</b>.</div>
-<div class="calc"><b>Tính tay.</b> Gradient không đổi $g$, $\beta=0.9$: $v\to g/(1-0.9)=10g$, nên bước hiệu dụng dài gấp 10 lần.</div>
+<div class="formula">$$v_t=\mu v_{t-1}+g_t$$
+$$\theta\leftarrow\theta-\eta v_t$$
+$$(\mu\approx0.9)$$</div>
+<div class="sym"><b>Ký hiệu (theo slide thầy Lân).</b> $g_t=\nabla_\theta L_t$: gradient ở bước $t$; $\mu$: hệ số momentum (0.8–0.99). $v$ là tổng có suy giảm của các gradient cũ. Các thành phần dao động qua lại <b>triệt tiêu nhau</b>, còn thành phần đi đúng hướng thì <b>cộng dồn</b>.</div>
+<div class="calc"><b>Tính tay.</b> Gradient không đổi $g$, $\mu=0.9$: $v\to g/(1-0.9)=10g$, nên bước hiệu dụng dài gấp 10 lần.</div>
 <figure class="fig" data-fig="optim" ><figcaption>Cùng xuất phát, cùng một "khe hẹp": GD đi zig-zag, Momentum lấy đà, Adam tự chỉnh bước theo từng trục.</figcaption></figure>
 </section>
 
 <section class="step"><h4 class="step-h"><span>3</span>Tốc độ học riêng cho từng tham số: AdaGrad và RMSProp</h4>
 <p>Chiều nào có gradient lớn (dốc) thì nên bước nhỏ lại, chiều nào thoải thì bước dài ra. Muốn vậy, ta chia gradient cho căn của "độ lớn gradient đã gặp":</p>
-<div class="formula">$$\text{AdaGrad: } G\leftarrow G+g^2$$
-$$\theta\leftarrow\theta-\frac{\eta}{\sqrt G+\epsilon}g$$
-$$\text{RMSProp: } s\leftarrow\rho s+(1-\rho)g^2$$
-$$\theta\leftarrow\theta-\frac{\eta}{\sqrt s+\epsilon}g$$</div>
-<div class="sym"><b>Ký hiệu.</b> $g^2$: bình phương từng phần tử. $\epsilon\approx10^{-8}$: số nhỏ để tránh chia cho 0. $\rho\approx0.9$: hệ số trung bình trượt.</div>
+<div class="formula">$$\text{AdaGrad: } G_t=G_{t-1}+g_t^2$$
+$$\theta\leftarrow\theta-\frac{\eta}{\sqrt{G_t+\epsilon}}g_t$$
+$$\text{RMSProp: } s_t=\rho s_{t-1}+(1-\rho)g_t^2$$
+$$\theta\leftarrow\theta-\frac{\eta}{\sqrt{s_t+\epsilon}}g_t$$</div>
+<div class="sym"><b>Ký hiệu.</b> $g^2$: bình phương từng phần tử. $\epsilon\approx10^{-8}$: số nhỏ để tránh chia cho 0 (slide đặt $\epsilon$ <b>trong</b> căn; đặt ngoài căn như PyTorch chỉ khác không đáng kể). $\rho\approx0.9$: hệ số trung bình trượt.</div>
 <p><b>Khác biệt:</b> AdaGrad <b>cộng dồn mãi</b>, nên $G$ chỉ tăng, tốc độ học giảm dần về 0 và thuật toán có thể dừng quá sớm. RMSProp dùng <b>trung bình trượt</b>, nên "quên" các gradient cũ và không bị như vậy.</p>
 </section>
 
 <section class="step"><h4 class="step-h"><span>4</span>Gộp cả hai ý: Adam và các biến thể</h4>
-<div class="formula">$$m\leftarrow\beta_1m+(1-\beta_1)g$$
-$$v\leftarrow\beta_2v+(1-\beta_2)g^2$$
-$$\hat m=\frac{m}{1-\beta_1^t}$$
-$$\hat v=\frac{v}{1-\beta_2^t}$$
-$$\theta\leftarrow\theta-\eta\frac{\hat m}{\sqrt{\hat v}+\epsilon}$$</div>
+<div class="formula">$$m_t=\beta_1m_{t-1}+(1-\beta_1)g_t$$
+$$v_t=\beta_2v_{t-1}+(1-\beta_2)g_t^2$$
+$$\hat m_t=\frac{m_t}{1-\beta_1^t}$$
+$$\hat v_t=\frac{v_t}{1-\beta_2^t}$$
+$$\theta\leftarrow\theta-\eta\frac{\hat m_t}{\sqrt{\hat v_t+\epsilon}}$$</div>
 <div class="sym"><b>Ký hiệu.</b>
 <ul>
 <li>$m$: phần momentum (trung bình của $g$).</li>
@@ -956,7 +957,7 @@ $$\theta\leftarrow\theta-\eta\frac{\hat m}{\sqrt{\hat v}+\epsilon}$$</div>
 </ul>
 <p>Nếu không hiệu chỉnh thì bước đầu bằng $\eta\cdot0.1g/\sqrt{0.001g^2}\approx3.16\,\eta\cdot\text{dấu}(g)$, lớn gấp hơn 3 lần.</p></div>
 <ul>
-<li><b>AdamW</b>: tách <b>weight decay</b> ra khỏi gradient: $\theta\leftarrow\theta-\eta\big(\frac{\hat m}{\sqrt{\hat v}+\epsilon}+\lambda\theta\big)$.</li>
+<li><b>AdamW</b>: tách <b>weight decay</b> ra khỏi gradient: $\theta\leftarrow\theta-\eta\big(\frac{\hat m_t}{\sqrt{\hat v_t+\epsilon}}+\lambda\theta\big)$.</li>
 <li><b>Nadam</b>: Adam kết hợp Nesterov.</li>
 <li><b>LAMB</b>: dùng cho huấn luyện với batch rất lớn.</li>
 <li><b>Lion</b>: cập nhật theo dấu của gradient.</li>
@@ -975,8 +976,8 @@ $$\theta\leftarrow\theta-\eta\frac{\hat m}{\sqrt{\hat v}+\epsilon}$$</div>
 </section>
 </div>
 <div class="recap"><div class="recap-h">📌 Ôn nhanh 1 phút trước khi thi</div>
-<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$v\leftarrow\beta v+g,\ \ \theta\leftarrow\theta-\eta v\qquad s\leftarrow\rho s+(1-\rho)g^2,\ \ \theta\leftarrow\theta-\frac{\eta}{\sqrt s+\epsilon}g$$ $$\text{Adam: }\hat m=\frac{m}{1-\beta_1^t},\ \hat v=\frac{v}{1-\beta_2^t},\ \ \theta\leftarrow\theta-\eta\frac{\hat m}{\sqrt{\hat v}+\epsilon}$$<div class="lg">$g$: gradient; $\eta$: tốc độ học; $\beta,\beta_1\approx0.9$; $\beta_2\approx0.999$; $\epsilon\approx10^{-8}$ (tránh chia 0); $t$: số bước đã chạy.</div></div></div>
-<div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">Momentum $\beta=0.9$, gradient không đổi $g$ ⇒ $v\to g/(1-0.9)=10g$: bước hiệu dụng dài gấp 10.</div></div>
+<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$v_t=\mu v_{t-1}+g_t,\ \ \theta\leftarrow\theta-\eta v_t\qquad s_t=\rho s_{t-1}+(1-\rho)g_t^2,\ \ \theta\leftarrow\theta-\frac{\eta}{\sqrt{s_t+\epsilon}}g_t$$ $$\text{Adam: }\hat m_t=\frac{m_t}{1-\beta_1^t},\ \hat v_t=\frac{v_t}{1-\beta_2^t},\ \ \theta\leftarrow\theta-\eta\frac{\hat m_t}{\sqrt{\hat v_t+\epsilon}}$$<div class="lg">$g_t$: gradient bước $t$; $\eta$: tốc độ học; $\mu$: hệ số momentum ($\approx0.9$); $\beta_1\approx0.9$; $\beta_2\approx0.999$; $\epsilon\approx10^{-8}$ (tránh chia 0); $t$: số bước đã chạy.</div></div></div>
+<div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">Momentum $\mu=0.9$, gradient không đổi $g$ ⇒ $v\to g/(1-0.9)=10g$: bước hiệu dụng dài gấp 10.</div></div>
 <div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">AdaGrad <b>cộng dồn</b> $g^2$ mãi ⇒ tốc độ học giảm về 0; RMSProp dùng <b>trung bình trượt</b> nên không bị. Early stopping: dừng khi loss trên tập <b>validation</b> hết giảm.</div></div>
 </div>
 </div></details>
@@ -1069,7 +1070,7 @@ $$\#\text{tham số lớp conv}=(F\cdot F\cdot D+1)\cdot K$$</div>
 <tr><td>8</td><td>Backprop cho 1 trọng số lớp 1</td><td>$\delta^{(2)}_i=\Theta^{(2)}_{1i}\delta^{(3)}g'(z^{(2)}_i)$; $\partial L/\partial\Theta^{(1)}_{ij}=\delta^{(2)}_ix_j$</td><td>Dùng nhầm $a$ thay $x$</td></tr>
 <tr><td>9</td><td>Nơ-ron ReLU “chết”</td><td>$z\lt0$ ⇒ $g'=0$, $a=0$ ⇒ gradient vào &amp; ra = 0</td><td>Nghĩ $\delta^{(3)}\ne0$ thì mọi gradient ≠ 0</td></tr>
 <tr><td>10</td><td>Đếm tham số MLP</td><td>$\sum(s_l+1)s_{l+1}$</td><td>Quên bias</td></tr>
-<tr><td>11</td><td>Tham số lớp conv</td><td>$(F^2D_{in}+1)K$</td><td>Quên nhân số kênh vào</td></tr>
+<tr><td>11</td><td>Tham số lớp conv</td><td>$(F^2D+1)K$</td><td>Quên nhân số kênh vào</td></tr>
 <tr><td>12</td><td>Tính feature map</td><td>Trượt không lật, kích thước $(N-F)/S+1$</td><td>Lật bộ lọc (đó là tích chập toán học)</td></tr>
 <tr><td>13</td><td>Receptive field xếp chồng</td><td>$1+L(F-1)$; trọng số $L\cdot F^2C^2$</td><td></td></tr>
 <tr><td>14</td><td>Conv $1\times1$</td><td>Giữ $H\times W$; tham số $(D+1)K$</td><td></td></tr>

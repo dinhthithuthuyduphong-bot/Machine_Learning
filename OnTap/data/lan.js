@@ -150,9 +150,9 @@ $$h_M=1+0.5h_M+0.4h_Q,\qquad h_Q=1+0.3h_M+0.4h_Q$$
 { t:'mcq', topic:'Early stopping', q:R`Early stopping là`,
   opts:['Dừng khi loss huấn luyện bằng 0','Theo dõi loss trên tập validation và dừng (giữ trọng số tốt nhất) khi nó không còn giảm sau một số epoch (patience)','Dừng sau đúng 1 epoch','Giảm batch size'], ans:1,
   exp:R`Là một dạng regularization: ngăn mô hình tiếp tục khớp nhiễu của tập huấn luyện.` },
-{ t:'tl', topic:'Momentum', q:R`SGD with Momentum: $v\leftarrow\beta v+g$, $\theta\leftarrow\theta-\eta v$, với $\beta=0.9$, $\eta=0.1$, $v_0=0$, $\theta_0=0$. Gradient ở hai bước đầu đều bằng $g=1$. Tính $\theta$ sau 2 bước.`,
+{ t:'tl', topic:'Momentum', q:R`SGD with Momentum: $v_t=\mu v_{t-1}+g_t$, $\theta\leftarrow\theta-\eta v_t$, với $\mu=0.9$, $\eta=0.1$, $v_0=0$, $\theta_0=0$. Gradient ở hai bước đầu đều bằng $g=1$. Tính $\theta$ sau 2 bước.`,
   fields:[{l:'θ₁',a:-0.1},{l:'θ₂',a:-0.29}],
-  sol:R`<p>Bước 1: $v_1=1$, $\theta_1=0-0.1\cdot1=-0.1$.</p><p>Bước 2: $v_2=0.9\cdot1+1=1.9$, $\theta_2=-0.1-0.1\cdot1.9=-0.29$.</p><p>Momentum “tích lũy vận tốc” theo hướng gradient ổn định ⇒ bước đi dài dần (giới hạn $\eta g/(1-\beta)=1$ mỗi bước).</p>` },
+  sol:R`<p>Bước 1: $v_1=1$, $\theta_1=0-0.1\cdot1=-0.1$.</p><p>Bước 2: $v_2=0.9\cdot1+1=1.9$, $\theta_2=-0.1-0.1\cdot1.9=-0.29$.</p><p>Momentum “tích lũy vận tốc” theo hướng gradient ổn định ⇒ bước đi dài dần (giới hạn $\eta g/(1-\mu)=1$ mỗi bước).</p>` },
 { t:'tl', topic:'Adam', q:R`Adam với $\eta=0.01$, $\beta_1=0.9$, $\beta_2=0.999$, $\epsilon\approx0$, $m_0=v_0=0$, $\theta_0=1$. Gradient bước đầu $g_1=0.5$. Tính $m_1$, $\hat m_1$, $\hat v_1$ và $\theta_1$.`,
   fields:[{l:'m₁',a:0.05},{l:'m̂₁',a:0.5},{l:'v̂₁',a:0.25},{l:'θ₁',a:0.99}],
   sol:R`<p>$m_1=0.1\cdot0.5=0.05$, $v_1=0.001\cdot0.25=0.00025$.</p><p>$\hat m_1=0.05/(1-0.9)=0.5$, $\hat v_1=0.00025/(1-0.999)=0.25$.</p><p>$\theta_1=1-0.01\cdot\frac{0.5}{\sqrt{0.25}}=1-0.01=0.99$. Nhận xét: bước đầu của Adam có độ lớn ≈ $\eta$ bất kể độ lớn của $g$.</p>` },
@@ -220,7 +220,7 @@ $Y_{22}$: cột trái $1+1+0=2$, cột phải $0+1+2=3$ ⇒ $-1$.</p>
   S[5] = st(R`$P^2=I$, $P^3=P$, … ⇒ $p^{(n)}_{11}\gt0$ chỉ khi $n$ chẵn ⇒ $d=2$.`, R`$\pi=(0.5,0.5)$: $(0.5,0.5)P=(0.5,0.5)$ ✔ ⇒ có phân phối dừng.`, R`$P^n$ luân phiên $P, I$ ⇒ không hội tụ ⇒ đáp án <b>B</b>.`);
   F[6] = [R`$$P_i=\begin{cases}\dfrac{1-(q/p)^i}{1-(q/p)^N}&p\ne q\\[2mm]\dfrac iN&p=q=\tfrac12\end{cases}$$`, R`$P_i$: xác suất đạt $N$ trước khi về 0 khi bắt đầu với $i$; $p$: xác suất thắng 1 ván; $q=1-p$.`];
   S[6] = st(R`$p=q=0.5$ ⇒ dùng $P_i=i/N$.`, R`$i=3$, $N=10$ ⇒ $P_3=3/10=0.3$.`, R`⇒ đáp án <b>A</b>.`);
-  F[7] = [R`$$p^{(n)}=p^{(n-1)}P=p^{(0)}P^n,\qquad \pi P=\pi,\ \sum\pi_i=1,\qquad m_{ii}=\frac1{\pi_i}$$`, R`$p^{(n)}$: phân phối (vector hàng) tại bước $n$; $\pi$: phân phối dừng; $m_{ii}$: thời gian quay lại trung bình.`];
+  F[7] = [R`$$p^{(n)}=p^{(n-1)}P=p^{(0)}P^n,\qquad \pi P=\pi,\ \sum\pi_i=1,\qquad m_i=\frac1{\pi_i}$$`, R`$p^{(n)}$: phân phối (vector hàng) tại bước $n$ (slide viết dạng cột $p(n)=(P^n)^Tp(0)$, $\pi=P^T\pi$ — cùng số); $\pi$: phân phối dừng; $m_i$: thời gian quay lại trung bình.`];
   F[8] = [R`$$h_i=1+\sum_{j}p_{ij}h_j\ (i\ \text{không hấp thụ}),\qquad h_{\text{hấp thụ}}=0$$`, R`$h_i$: số bước kỳ vọng tới trạng thái hấp thụ khi bắt đầu ở $i$ (phân tích bước đầu).`];
   F[9] = [R`$$P_i=\frac{1-r^i}{1-r^N},\quad r=\frac qp\ (p\ne q)$$`, R`$P_i$: xác suất đạt $N$ khi bắt đầu với $i$; $p$: xác suất thắng; $q=1-p$.`];
   F[10] = [R`$$\alpha_t(i)=P(o_1..o_t,q_t=i\mid\lambda),\ \beta_t(i)=P(o_{t+1}..o_T\mid q_t=i,\lambda),\ \gamma_t(i)=P(q_t=i\mid O,\lambda),\ \delta_t(i)=\max_{q_{1:t-1}}P(q_{1:t-1},q_t=i,o_{1:t}\mid\lambda)$$`, R`$\lambda=(\pi,A,B)$: tham số HMM; $q_t$: trạng thái tại $t$.`, KT];
@@ -259,14 +259,14 @@ $Y_{22}$: cột trái $1+1+0=2$, cột phải $0+1+2=3$ ⇒ $-1$.</p>
   S[31] = st(R`Không có hàm kích hoạt ⇒ mỗi lớp là ánh xạ affine.`, R`Hợp các ánh xạ affine vẫn là affine (công thức trên).`, R`⇒ tương đương 1 lớp tuyến tính: đáp án <b>B</b>.`);
   F[32] = [R`$$m_t=\beta_1m_{t-1}+(1-\beta_1)g_t,\quad \hat m_t=\frac{m_t}{1-\beta_1^t}$$`, R`$m_t$: trung bình trượt của gradient $g_t$; $\beta_1$: hệ số (0.9); $t$: số bước.`];
   S[32] = st(R`$m_0=0$ ⇒ $m_1=(1-\beta_1)g_1=0.1g_1$: bị kéo về 0.`, R`$\hat m_1=0.1g_1/(1-0.9)=g_1$ ⇒ đúng thang đo.`, R`⇒ đáp án <b>B</b>.`);
-  F[33] = [R`$$\text{Adam+L2: } g\leftarrow g+\lambda\theta;\qquad \text{AdamW: }\theta\leftarrow\theta-\eta\Big(\frac{\hat m}{\sqrt{\hat v}+\epsilon}+\lambda\theta\Big)$$`, R`$\lambda$: weight decay; $\hat m,\hat v$: moment đã hiệu chỉnh.`, KT];
+  F[33] = [R`$$\text{Adam+L2: } g\leftarrow g+\lambda\theta;\qquad \text{AdamW: }\theta\leftarrow\theta-\eta\Big(\frac{\hat m_t}{\sqrt{\hat v_t+\epsilon}}+\lambda\theta\Big)$$`, R`$\lambda$: weight decay; $\hat m,\hat v$: moment đã hiệu chỉnh.`, KT];
   S[33] = st(R`Adam+L2: $\lambda\theta$ nằm trong $g$ ⇒ bị chia cho $\sqrt{\hat v}$ ⇒ tham số gradient lớn bị phạt ít.`, R`AdamW tách decay ra ngoài ⇒ phạt đều mọi tham số.`, R`⇒ đáp án <b>B</b>.`);
   F[34] = [R`$$G_t=G_{t-1}+g_t^2,\qquad \theta\leftarrow\theta-\frac{\eta}{\sqrt{G_t}+\epsilon}g_t$$`, R`$G_t$: tổng bình phương gradient tích lũy; $\eta$: learning rate.`];
   S[34] = st(R`$G_t$ chỉ tăng ⇒ $\eta/\sqrt{G_t}\to0$.`, R`Learning rate hiệu dụng tắt dần ⇒ dừng học sớm.`, R`⇒ đáp án <b>B</b> (RMSProp sửa bằng trung bình trượt).`);
   F[35] = [R`Early stopping: theo dõi $\mathcal L_{val}$ mỗi epoch; nếu không giảm sau <i>patience</i> epoch ⇒ dừng, khôi phục trọng số có $\mathcal L_{val}$ nhỏ nhất.`, R`$\mathcal L_{val}$: loss trên tập validation.`, KT];
   S[35] = st(R`Loss train = 0 thường là overfit ⇒ loại A.`, R`Tiêu chí đúng dựa trên validation + patience ⇒ đáp án <b>B</b>.`);
-  F[36] = [R`$$v_t=\beta v_{t-1}+g_t,\qquad \theta_t=\theta_{t-1}-\eta v_t$$`, R`$v$: vận tốc; $\beta$: hệ số momentum; $\eta$: learning rate; $g$: gradient.`];
-  F[37] = [R`$$m_t=\beta_1m_{t-1}+(1-\beta_1)g_t,\ v_t=\beta_2v_{t-1}+(1-\beta_2)g_t^2,\ \hat m_t=\frac{m_t}{1-\beta_1^t},\ \hat v_t=\frac{v_t}{1-\beta_2^t},\ \theta_t=\theta_{t-1}-\eta\frac{\hat m_t}{\sqrt{\hat v_t}+\epsilon}$$`, R`$m,v$: moment bậc 1, 2; $\beta_1,\beta_2$: hệ số trượt; $\eta$: learning rate.`];
+  F[36] = [R`$$v_t=\mu v_{t-1}+g_t,\qquad \theta_t=\theta_{t-1}-\eta v_t$$`, R`$v$: vận tốc; $\mu$: hệ số momentum (slide thầy Lân); $\eta$: learning rate; $g$: gradient.`];
+  F[37] = [R`$$m_t=\beta_1m_{t-1}+(1-\beta_1)g_t,\ v_t=\beta_2v_{t-1}+(1-\beta_2)g_t^2,\ \hat m_t=\frac{m_t}{1-\beta_1^t},\ \hat v_t=\frac{v_t}{1-\beta_2^t},\ \theta_t=\theta_{t-1}-\eta\frac{\hat m_t}{\sqrt{\hat v_t+\epsilon}}$$`, R`$m,v$: moment bậc 1, 2; $\beta_1,\beta_2$: hệ số trượt; $\eta$: learning rate.`];
   const CONV = R`$W$: kích thước vào; $F$: kích thước bộ lọc; $P$: padding; $S$: stride; $C_{in}$: số kênh vào; $K$: số bộ lọc.`;
   F[38] = [R`$$W_{out}=\frac{W-F+2P}{S}+1,\qquad \text{kênh ra}=K$$`, CONV];
   S[38] = st(R`$W_{out}=\frac{227-11+0}{4}+1=54+1=55$.`, R`Kênh ra $=K=96$ ⇒ $55\times55\times96$.`, R`⇒ đáp án <b>A</b>.`);

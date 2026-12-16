@@ -6,9 +6,9 @@ window.QUIZ = { sections: [
 { t:'mcq', topic:'Entropy', q:R`Một nút có 14 mẫu, trong đó 9 mẫu lớp “Có” và 5 mẫu lớp “Không”. Entropy (cơ số 2) của nút là`,
   opts:['0.357','0.643','0.940','1.000'], ans:2,
   exp:R`$i=-\frac{9}{14}\log_2\frac{9}{14}-\frac{5}{14}\log_2\frac{5}{14}=0.4098+0.5305=0.940$. Giá trị 1 chỉ đạt khi hai lớp chia đều.` },
-{ t:'mcq', topic:'Gini', q:R`Nút có 4 mẫu lớp A và 4 mẫu lớp B. Chỉ số Gini và Entropy của nút lần lượt là`,
+{ t:'mcq', topic:'Gini', q:R`Nút có 4 mẫu lớp A và 4 mẫu lớp B. Chỉ số Gini (dạng $1-\sum_kp_k^2$) và Entropy của nút lần lượt là`,
   opts:['0 và 0','0.5 và 1','0.25 và 0.5','1 và 0.5'], ans:1,
-  exp:R`Gini $=1-(0.5^2+0.5^2)=0.5$; Entropy $=-2\cdot0.5\log_2 0.5=1$. Đây là giá trị lớn nhất cho bài toán 2 lớp.` },
+  exp:R`Gini $=1-(0.5^2+0.5^2)=0.5$; Entropy $=-2\cdot0.5\log_2 0.5=1$. Đây là giá trị lớn nhất cho bài toán 2 lớp. Theo dạng slide $\tfrac12[1-\sum p^2]$ thì Gini $=P(\omega_1)P(\omega_2)=0.25$.` },
 { t:'mcq', topic:'ID3', q:R`Trong thuật toán ID3, thuộc tính được chọn làm nút phân chia là thuộc tính`,
   opts:['Có entropy kỳ vọng sau khi chia lớn nhất','Có nhiều giá trị nhất','Có độ lợi thông tin (Information Gain) lớn nhất','Xuất hiện đầu tiên trong bảng dữ liệu'], ans:2,
   exp:R`$\text{Gain}(T,a)=i(T)-\sum_v\frac{|T_v|}{|T|}i(T_v)$. Gain lớn nhất ⇔ entropy kỳ vọng sau khi chia <b>nhỏ</b> nhất. Thuộc tính nhiều giá trị thường được Gain ưu ái quá mức → C4.5 dùng Gain Ratio.` },
@@ -27,12 +27,12 @@ $\text{Gain}=1-\frac48(0.8113)-\frac48(0.8113)=0.1887$.</p>
 <p><b>Gió:</b> Nhẹ (3,2): $i=0.9710$; Mạnh (1,2): $i=0.9183$.<br>
 $\text{Gain}=1-\frac58(0.9710)-\frac38(0.9183)=1-0.6068-0.3444=0.0488$.</p>
 <p>⇒ Chọn <b>Thời tiết</b> làm nút gốc (Gain lớn hơn).</p>` },
-{ t:'tl', topic:'Gini', q:R`Với cùng dữ liệu ở câu trên, tính Gini có trọng số sau khi chia theo <b>Thời tiết</b> và theo <b>Gió</b>. Theo tiêu chí Gini, chọn thuộc tính nào?`,
+{ t:'tl', topic:'Gini', q:R`Với cùng dữ liệu ở câu trên, tính Gini (dạng $1-\sum_kp_k^2$) có trọng số sau khi chia theo <b>Thời tiết</b> và theo <b>Gió</b>. Theo tiêu chí Gini, chọn thuộc tính nào?`,
   fields:[{l:'Gini sau chia – Thời tiết',a:0.375},{l:'Gini sau chia – Gió',a:0.4667,tol:0.0006}],
   sol:R`<p>Gini gốc $=1-0.5^2-0.5^2=0.5$.</p>
 <p>Thời tiết: Nắng $1-(0.75^2+0.25^2)=0.375$, Mưa $0.375$ ⇒ $\frac48\cdot0.375+\frac48\cdot0.375=0.375$ (giảm $0.125$).</p>
 <p>Gió: Nhẹ $1-(0.6^2+0.4^2)=0.48$, Mạnh $1-(\frac13^2+\frac23^2)=0.4444$ ⇒ $\frac58\cdot0.48+\frac38\cdot0.4444=0.3+0.1667=0.4667$ (giảm $0.0333$).</p>
-<p>⇒ Gini sau chia nhỏ hơn với <b>Thời tiết</b> → vẫn chọn Thời tiết (nhất quán với Information Gain).</p>` },
+<p>⇒ Gini sau chia nhỏ hơn với <b>Thời tiết</b> → vẫn chọn Thời tiết (nhất quán với Information Gain).</p><p>Theo dạng slide $\tfrac12[1-\sum p^2]$: 0.1875 và 0.2333 — vẫn chọn Thời tiết.</p>` },
 ]},
 /* ------------------------------------------------------------------ */
 { id: 'lr', short: 'Hồi quy tuyến tính', title: '2. Hồi quy tuyến tính (B3)', desc: 'Hàm chi phí, gradient descent, feature scaling, normal equation.', items: [
@@ -191,7 +191,7 @@ $$\Theta^{(1)}=\begin{bmatrix}0.1&0.2&-0.1\\-0.3&0.1&0.4\end{bmatrix},\quad\Thet
     R`Cộng lại: $i=0.4098+0.5305=0.940$ ⇒ đáp án <b>C</b>.`,
     R`Kiểm tra: 2 lớp không chia đều nên $i\lt1$; loại D.`);
   // 2
-  F[2] = [R`$$\text{Gini}(T)=1-\sum_k p_k^2,\qquad i(T)=-\sum_k p_k\log_2p_k$$`, R`$p_k$: tỉ lệ lớp $k$ trong nút; Gini, $i$: độ hỗn tạp (impurity) của nút.`];
+  F[2] = [R`$$\text{Gini}(T)=1-\sum_k p_k^2,\qquad i(T)=-\sum_k p_k\log_2p_k$$`, R`$p_k$: tỉ lệ lớp $k$ trong nút; Gini, $i$: độ hỗn tạp (impurity) của nút. ⚠️ Slide thầy Trang dùng $i(N)=\tfrac12[1-\sum_jP(\omega_j)^2]$ (= một nửa) ⇒ mọi giá trị Gini chia đôi, thuộc tính được chọn không đổi.`];
   S[2] = st(R`$p_A=p_B=\frac48=0.5$.`, R`Gini $=1-(0.5^2+0.5^2)=1-0.5=0.5$.`, R`Entropy $=-0.5\log_2 0.5-0.5\log_2 0.5=0.5+0.5=1$.`, R`⇒ (0.5; 1): đáp án <b>B</b> — giá trị cực đại cho 2 lớp.`);
   // 3
   F[3] = [R`$$\text{Gain}(T,a)=i(T)-\sum_{v\in\text{Values}(a)}\frac{|T_v|}{|T|}\,i(T_v)$$`, R`$T$: tập mẫu tại nút; $a$: thuộc tính; $T_v$: tập con có $a=v$; $|\cdot|$: số mẫu; $i$: entropy.`, KT];
@@ -202,7 +202,7 @@ $$\Theta^{(1)}=\begin{bmatrix}0.1&0.2&-0.1\\-0.3&0.1&0.4\end{bmatrix},\quad\Thet
   // 5
   F[5] = [R`$$i(T)=-\sum_k p_k\log_2p_k,\qquad \text{Gain}(T,a)=i(T)-\sum_v\frac{|T_v|}{|T|}i(T_v)$$`, R`$p_k$: tỉ lệ lớp $k$; $T_v$: nhánh có giá trị $v$; $\frac{|T_v|}{|T|}$: trọng số nhánh.`];
   // 6
-  F[6] = [R`$$\text{Gini}(T)=1-\sum_k p_k^2,\qquad \text{Gini}_{split}=\sum_v\frac{|T_v|}{|T|}\text{Gini}(T_v)$$`, R`$\text{Gini}_{split}$: Gini có trọng số sau khi chia; chọn thuộc tính có $\text{Gini}_{split}$ <b>nhỏ nhất</b>.`];
+  F[6] = [R`$$\text{Gini}(T)=1-\sum_k p_k^2,\qquad \text{Gini}_{split}=\sum_v\frac{|T_v|}{|T|}\text{Gini}(T_v)$$`, R`$\text{Gini}_{split}$: Gini có trọng số sau khi chia; chọn thuộc tính có $\text{Gini}_{split}$ <b>nhỏ nhất</b> (⇔ mức giảm vẩn đục $\Delta i(N)$ lớn nhất). ⚠️ Slide thầy Trang dùng $i(N)=\tfrac12[1-\sum_jP(\omega_j)^2]$ (= một nửa) ⇒ mọi giá trị Gini chia đôi, thuộc tính được chọn không đổi.`];
   // 7
   F[7] = [R`$$\theta_j:=\theta_j-\alpha\frac{\partial J(\theta)}{\partial\theta_j}$$`, R`$\alpha$: learning rate; $J$: hàm chi phí. $\alpha$ đủ nhỏ ⇒ $J$ giảm mỗi vòng; $\alpha$ quá lớn ⇒ vượt cực tiểu, $J$ tăng/dao động.`, KT];
   S[7] = st(R`Đồ thị $J$ theo vòng lặp phải đi xuống nếu GD chạy đúng.`, R`$J$ tăng ⇒ mỗi bước nhảy quá xa, vượt qua đáy (overshoot) ⇒ $\alpha$ quá lớn.`, R`Cách xử lý: giảm $\alpha$ (0.3 → 0.1 → 0.03 …) ⇒ đáp án <b>B</b>.`);

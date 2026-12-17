@@ -6,18 +6,19 @@
 <title>Tờ A4 viết tay</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="stylesheet" href="assets/style.css">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script defer src="assets/quiz.js"></script>
+<script defer src="assets/handwrite.js"></script>
 <style>
   :root{--paper:#fffef8;--ink:#1f3a93;--ink2:#b42318;--ink3:#0f6b3a;--rule:#dbe4f3}
   .sheets{display:flex;flex-direction:column;align-items:center;gap:22px;margin:18px 0 40px}
   .sheet{width:210mm;height:297mm;background:var(--paper);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.18);
     padding:6mm 5mm 5mm 6mm;box-sizing:border-box;position:relative;overflow:hidden;
-    font-family:'Patrick Hand','Segoe Print','Comic Sans MS',cursive;font-size:3.0mm;line-height:1.12}
+    font-family:'Charm','HWGreek','Segoe Print',cursive;font-size:2.95mm;line-height:1.12}
   .sheet .lab{position:absolute;top:1.5mm;right:8mm;font-size:3.4mm;color:#8a94a6}
   .cols{height:100%;column-count:2;column-gap:4mm;column-rule:1px dashed var(--rule);column-fill:auto}
   .sheet h3{font-size:1.12em;color:var(--ink2);margin:.3em 0 .08em;line-height:1.12;break-after:avoid;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
@@ -40,6 +41,44 @@
   .sheet .tch{break-after:avoid;break-inside:avoid;background:#1f3a93;color:#fff;border-radius:2mm;padding:.4mm 2mm;margin:.6em 0 .25em;font-size:1.05em;letter-spacing:.3px}
   .sheet .tch:first-child{margin-top:0}
   .sheet .tch .d{color:#e4dcff}
+  /* Chữ Hy Lạp viết tay: Playpen Sans (α, θ, δ… rõ, không lẫn với a), riêng λ lấy Comic Relief */
+  @font-face{font-family:'HWGreek';font-display:swap;src:url(https://fonts.gstatic.com/s/playpensans/v22/dg43_pj1p6gXP0gzAZgm4c8XQArSU7ACQSn4IvRhinA3FMmm.woff2) format('woff2');unicode-range:U+0370-03FF}
+  @font-face{font-family:'HWGreek';font-display:swap;src:url(https://fonts.gstatic.com/s/comicrelief/v2/BCauqZkHrvL55SZ8uaEhHMYGWBhgPgs.woff2) format('woff2');unicode-range:U+03BB}
+  /* ===== Phong cách chữ viết tay của bạn: bút bi xanh nghiêng, đỏ cho tên mục, tím kẻ chia ô, khoanh công thức ===== */
+  :root{--paper:#ffffff;--ink:#1b2aa0;--ink2:#cf1f2e;--ink3:#6a35b8;--pur:#9a5fd6;--blk:#1d1d22}
+  .sheet{background:#fff}
+  .sheet .katex .mathnormal,.sheet .katex .mathit,.sheet .katex .mathrm,.sheet .katex .textrm,.sheet .katex .mathbf,.sheet .katex .boldsymbol,
+  .sheet .katex .mord:not(.delimsizing):not(.op-symbol),.sheet .katex .mbin,.sheet .katex .mrel,.sheet .katex .mpunct,
+  .sheet .katex .mopen:not(.delimsizing),.sheet .katex .mclose:not(.delimsizing),.sheet .katex .mop:not(.op-symbol){font-family:'Charm','HWGreek',cursive!important;font-style:normal!important}
+  .sheet .katex .vbox,.sheet .katex .vbox *,.sheet .katex .rlap *,.sheet .katex .llap *{font-family:KaTeX_Main!important}
+  .sheet .katex .mfrac .frac-line{border-bottom-width:.06em!important}
+  .sheet .hw{display:inline-block;white-space:pre}
+  .sheet .hc{display:inline-block}
+  .sheet .katex :is(.mord,.mbin,.mrel,.mpunct,.mopen,.mclose):not(:has(*)):not(.delimsizing){display:inline-block}
+  .sheet .b,.sheet p,.sheet li{text-align:left!important}
+  .sheet .hw-i1{opacity:.86}.sheet .hw-i2{opacity:.95}.sheet .hw-i3{opacity:.91}
+  .sheet{text-shadow:0 0 .2px currentColor}
+  /* chia 2 cột bằng nét tím kẻ tay */
+  .cols{column-rule:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%274%27%20height%3D%271000%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M2%200%20C3%20120%201%20260%202.4%20400%20S1.2%20700%202.2%20820%20S2.8%20960%201.8%201000%27%20stroke%3D%27%239a5fd6%27%20stroke-width%3D%271.3%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27/%3E%3C/svg%3E") center top/3px 100% no-repeat}
+  /* tên mục: chữ đỏ, khoanh đỏ, có nét tím ngang ngăn mục */
+  .sheet h3{display:inline-block;max-width:100%;position:relative;text-decoration:none;color:var(--ink2);border:1.2px solid var(--ink2);border-radius:40% 30% 45% 35%/60% 50% 55% 45%;padding:0 .35em;margin:.5em 0 .22em}
+  .sheet h3::before{content:"";position:absolute;left:-1mm;top:-.42em;width:calc((210mm - 11mm - 4mm)/2);height:2mm;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271000%27%20height%3D%276%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%203.4%20C150%202%20300%204.4%20500%203%20S820%202.2%201000%203.8%27%20stroke%3D%27%239a5fd6%27%20stroke-width%3D%271.4%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27/%3E%3C/svg%3E") left center/100% 100% no-repeat}
+  .sheet h3:first-child::before{display:none}
+  .sheet h3 .d{color:var(--ink3)}
+  /* băng tên thầy: chữ đỏ in hoa, khoanh đỏ */
+  .sheet .tch{background:none!important;color:var(--ink2)!important;border:1.5px solid var(--ink2);border-radius:30px 10px 26px 12px/12px 26px 10px 30px;font-weight:700;letter-spacing:.2px}
+  .sheet .tch .d{color:var(--ink3)!important;font-weight:400}
+  /* ký hiệu & phần viết tắt: bút đen, khung tím */
+  .sheet .k{color:var(--blk)}
+  .sheet .kbox{color:var(--blk);border:1.3px solid var(--pur);border-radius:22px 8px 26px 9px/9px 26px 8px 22px}
+  .sheet .g{color:var(--ink3)}
+  .sheet .d{color:var(--ink3)}
+  /* khoanh: tên công thức (bút tím), công thức chính (bút đỏ) */
+  .sheet p:not(.k) > b{border:1.1px solid var(--pur);border-radius:45% 35% 50% 40%/60% 55% 50% 45%;padding:0 .2em;font-weight:700;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .sheet p:not(.k):not(.t) .katex:has(.mrel){border:1.1px solid rgba(207,31,46,.8);border-radius:40% 30% 45% 35%/55% 50% 60% 45%;padding:0 .18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .sheet table{border-collapse:collapse}
+  .sheet th,.sheet td{border:1px solid rgba(154,95,214,.7)}
+  .sheet th{font-weight:700;color:var(--ink2)}
   .sheet{transform-origin:top left}
   .sheetbox{flex:none}
   .legend-a4{font-size:15px}
@@ -72,7 +111,7 @@
 <main class="wrap">
   <div class="hero no-print">
     <h1>2 tờ A4 viết tay – bản mẫu để chép <span class="tag exam">4 mặt</span></h1>
-    <p class="legend-a4">Mỗi trang dưới đây đúng khổ A4 (210×297 mm), chữ cỡ ~3.0 mm như viết tay thật. <b>Mỗi công thức viết theo mẫu: Tên công thức <i>(dùng để tính gì)</i>: công thức</b>, và mỗi mục có dòng <b>“Ký hiệu:”</b> giải thích từng ký hiệu. Không còn viết tắt kiểu KH / TB / k/c; các tên viết tắt chuẩn (GD, MSE, CE, MLE, CNN, HMM, EM…) đều được giải nghĩa trong ô “Cách đọc tờ này” ở đầu tờ 1. Chép theo thứ tự, <b>gộp theo chủ đề, ký hiệu đồng bộ theo thầy Trang (A) và thầy Khương (D)</b>; đề viết kiểu thầy Lân / đề cương thì quy đổi bằng dòng “Đề thầy Lân / đề cương viết khác” trong ô ký hiệu (ưu tiên nội dung thầy Khương, rồi thầy Trang; phần thầy Lân / đề cương trùng chủ đề được gộp vào mục đó, ghi “+ Lân B…”, “+ đề cương E…”): <b>Tờ 1 trước</b> = Thầy Trang A1–A4 · <b>Tờ 1 sau</b> = Trang A4 (tiếp)–A8 (đã gộp Lân B4–B5, đề cương E1–E2) + Lân B6 · <b>Tờ 2 trước</b> = Lân B6 (tiếp)–B7 + Thầy Khương D1–D4 (đã gộp Lân B1–B3) · <b>Tờ 2 sau</b> = Khương D4 (tiếp)–D7 + Đề cương E3–E5 (gồm PCA) + số hay dùng & checklist. Mục nào tràn sang mặt sau ghi “(tiếp)”. Mỗi thầy có ô ký hiệu riêng, kèm bảng đổi ký hiệu sang thầy khác / đề thi (vd CNN: $k=F$, $C_{in}=D$, $C_{out}=K$; Markov: $p_{ij}=P_{ij}$; Viterbi: $\psi=\phi$). Màu: <span style="color:#1f3a93">xanh</span> = kiến thức, <span style="color:#b42318">đỏ</span> = tiêu đề / bẫy hay gặp, <span style="color:#0f6b3a">xanh lá</span> = mẹo làm nhanh, <span style="color:#8a4b08">nâu</span> = giải thích ký hiệu, <span style="color:#7a5af8">◇</span> = không có trong slide của repo (lấy theo đề cương HK252 / đề thi thử).
+    <p class="legend-a4">Mỗi trang dưới đây đúng khổ A4 (210×297 mm), chữ cỡ ~3 mm như viết tay thật. <b>Mỗi công thức viết theo mẫu: Tên công thức <i>(dùng để tính gì)</i>: công thức</b>, và mỗi mục có dòng <b>“Ký hiệu:”</b> giải thích từng ký hiệu. Không còn viết tắt kiểu KH / TB / k/c; các tên viết tắt chuẩn (GD, MSE, CE, MLE, CNN, HMM, EM…) đều được giải nghĩa trong ô “Cách đọc tờ này” ở đầu tờ 1. Chép theo thứ tự, <b>gộp theo chủ đề, ký hiệu đồng bộ theo thầy Trang (A) và thầy Khương (D)</b>; đề viết kiểu thầy Lân / đề cương thì quy đổi bằng dòng “Đề thầy Lân / đề cương viết khác” trong ô ký hiệu (ưu tiên nội dung thầy Khương, rồi thầy Trang; phần thầy Lân / đề cương trùng chủ đề được gộp vào mục đó, ghi “+ Lân B…”, “+ đề cương E…”): <b>Tờ 1 trước</b> = Thầy Trang A1–A4 · <b>Tờ 1 sau</b> = Trang A4 (tiếp)–A8 (đã gộp Lân B4–B5, đề cương E1–E2) + Lân B6 · <b>Tờ 2 trước</b> = Lân B6 (tiếp)–B7 + Thầy Khương D1–D4 (đã gộp Lân B1–B3) · <b>Tờ 2 sau</b> = Khương D4 (tiếp)–D7 + Đề cương E3–E5 (gồm PCA) + số hay dùng & checklist. Mục nào tràn sang mặt sau ghi “(tiếp)”. Mỗi thầy có ô ký hiệu riêng, kèm bảng đổi ký hiệu sang thầy khác / đề thi (vd CNN: $k=F$, $C_{in}=D$, $C_{out}=K$; Markov: $p_{ij}=P_{ij}$; Viterbi: $\psi=\phi$). Màu: <span style="color:#1f3a93">xanh</span> = kiến thức, <span style="color:#b42318">đỏ</span> = tiêu đề / bẫy hay gặp, <span style="color:#0f6b3a">xanh lá</span> = mẹo làm nhanh, <span style="color:#8a4b08">nâu</span> = giải thích ký hiệu, <span style="color:#7a5af8">◇</span> = không có trong slide của repo (lấy theo đề cương HK252 / đề thi thử).
     Muốn in: Ctrl+P → khổ A4, lề "Không".</p>
   </div>
 
@@ -173,18 +212,15 @@
 
 <div class="tch">THẦY LÂN (B6–B7) <span class="d">B1–B3 đã gộp vào Khương D1–D7; B4–B5 gộp vào Trang A3–A7</span></div>
 <div id="a4-TB-1" class="b kbox"><b>Ký hiệu thầy Lân:</b> $w$ = trọng số, $b$ = bias · $\sigma$ = sigmoid, $\phi$ = hàm kích hoạt bất kỳ · $\eta$ = tốc độ học · $L$ = hàm mất mát · $g_t=\nabla_\theta L_t$ = gradient ở bước $t$ · $N$ = số mẫu · vectơ là vectơ cột.</div>
+
+<h3>B6. Huấn luyện mạng nơ-ron – thuật toán tối ưu</h3>
+<div class="b"><p id="a4-B6-1" class="k">Ký hiệu: $\theta$ = mọi tham số; $B$ = cỡ mini-batch; $\ell_i$ = mất mát mẫu $i$; $\mu$ = hệ số momentum (0.8–0.99); $v_t$ = “vận tốc”; $G_t$ = tổng cộng dồn $g^2$; $s_t$ = trung bình trượt của $g^2$, $\rho\approx0.9$; Adam: $m_t$, $v_t$ = trung bình trượt của $g$ và $g^2$, $\beta_1\approx0.9$, $\beta_2\approx0.999$; $\epsilon\approx10^{-8}$ (chống chia 0, slide đặt trong căn); $\lambda$ = weight decay; $g^2$ = bình phương từng phần tử.</p></div>
 </div></section>
 
 <!-- ===================== TỜ 2 · MẶT TRƯỚC ===================== -->
 <section class="sheet"><span class="lab">Tờ 2 · mặt trước</span><div class="cols">
 
-<h3>B6. Huấn luyện mạng nơ-ron – thuật toán tối ưu</h3>
-<div class="b"><p id="a4-B6-1" class="k">Ký hiệu: $\theta$ = mọi tham số; $B$ = cỡ mini-batch; $\ell_i$ = mất mát mẫu $i$; $\mu$ = hệ số momentum (0.8–0.99); $v_t$ = “vận tốc”; $G_t$ = tổng cộng dồn $g^2$; $s_t$ = trung bình trượt của $g^2$, $\rho\approx0.9$; Adam: $m_t$, $v_t$ = trung bình trượt của $g$ và $g^2$, $\beta_1\approx0.9$, $\beta_2\approx0.999$; $\epsilon\approx10^{-8}$ (chống chia 0, slide đặt trong căn); $\lambda$ = weight decay; $g^2$ = bình phương từng phần tử.</p>
-<p id="a4-B6-2"><b>SGD mini-batch</b>: $g=\dfrac1B\sum_{i\in\text{batch}}\nabla\ell_i$, $\theta\leftarrow\theta-\eta g$ · <b>Momentum</b> <i>(lấy đà, giảm zig-zag)</i>: $v_t=\mu v_{t-1}+g_t$, $\theta\leftarrow\theta-\eta v_t$ ($g$ không đổi ⇒ $v\to\frac{g}{1-\mu}$, $\mu=0.9$ ⇒ bước dài gấp 10).</p>
-<p id="a4-B6-3"><b>AdaGrad</b> <i>(tốc độ học riêng từng tham số)</i>: $G_t=G_{t-1}+g_t^2$, $\theta\leftarrow\theta-\dfrac{\eta\,g_t}{\sqrt{G_t+\epsilon}}$ ($G$ chỉ tăng ⇒ tốc độ học tắt dần về 0) · <b>RMSProp</b> <i>(sửa AdaGrad bằng trung bình trượt)</i>: $s_t=\rho s_{t-1}+(1-\rho)g_t^2$, $\theta\leftarrow\theta-\dfrac{\eta\,g_t}{\sqrt{s_t+\epsilon}}$.</p>
-<p id="a4-B6-4"><b>Adam</b> <i>(momentum + RMSProp)</i>: $m_t=\beta_1m_{t-1}+(1-\beta_1)g_t$, $v_t=\beta_2v_{t-1}+(1-\beta_2)g_t^2$; <b>hiệu chỉnh lệch</b> $\hat m_t=\dfrac{m_t}{1-\beta_1^t}$, $\hat v_t=\dfrac{v_t}{1-\beta_2^t}$; $\theta\leftarrow\theta-\eta\dfrac{\hat m_t}{\sqrt{\hat v_t+\epsilon}}$. Bước $t=1$: $\hat m=g$, $\hat v=g^2$ ⇒ bước $\approx\eta\cdot\text{dấu}(g)$.</p>
-<p id="a4-B6-5"><b>Adam + L2</b>: $g\leftarrow g+\lambda\theta$ (phạt bị chia cho $\sqrt{\hat v}$) · <b>AdamW</b> <i>(tách weight decay)</i>: $\theta\leftarrow\theta-\eta\Big(\dfrac{\hat m_t}{\sqrt{\hat v_t+\epsilon}}+\lambda\theta\Big)$.</p>
-<p id="a4-B6-6"><b>Kỹ thuật kèm</b>: early stopping (dừng khi mất mát trên tập validation hết giảm), dropout, BatchNorm, cắt gradient (clipping), lịch tốc độ học (step / cosine / warm-up). Batch nhỏ ⇒ gradient nhiễu (có tác dụng regularization). <span class="d">◇</span> Khởi tạo Xavier $\mathrm{Var}=\frac1{n_{in}}$, He $\frac2{n_{in}}$.</p><p id="a4-B6-7"><b>Warm-up</b> = tăng dần $\eta$ từ nhỏ lên giá trị mục tiêu trong các bước đầu. Batch lớn ổn định hơn, thường cần $\eta$ lớn hơn. <b>Nadam</b> = Adam + động lượng Nesterov. Hiệu chỉnh $\hat m,\hat v$ vì $m_0=v_0=0$ ⇒ bước đầu <b>lệch về 0</b>.</p></div>
+<h3>B6. Huấn luyện mạng nơ-ron – thuật toán tối ưu <i>(tiếp)</i></h3><div class="b"><p id="a4-B6-2"><b>SGD mini-batch</b>: $g=\dfrac1B\sum_{i\in\text{batch}}\nabla\ell_i$, $\theta\leftarrow\theta-\eta g$ · <b>Momentum</b> <i>(lấy đà, giảm zig-zag)</i>: $v_t=\mu v_{t-1}+g_t$, $\theta\leftarrow\theta-\eta v_t$ ($g$ không đổi ⇒ $v\to\frac{g}{1-\mu}$, $\mu=0.9$ ⇒ bước dài gấp 10).</p><p id="a4-B6-3"><b>AdaGrad</b> <i>(tốc độ học riêng từng tham số)</i>: $G_t=G_{t-1}+g_t^2$, $\theta\leftarrow\theta-\dfrac{\eta\,g_t}{\sqrt{G_t+\epsilon}}$ ($G$ chỉ tăng ⇒ tốc độ học tắt dần về 0) · <b>RMSProp</b> <i>(sửa AdaGrad bằng trung bình trượt)</i>: $s_t=\rho s_{t-1}+(1-\rho)g_t^2$, $\theta\leftarrow\theta-\dfrac{\eta\,g_t}{\sqrt{s_t+\epsilon}}$.</p><p id="a4-B6-4"><b>Adam</b> <i>(momentum + RMSProp)</i>: $m_t=\beta_1m_{t-1}+(1-\beta_1)g_t$, $v_t=\beta_2v_{t-1}+(1-\beta_2)g_t^2$; <b>hiệu chỉnh lệch</b> $\hat m_t=\dfrac{m_t}{1-\beta_1^t}$, $\hat v_t=\dfrac{v_t}{1-\beta_2^t}$; $\theta\leftarrow\theta-\eta\dfrac{\hat m_t}{\sqrt{\hat v_t+\epsilon}}$. Bước $t=1$: $\hat m=g$, $\hat v=g^2$ ⇒ bước $\approx\eta\cdot\text{dấu}(g)$.</p><p id="a4-B6-5"><b>Adam + L2</b>: $g\leftarrow g+\lambda\theta$ (phạt bị chia cho $\sqrt{\hat v}$) · <b>AdamW</b> <i>(tách weight decay)</i>: $\theta\leftarrow\theta-\eta\Big(\dfrac{\hat m_t}{\sqrt{\hat v_t+\epsilon}}+\lambda\theta\Big)$.</p><p id="a4-B6-6"><b>Kỹ thuật kèm</b>: early stopping (dừng khi mất mát trên tập validation hết giảm), dropout, BatchNorm, cắt gradient (clipping), lịch tốc độ học (step / cosine / warm-up). Batch nhỏ ⇒ gradient nhiễu (có tác dụng regularization). <span class="d">◇</span> Khởi tạo Xavier $\mathrm{Var}=\frac1{n_{in}}$, He $\frac2{n_{in}}$.</p><p id="a4-B6-7"><b>Warm-up</b> = tăng dần $\eta$ từ nhỏ lên giá trị mục tiêu trong các bước đầu. Batch lớn ổn định hơn, thường cần $\eta$ lớn hơn. <b>Nadam</b> = Adam + động lượng Nesterov. Hiệu chỉnh $\hat m,\hat v$ vì $m_0=v_0=0$ ⇒ bước đầu <b>lệch về 0</b>.</p></div>
 
 <h3>B7. Mạng nơ-ron tích chập – CNN</h3>
 <div class="b"><p id="a4-B7-1" class="k">Ký hiệu (slide Lecture 7): ảnh vào $N\times N\times D$ ($D$ = số kênh vào); bộ lọc $F\times F\times D$; $K$ = số bộ lọc = số kênh ra; $S$ = stride (bước trượt); $P$ = padding (số hàng 0 thêm mỗi mép); đầu ra $M\times M\times K$; $L$ = số lớp; $C$ = số kênh. <b>Đề thi viết:</b> $k$ hay $k_h,k_w$ = $F$; $C_{in}=D$; $C_{out}=K$; $n_{in}=N$; $n_{out}=M$; $p=P$; $s=S$.</p>
@@ -220,13 +256,13 @@
 <p id="a4-D3-7"><b>Phân lớp chuỗi bằng nhiều HMM</b> (Bayes): $P(c\mid O)=\dfrac{P(O\mid\lambda_c)P(c)}{\sum_{c'}P(O\mid\lambda_{c'})P(c')}$, $\hat c=\arg\max_cP(O\mid\lambda_c)P(c)$ ($\lambda_c$ = HMM của lớp $c$, $P(c)$ = tiên nghiệm).</p></div>
 
 <h3>D4. Giải mã: Viterbi, log-space, Posterior decoding</h3>
-<div class="b"><p id="a4-D4-1" class="k">Ký hiệu: $\delta_t(j)$ = xác suất của đường TỐT NHẤT kết thúc ở $S_j$ tại $t$; $\psi_t(j)$ = trạng thái ngay trước trên đường đó; $Q^*,q^*_t$ = chuỗi tối ưu; $P^*$ = xác suất của nó; $\tilde\delta=\log\delta$.</p><p id="a4-D4-2"><b>Viterbi</b>: $\delta_1(j)=\pi_jb_j(o_1)$; $\delta_t(j)=\max_i[\delta_{t-1}(i)a_{ij}]\,b_j(o_t)$; $\psi_t(j)=\arg\max_i[\delta_{t-1}(i)a_{ij}]$ (không nhân $b$).</p></div>
+<div class="b"><p id="a4-D4-1" class="k">Ký hiệu: $\delta_t(j)$ = xác suất của đường TỐT NHẤT kết thúc ở $S_j$ tại $t$; $\psi_t(j)$ = trạng thái ngay trước trên đường đó; $Q^*,q^*_t$ = chuỗi tối ưu; $P^*$ = xác suất của nó; $\tilde\delta=\log\delta$.</p><p id="a4-D4-2"><b>Viterbi</b>: $\delta_1(j)=\pi_jb_j(o_1)$; $\delta_t(j)=\max_i[\delta_{t-1}(i)a_{ij}]\,b_j(o_t)$; $\psi_t(j)=\arg\max_i[\delta_{t-1}(i)a_{ij}]$ (không nhân $b$).</p><p id="a4-D4-3"><b>Kết thúc &amp; truy vết</b>: $P^*=\max_j\delta_T(j)$, $q_T^*=\arg\max_j\delta_T(j)$, $q_t^*=\psi_{t+1}(q_{t+1}^*)$; <b>xác suất hậu nghiệm của đường</b> $P(Q^*\mid O)=\dfrac{P^*}{P(O\mid\lambda)}$. Chi phí $O(TN^2)$ thời gian, $O(TN)$ bộ nhớ cho bảng $\psi$. <b>Bellman</b>: phần đầu của đường tối ưu cũng tối ưu ⇒ quy hoạch động.</p></div>
 </div></section>
 
 <!-- ===================== TỜ 2 · MẶT SAU ===================== -->
 <section class="sheet"><span class="lab">Tờ 2 · mặt sau</span><div class="cols">
 
-<h3>D4. Giải mã: Viterbi, log-space, Posterior decoding <i>(tiếp)</i></h3><div class="b"><p id="a4-D4-3"><b>Kết thúc &amp; truy vết</b>: $P^*=\max_j\delta_T(j)$, $q_T^*=\arg\max_j\delta_T(j)$, $q_t^*=\psi_{t+1}(q_{t+1}^*)$; <b>xác suất hậu nghiệm của đường</b> $P(Q^*\mid O)=\dfrac{P^*}{P(O\mid\lambda)}$. Chi phí $O(TN^2)$ thời gian, $O(TN)$ bộ nhớ cho bảng $\psi$. <b>Bellman</b>: phần đầu của đường tối ưu cũng tối ưu ⇒ quy hoạch động.</p><p id="a4-D4-4"><b>Viterbi log-space</b> <i>(chống tràn số dưới)</i>: $\tilde\delta_1(j)=\log\pi_j+\log b_j(o_1)$, $\tilde\delta_t(j)=\max_i[\tilde\delta_{t-1}(i)+\log a_{ij}]+\log b_j(o_t)$; $\log0=-\infty$ (không thay bằng $\log10^{-9}$). Phát xạ Gauss: thay $\log b_j(o_t)$ bằng $\log\mathcal N(o_t;\mu_j,\sigma_j^2)$.</p><p id="a4-D4-5" class="g">$\delta_t(j)\le\alpha_t(j)$ (max ≤ tổng); bằng nhau khi chỉ 1 đường hợp lệ.</p><p id="a4-D4-6"><b>Posterior decoding</b>: $\hat q_t=\arg\max_i\gamma_t(i)$ từng $t$ (ít bước sai nhất, kiểu cộng = sum-product) so với Viterbi $Q^*=\arg\max_QP(Q\mid O,\lambda)$ (đúng cả chuỗi, kiểu max = max-product). <span class="t">Posterior có thể ra chuỗi không hợp lệ (đi qua $a_{ij}=0$).</span> Lọc thời gian thực (chưa có tương lai, không có $\beta$): $\alpha_t(i)/\sum_j\alpha_t(j)$.</p><p id="a4-D4-7">Chi phí: Posterior decoding $\Theta(TN^2)$ (một lượt Forward + Backward); mỗi vòng Baum–Welch cũng $\Theta(TN^2)$.</p></div>
+<h3>D4. Giải mã: Viterbi, log-space, Posterior decoding <i>(tiếp)</i></h3><div class="b"><p id="a4-D4-4"><b>Viterbi log-space</b> <i>(chống tràn số dưới)</i>: $\tilde\delta_1(j)=\log\pi_j+\log b_j(o_1)$, $\tilde\delta_t(j)=\max_i[\tilde\delta_{t-1}(i)+\log a_{ij}]+\log b_j(o_t)$; $\log0=-\infty$ (không thay bằng $\log10^{-9}$). Phát xạ Gauss: thay $\log b_j(o_t)$ bằng $\log\mathcal N(o_t;\mu_j,\sigma_j^2)$.</p><p id="a4-D4-5" class="g">$\delta_t(j)\le\alpha_t(j)$ (max ≤ tổng); bằng nhau khi chỉ 1 đường hợp lệ.</p><p id="a4-D4-6"><b>Posterior decoding</b>: $\hat q_t=\arg\max_i\gamma_t(i)$ từng $t$ (ít bước sai nhất, kiểu cộng = sum-product) so với Viterbi $Q^*=\arg\max_QP(Q\mid O,\lambda)$ (đúng cả chuỗi, kiểu max = max-product). <span class="t">Posterior có thể ra chuỗi không hợp lệ (đi qua $a_{ij}=0$).</span> Lọc thời gian thực (chưa có tương lai, không có $\beta$): $\alpha_t(i)/\sum_j\alpha_t(j)$.</p><p id="a4-D4-7">Chi phí: Posterior decoding $\Theta(TN^2)$ (một lượt Forward + Backward); mỗi vòng Baum–Welch cũng $\Theta(TN^2)$.</p></div>
 
 <h3>D5. Học: Baum–Welch (EM) và bẫy khởi tạo</h3>
 <div class="b"><p id="a4-D5-1" class="k">Ký hiệu: $\xi_t(i,j)=P(q_t=S_i,q_{t+1}=S_j\mid O,\lambda)$ = xác suất chuyển $i\to j$ tại $t$; $\gamma_t(i)$ như D3; dấu mũ = ước lượng mới; $\lambda^{(r)}$ = tham số sau vòng $r$; $R$ = số chuỗi; $\ell(\lambda)=\log P(O\mid\lambda)$.</p>

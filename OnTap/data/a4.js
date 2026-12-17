@@ -477,7 +477,7 @@ window.A4 = {
 },
 "B6-1": {
 "s": "B6",
-"f": "Tờ 2 mặt trước",
+"f": "Tờ 1 mặt sau",
 "h": "<p class=\"k\">Ký hiệu: $\\theta$ = mọi tham số; $B$ = cỡ mini-batch; $\\ell_i$ = mất mát mẫu $i$; $\\mu$ = hệ số momentum (0.8–0.99); $v_t$ = “vận tốc”; $G_t$ = tổng cộng dồn $g^2$; $s_t$ = trung bình trượt của $g^2$, $\\rho\\approx0.9$; Adam: $m_t$, $v_t$ = trung bình trượt của $g$ và $g^2$, $\\beta_1\\approx0.9$, $\\beta_2\\approx0.999$; $\\epsilon\\approx10^{-8}$ (chống chia 0, slide đặt trong căn); $\\lambda$ = weight decay; $g^2$ = bình phương từng phần tử.</p>"
 },
 "B6-2": {
@@ -702,7 +702,7 @@ window.A4 = {
 },
 "D4-3": {
 "s": "D4",
-"f": "Tờ 2 mặt sau",
+"f": "Tờ 2 mặt trước",
 "h": "<p><b>Kết thúc &amp; truy vết</b>: $P^*=\\max_j\\delta_T(j)$, $q_T^*=\\arg\\max_j\\delta_T(j)$, $q_t^*=\\psi_{t+1}(q_{t+1}^*)$; <b>xác suất hậu nghiệm của đường</b> $P(Q^*\\mid O)=\\dfrac{P^*}{P(O\\mid\\lambda)}$. Chi phí $O(TN^2)$ thời gian, $O(TN)$ bộ nhớ cho bảng $\\psi$. <b>Bellman</b>: phần đầu của đường tối ưu cũng tối ưu ⇒ quy hoạch động.</p>"
 },
 "D4-4": {

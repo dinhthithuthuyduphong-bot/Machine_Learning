@@ -231,3 +231,18 @@ h2.part{margin:26px 0 4px;font-size:18px}
 .calc{background:var(--warn-soft);border-radius:10px;padding:8px 12px;margin:8px 0;line-height:1.75;overflow-wrap:anywhere}
 .calc .katex{white-space:normal}
 .recap{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:10px 14px;margin:6px 0 14px}
+/* Khối "Dò trên tờ A4" trong lời giải */
+.a4box{background:#fffbea;border:1.5px solid #e0c36a;border-radius:8px;padding:8px 12px;margin:10px 0;overflow-x:auto;color:#1f2a44}
+.a4box .fh{margin-top:0;color:#7a5200}
+.a4row+.a4row{margin-top:8px;padding-top:8px;border-top:1px dashed #e0c36a}
+.a4where{font-size:.88em;color:#7a5200}
+.a4where a{color:#7a5200;font-weight:600}
+.a4id{opacity:.7;font-family:ui-monospace,monospace;font-size:.9em}
+.a4line{margin-top:3px;line-height:1.45}
+.a4line p{margin:0}.a4line ul{margin:0;padding-left:18px}
+.a4line table{border-collapse:collapse;font-size:.95em}.a4line td,.a4line th{border:1px solid #d9c48a;padding:2px 6px}
+.a4line .t{color:#c0262d}.a4line .g{color:#1e7b34}.a4line .d{color:#7a5af8;font-size:.9em}.a4line .k{color:#8a4b08;font-size:.95em}
+.a4line .kbox{border:1px solid #8a4b08;border-radius:6px;padding:4px 8px;color:#8a4b08}
+.a4line .b{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .a4box{background:#2b2410;border-color:#6b5a22;color:#f3ead0}:root:not([data-theme="light"]) .a4box .fh,:root:not([data-theme="light"]) .a4where,:root:not([data-theme="light"]) .a4where a{color:#f0c96a}:root:not([data-theme="light"]) .a4line .t{color:#ff7b7b}:root:not([data-theme="light"]) .a4line .g{color:#7ddc8f}:root:not([data-theme="light"]) .a4line .k,:root:not([data-theme="light"]) .a4line .kbox{color:#e9b27a;border-color:#e9b27a}:root:not([data-theme="light"]) .a4line td,:root:not([data-theme="light"]) .a4line th{border-color:#6b5a22}}
+:root[data-theme="dark"] .a4box{background:#2b2410;border-color:#6b5a22;color:#f3ead0}:root[data-theme="dark"] .a4box .fh,:root[data-theme="dark"] .a4where,:root[data-theme="dark"] .a4where a{color:#f0c96a}:root[data-theme="dark"] .a4line .t{color:#ff7b7b}:root[data-theme="dark"] .a4line .g{color:#7ddc8f}:root[data-theme="dark"] .a4line .k,:root[data-theme="dark"] .a4line .kbox{color:#e9b27a;border-color:#e9b27a}:root[data-theme="dark"] .a4line td,:root[data-theme="dark"] .a4line th{border-color:#6b5a22}

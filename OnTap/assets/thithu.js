@@ -185,7 +185,8 @@ ${wrong.length ? ` Câu sai: <b>${wrong.join(', ')}</b>.` : ''}${blank.length ? 
       else { mark.textContent = `✘ Sai (bạn chọn ${L[pick]})`; mark.className = 'mark verdict bad'; }
       const sol = box.querySelector('.sol');
       const a4 = it.a4 ? '<div class="a4ref">📄 Trên <a href="to_a4.html">tờ A4</a>: ' + it.a4.map(n => A4SEC[n]).join(' · ') + '</div>' : '';
-      const fb = it.f ? `<div class="fbox"><div class="fh">📐 Công thức áp dụng</div>${it.f[0]}<div class="legend"><b>Ký hiệu:</b> ${it.f[1]}</div>${a4}</div>` : '';
+      const a4b = window.a4Block ? window.a4Block(it) : '';
+      const fb = a4b + (it.f ? `<div class="fbox"><div class="fh">${a4b ? '🔎 Áp dòng A4 trên vào câu này' : '📐 Công thức áp dụng'}</div>${it.f[0]}<div class="legend"><b>Ký hiệu:</b> ${it.f[1]}</div>${a4}</div>` : '');
       sol.innerHTML = `<div><span class="lbl">Đáp án: ${L[it.ans]}</span></div>${fb}<div class="fh">✍️ Lời giải từng bước</div>${it.steps}${hintHTML(it, 'Ôn lại')}`;
       sol.classList.add('show');
     });

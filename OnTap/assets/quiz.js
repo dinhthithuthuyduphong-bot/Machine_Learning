@@ -73,9 +73,11 @@
   }
 
   function fbox(item) {
-    if (!item.f) return '';
+    const a4 = window.a4Block ? window.a4Block(item) : '';
+    if (!item.f) return a4 ? a4 + '<div class="fh">✍️ Suy luận từ dòng A4 trên</div>' : '';
     const kh = item.f[1] ? `<div class="legend"><b>Ký hiệu:</b> ${item.f[1]}</div>` : '';
-    return `<div class="fbox"><div class="fh">📐 ${item.f[2] || 'Công thức áp dụng'}</div>${splitDisplay(item.f[0])}${kh}${a4ref(item)}</div><div class="fh">✍️ Lời giải từng bước</div>`;
+    const title = a4 ? '🔎 Áp dòng A4 trên vào câu này' + (item.f[2] ? ' — ' + item.f[2] : '') : '📐 ' + (item.f[2] || 'Công thức áp dụng');
+    return `${a4}<div class="fbox"><div class="fh">${title}</div>${splitDisplay(item.f[0])}${kh}${a4ref(item)}</div><div class="fh">✍️ Lời giải từng bước</div>`;
   }
 
   function mcq(item, box, idx, exam) {

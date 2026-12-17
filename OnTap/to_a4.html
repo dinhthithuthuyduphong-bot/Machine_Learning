@@ -80,20 +80,12 @@
   .sheet th,.sheet td{border:1px solid rgba(154,95,214,.7)}
   .sheet th{font-weight:700;color:var(--ink2)}
 
-  /* ===== Giấy đã dùng (không trắng tinh): hơi ngả màu, sợi giấy, vết gấp, vết tay ===== */
+  /* ===== Giấy: gần như trắng, chỉ có sợi giấy rất mờ (không lộ màu nền khi in) ===== */
   .sheet{-webkit-print-color-adjust:exact;print-color-adjust:exact;
-    background:
-      radial-gradient(ellipse 30mm 22mm at 96% 97%, rgba(120,105,80,.10), transparent 70%),
-      radial-gradient(ellipse 18mm 12mm at 4% 52%, rgba(120,105,80,.06), transparent 70%),
-      linear-gradient(180deg, transparent calc(50% - .5mm), rgba(255,255,255,.5) calc(50% - .15mm), rgba(110,95,70,.13) 50%, transparent calc(50% + .6mm)),
-      linear-gradient(90deg, transparent calc(50% - .4mm), rgba(110,95,70,.07) 50%, rgba(255,255,255,.4) calc(50% + .2mm), transparent calc(50% + .5mm)),
-      radial-gradient(ellipse 75% 70% at 50% 48%, transparent 60%, rgba(170,145,95,.10) 100%),
-      url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27600%27%3E%3Cfilter%20id%3D%27f%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.012%20.05%27%20numOctaves%3D%274%27%20seed%3D%277%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.55%20%200%200%200%200%20.5%20%200%200%200%200%20.38%20%200%200%200%20.5%20-.2%27/%3E%3C/filter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23f%29%27/%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27240%27%20height%3D%27240%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.85%27%20numOctaves%3D%273%27%20stitchTiles%3D%27stitch%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.42%20%200%200%200%200%20.36%20%200%200%200%200%20.25%20%200%200%200%20.55%20-.18%27/%3E%3C/filter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27/%3E%3C/svg%3E"),
-      #faf6ea!important}
-  .sheet:nth-of-type(2){background-position:0 0,0 0,0 0,0 0,0 0,140px 60px,40px 90px,0 0}
-  .sheet:nth-of-type(3){background-position:0 0,0 0,0 0,0 0,0 0,300px 210px,120px 30px,0 0;background-color:#f9f5e8!important}
-  .sheet:nth-of-type(4){background-position:0 0,0 0,0 0,0 0,0 0,80px 380px,200px 170px,0 0}
+    background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27240%27%20height%3D%27240%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.85%27%20numOctaves%3D%273%27%20stitchTiles%3D%27stitch%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.45%20%200%200%200%200%20.42%20%200%200%200%200%20.35%20%200%200%200%20.22%20-.08%27/%3E%3C/filter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27/%3E%3C/svg%3E"),#fefdfa!important}
+  .sheet:nth-of-type(2){background-position:40px 90px}
+  .sheet:nth-of-type(3){background-position:120px 30px}
+  .sheet:nth-of-type(4){background-position:200px 170px}
   .sheet{transform-origin:top left}
   .sheetbox{flex:none}
   .legend-a4{font-size:15px}

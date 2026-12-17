@@ -143,7 +143,7 @@
     if (!it.hint) return '';
     const rs = [].concat(it.hint.r || []);
     const links = rs.map(r => `<a href="index.html#lt-${r}" target="_blank" rel="noopener">${THEORY[r] || r}</a> <span class="who">(${TEACHER[r[0]] || ''})</span>`).join(', ');
-    const a4 = it.a4 ? ` · 📄 <a href="to_a4.html" target="_blank" rel="noopener">Tờ A4</a> ${it.a4.map(n => (A4SEC[n] || '').replace(/ <span.*$/, '')).join(', ')}` : '';
+    const a4 = false ? ` · 📄 <a href="to_a4.html" target="_blank" rel="noopener">Tờ A4</a> ${it.a4.map(n => (A4SEC[n] || '').replace(/ <span.*$/, '')).join(', ')}` : '';
     return `<div class="hint">📖 ${label}: ${links || 'tờ A4'}${it.hint.t ? ` — <i>${it.hint.t}</i>` : ''}${a4}</div>`;
   }
 
@@ -184,10 +184,10 @@ ${wrong.length ? ` Câu sai: <b>${wrong.join(', ')}</b>.` : ''}${blank.length ? 
       else if (pick === it.ans) { mark.textContent = '✔ Đúng'; mark.className = 'mark verdict ok'; }
       else { mark.textContent = `✘ Sai (bạn chọn ${L[pick]})`; mark.className = 'mark verdict bad'; }
       const sol = box.querySelector('.sol');
-      const a4 = it.a4 ? '<div class="a4ref">📄 Trên <a href="to_a4.html">tờ A4</a>: ' + it.a4.map(n => A4SEC[n]).join(' · ') + '</div>' : '';
+      const a4 = false ? '<div class="a4ref">📄 Trên <a href="to_a4.html">tờ A4</a>: ' + it.a4.map(n => A4SEC[n]).join(' · ') + '</div>' : '';
       const a4b = window.a4Block ? window.a4Block(it) : '';
-      const fb = a4b + (it.f ? `<div class="fbox"><div class="fh">${a4b ? '🔎 Áp dòng A4 trên vào câu này' : '📐 Công thức áp dụng'}</div>${it.f[0]}<div class="legend"><b>Ký hiệu:</b> ${it.f[1]}</div>${a4}</div>` : '');
-      sol.innerHTML = `<div><span class="lbl">Đáp án: ${L[it.ans]}</span></div>${fb}<div class="fh">✍️ Lời giải từng bước</div>${it.steps}${hintHTML(it, 'Ôn lại')}`;
+      const fb = a4b || (it.f ? `<div class="fbox"><div class="fh">📐 Công thức áp dụng</div>${it.f[0]}<div class="legend"><b>Ký hiệu:</b> ${it.f[1]}</div></div>` : '');
+      sol.innerHTML = `<div><span class="lbl">Đáp án: ${L[it.ans]}</span></div>${fb}<div class="fh">✍️ Lời giải từng bước${a4b ? ' — chỉ dùng các dòng A4 ở trên' : ''}</div>${it.steps}${hintHTML(it, 'Ôn lại')}`;
       sol.classList.add('show');
     });
     math(root);

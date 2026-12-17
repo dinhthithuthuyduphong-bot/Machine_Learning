@@ -52,7 +52,7 @@
   // Mục trên tờ A4 viết tay (to_a4.html): số cũ 1–27 → mã mục mới + mặt giấy
   const A4SEC = {1:"<b>A3 · B4</b> Chuẩn hóa · Hồi quy tuyến tính <span class=\"muted\">(Tờ 1 mặt trước · Tờ 1 mặt sau)</span>",2:"<b>A4</b> Hồi quy logistic <span class=\"muted\">(Tờ 1 mặt trước)</span>",3:"<b>A2</b> Cây quyết định <span class=\"muted\">(Tờ 1 mặt trước)</span>",4:"<b>A8 · E1</b> SVM <span class=\"muted\">(Tờ 1 mặt sau · Tờ 2 mặt sau)</span>",5:"<b>E5</b> PCA <span class=\"muted\">(Tờ 2 mặt sau)</span>",6:"<b>A5</b> Bias – Variance <span class=\"muted\">(Tờ 1 mặt trước)</span>",7:"<b>A6 · B5</b> Mạng nơ-ron – lan truyền tiến <span class=\"muted\">(Tờ 1 mặt trước · Tờ 1 mặt sau)</span>",8:"<b>A7 · B6</b> Lan truyền ngược <span class=\"muted\">(Tờ 1 mặt sau)</span>",9:"<b>B4 · A7</b> Softmax + cross-entropy <span class=\"muted\">(Tờ 1 mặt sau)</span>",10:"<b>B6</b> Tối ưu <span class=\"muted\">(Tờ 1 mặt sau)</span>",11:"<b>B7</b> CNN <span class=\"muted\">(Tờ 1 mặt sau → Tờ 2 mặt trước)</span>",12:"<b>B4</b> Hồi quy theo xác suất <span class=\"muted\">(Tờ 1 mặt sau)</span>",13:"<b>B1 · D1</b> Chuỗi Markov <span class=\"muted\">(Tờ 2 mặt trước)</span>",14:"<b>B2 · D2</b> HMM <span class=\"muted\">(Tờ 2 mặt trước)</span>",15:"<b>D3 · B2</b> Forward / Backward <span class=\"muted\">(Tờ 2 mặt trước)</span>",16:"<b>D4 · B2</b> Viterbi <span class=\"muted\">(Tờ 2 mặt trước → mặt sau · Tờ 2 mặt trước)</span>",17:"<b>D4</b> Posterior decoding <span class=\"muted\">(Tờ 2 mặt trước → mặt sau)</span>",18:"<b>E2</b> Đánh giá phân loại <span class=\"muted\">(Tờ 2 mặt sau)</span>",19:"<b>Số hay dùng</b> Số kiểm tra nhanh <span class=\"muted\">(Tờ 2 mặt sau)</span>",20:"<b>D5</b> Baum–Welch <span class=\"muted\">(Tờ 2 mặt sau)</span>",21:"<b>D5</b> Hội tụ & bẫy khởi tạo <span class=\"muted\">(Tờ 2 mặt sau)</span>",22:"<b>D6</b> Ổn định số <span class=\"muted\">(Tờ 2 mặt sau)</span>",23:"<b>D7</b> Chọn mô hình · ứng dụng <span class=\"muted\">(Tờ 2 mặt sau)</span>",24:"<b>E3</b> Naive Bayes <span class=\"muted\">(Tờ 2 mặt sau)</span>",25:"<b>E4</b> K-Means <span class=\"muted\">(Tờ 2 mặt sau)</span>",26:"<b>E5</b> KNN <span class=\"muted\">(Tờ 2 mặt sau)</span>",27:"<b>Checklist bẫy</b> Checklist bẫy <span class=\"muted\">(Tờ 2 mặt sau)</span>"};
   function a4ref(item) {
-    if (!item.a4) return '';
+    if (true) return ''; // thay bằng khối a4Block (dòng A4 chính xác)
     return '<div class="a4ref">📄 Trên <a href="to_a4.html">tờ A4</a>: ' + item.a4.map(n => A4SEC[n]).join(' · ') + '</div>';
   }
 
@@ -68,17 +68,18 @@
     if (!item.hint) return '';
     const h = item.hint, rs = [].concat(h.r || []);
     const links = rs.map(r => `<a href="index.html#lt-${r}" target="_blank" rel="noopener">${THEORY[r] || r}</a> <span class="who">(${TEACHER[r[0]] || ''})</span>`).join(', ');
-    const a4 = item.a4 ? ` · 📄 <a href="to_a4.html" target="_blank" rel="noopener">Tờ A4</a> ${item.a4.map(n => (A4SEC[n] || '').replace(/ <span.*$/, '')).join(', ')}` : '';
+    const a4 = false ? ` · 📄 <a href="to_a4.html" target="_blank" rel="noopener">Tờ A4</a> ${item.a4.map(n => (A4SEC[n] || '').replace(/ <span.*$/, '')).join(', ')}` : '';
     return `<div class="hint">📖 ${label || 'Đọc trước'}: ${links || 'tờ A4'}${h.t ? ` — <i>${h.t}</i>` : ''}${a4}</div>`;
   }
 
   function fbox(item) {
     const a4 = window.a4Block ? window.a4Block(item) : '';
-    if (!item.f) return a4 ? a4 + '<div class="fh">✍️ Suy luận từ dòng A4 trên</div>' : '';
+    if (a4) return a4 + '<div class="fh">✍️ Lời giải từng bước — chỉ dùng các dòng A4 ở trên</div>';
+    if (!item.f) return '';
     const kh = item.f[1] ? `<div class="legend"><b>Ký hiệu:</b> ${item.f[1]}</div>` : '';
-    const title = a4 ? '🔎 Áp dòng A4 trên vào câu này' + (item.f[2] ? ' — ' + item.f[2] : '') : '📐 ' + (item.f[2] || 'Công thức áp dụng');
-    return `${a4}<div class="fbox"><div class="fh">${title}</div>${splitDisplay(item.f[0])}${kh}${a4ref(item)}</div><div class="fh">✍️ Lời giải từng bước</div>`;
+    return `<div class="fbox"><div class="fh">📐 ${item.f[2] || 'Công thức áp dụng'}</div>${splitDisplay(item.f[0])}${kh}</div><div class="fh">✍️ Lời giải từng bước</div>`;
   }
+
 
   function mcq(item, box, idx, exam) {
     const name = 'q' + idx;

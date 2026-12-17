@@ -14,12 +14,13 @@
   function charSpan(ch, drift) {
     const c = document.createElement('span');
     c.className = 'hc';
-    const y = drift + rnd() * 0.16;            // lệch dòng (mm)
-    const r = rnd() * 3.2;                     // nghiêng từng chữ (độ)
-    const sc = 1 + rnd() * 0.06;               // to nhỏ
-    const sk = rnd() * 4;                      // độ xiên nét
-    c.style.transform = `translateY(${f(y, 3)}mm) rotate(${f(r, 2)}deg) skewX(${f(sk, 1)}deg) scale(${f(sc, 3)})`;
-    if (rnd() > 0.55) c.style.opacity = f(0.8 + (rnd() + 1) * 0.1, 2);
+    const y = drift + rnd() * 0.22;            // lệch dòng (mm)
+    const x = rnd() * 0.05;                    // khoảng cách chữ không đều
+    const r = rnd() * 4.5;                     // nghiêng từng chữ (độ)
+    const sc = 1 + rnd() * 0.09;               // to nhỏ
+    const sk = rnd() * 6;                      // độ xiên nét
+    c.style.transform = `translate(${f(x, 3)}mm,${f(y, 3)}mm) rotate(${f(r, 2)}deg) skewX(${f(sk, 1)}deg) scale(${f(sc, 3)})`;
+    if (rnd() > 0.45) c.style.opacity = f(0.72 + (rnd() + 1) * 0.14, 2);
     c.textContent = ch;
     return c;
   }
@@ -37,10 +38,16 @@
         if (!p) return;
         if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
         // dòng trôi dần: random walk, kéo về 0 để không trôi quá xa
-        host._drift = host._drift * 0.7 + rnd() * 0.14;
+        host._drift = host._drift * 0.7 + rnd() * 0.2;
+        // lực ấn bút / mực: đi theo chuỗi (lúc đậm lúc nhạt cả cụm từ)
+        if (host._ink === undefined) host._ink = 0;
+        host._ink = Math.max(-1, Math.min(1, host._ink * 0.75 + rnd() * 0.5));
         const w = document.createElement('span');
         w.className = 'hw ' + inks[Math.floor((rnd() + 1) * 2) % 4];
-        w.style.transform = `translateY(${f(host._drift, 3)}mm) rotate(${f(rnd() * 1.6, 2)}deg)`;
+        w.style.transform = `translateY(${f(host._drift, 3)}mm) rotate(${f(rnd() * 2.2, 2)}deg)`;
+        const k = host._ink;
+        w.style.webkitTextStroke = `${f(Math.max(0, 0.12 + k * 0.22), 2)}px currentColor`;
+        w.style.color = `color-mix(in srgb, currentColor ${f(84 + Math.abs(rnd()) * 14, 0)}%, ${k > 0 ? '#000' : '#fff'})`;
         for (const ch of p) w.appendChild(charSpan(ch, 0));
         frag.appendChild(w);
       });
@@ -59,13 +66,38 @@
     });
     // mỗi đoạn: thụt đầu dòng lệch, nghiêng nhẹ (như viết không thước)
     root.querySelectorAll('p,li').forEach(p => {
-      p.style.transform = `translateX(${f(rnd() * 0.35, 3)}mm) rotate(${f(rnd() * 0.35, 3)}deg)`;
+      p.style.transform = `translateX(${f(rnd() * 0.55, 3)}mm) rotate(${f(rnd() * 0.3, 3)}deg)`;
     });
     root.querySelectorAll('h3').forEach(h => {
-      h.style.transform = `translateX(${f(rnd() * 0.6, 3)}mm) rotate(${f(rnd() * 1.2, 2)}deg)`;
+      h.style.transform = `translateX(${f(rnd() * 0.9, 3)}mm) rotate(${f(rnd() * 1.8, 2)}deg)`;
     });
     root.querySelectorAll('.kbox,.tch,table').forEach(k => {
       k.style.transform = `rotate(${f(rnd() * 0.3, 3)}deg)`;
+    });
+    // vòng khoanh: mỗi vòng méo một kiểu, nét đậm nhạt khác nhau
+    const R = () => f(28 + (rnd() + 1) * 24, 0) + '%';
+    root.querySelectorAll('h3, p:not(.k) > b, p:not(.k):not(.t) .katex, .kbox, .tch').forEach(el => {
+      el.style.borderRadius = `${R()} ${R()} ${R()} ${R()} / ${R()} ${R()} ${R()} ${R()}`;
+      if (el.matches('.kbox,.tch')) el.style.borderRadius = `${f(14 + rnd() * 10, 0)}px ${f(9 + rnd() * 6, 0)}px ${f(16 + rnd() * 10, 0)}px ${f(8 + rnd() * 5, 0)}px / ${f(8 + rnd() * 5, 0)}px ${f(16 + rnd() * 10, 0)}px ${f(9 + rnd() * 5, 0)}px ${f(14 + rnd() * 8, 0)}px`;
+      el.style.borderColor = `color-mix(in srgb, currentColor 0%, ${el.matches('.kbox') ? '#9a5fd6' : el.matches('b') ? '#9a5fd6' : '#cf1f2e'} ${f(70 + Math.abs(rnd()) * 30, 0)}%)`;
+    });
+    // từng dòng: dòng viết hơi dốc lên/xuống và lệch khỏi dòng kẻ tưởng tượng
+    const MM = 3.78;
+    root.querySelectorAll('p,li,h3,td,th').forEach(host => {
+      const its = [...host.querySelectorAll(':scope .hw, :scope .katex-html > .base')].filter(e => e.closest('p,li,h3,td,th') === host);
+      if (!its.length) return;
+      const rs = its.map(e => e.getBoundingClientRect());
+      const lh = parseFloat(getComputedStyle(host).fontSize) * 1.1;
+      let line = null, lines = [];
+      its.forEach((e, i) => {
+        const cy = rs[i].top + rs[i].height / 2;
+        if (!line || Math.abs(cy - line.cy) > lh * 0.55 || rs[i].left < line.x - 2) { line = { cy, x: rs[i].left, x0: rs[i].left, items: [] }; lines.push(line); }
+        line.x = rs[i].left; line.items.push([e, rs[i].left - line.x0]);
+      });
+      lines.forEach(L => {
+        const base = rnd() * 0.18 * MM, slope = -0.0015 + rnd() * 0.004;  // đa số hơi dốc lên về bên phải
+        L.items.forEach(([e, dx]) => { e.style.transform = `translateY(${f(base + slope * dx, 2)}px) ` + (e.style.transform || ''); });
+      });
     });
   }
   window.hwWrap = wrap;

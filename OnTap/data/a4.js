@@ -8,7 +8,7 @@ window.A4 = {
 "TA-1": {
 "s": "Ký hiệu chung thầy Trang",
 "f": "Tờ 1 mặt trước",
-"h": "<div class=\"b kbox\"><b>Ký hiệu chung thầy Trang:</b> $m$ = số mẫu · $n$ = số đặc trưng · $(x^{(i)},y^{(i)})$ = mẫu thứ $i$ và nhãn của nó · $x_j$ = đặc trưng thứ $j$, luôn thêm $x_0=1$ · $\\theta$ = vectơ tham số $(\\theta_0..\\theta_n)$ · $h_\\theta(x)$ = giá trị mô hình dự đoán · $J$ = hàm chi phí (trung bình trên $m$ mẫu) · $\\alpha$ = tốc độ học · $\\lambda$ = hệ số regularization · $g$ = hàm sigmoid.<br><b>Thầy Lân B4–B5 gộp vào A3–A7</b> (cùng nội dung, chỉ khác tên): $w\\leftrightarrow\\theta$, $W\\leftrightarrow\\Theta$ (Lân để bias $b$ riêng), $h^{(l)}\\leftrightarrow a^{(l)}$, $\\phi\\leftrightarrow g$, $t_n$ (đích) $\\leftrightarrow y$, $N\\leftrightarrow m$, $\\eta\\leftrightarrow\\alpha$, $\\hat y\\leftrightarrow h$, $\\sigma\\leftrightarrow g$ (sigmoid). $\\Theta,a^{(l)}$ định nghĩa ở A6; $\\phi$ = hàm kích hoạt bất kỳ.</div>"
+"h": "<div class=\"b kbox\"><b>Ký hiệu chung thầy Trang:</b> $m$ = số mẫu · $n$ = số đặc trưng · $(x^{(i)},y^{(i)})$ = mẫu thứ $i$ và nhãn của nó · $x_j$ = đặc trưng thứ $j$, luôn thêm $x_0=1$ · $\\theta$ = vectơ tham số $(\\theta_0..\\theta_n)$ · $h_\\theta(x)$ = giá trị mô hình dự đoán · $J$ = hàm chi phí (trung bình trên $m$ mẫu) · $\\alpha$ = tốc độ học · $\\lambda$ = hệ số regularization · $g$ = hàm sigmoid.<br><b>Đề thầy Lân / đề cương viết khác — quy đổi về ký hiệu trên rồi tra tờ này:</b> $w\\to\\theta$ (bias $b\\to\\theta_0$), $W\\to\\Theta$, $h^{(l)}\\to a^{(l)}$, $\\phi,\\sigma\\to g$, $t_n$ hay $y_n\\to y^{(i)}$, $\\hat y_n\\to h_\\theta(x^{(i)})$, $x_n,x_i\\to x^{(i)}$, $N\\to m$, $\\eta\\to\\alpha$, $L\\to J$ hoặc Cost. Mạng: $\\Theta^{(l)}$, $a^{(l)}$ định nghĩa ở A6.</div>"
 },
 "A1-1": {
 "s": "A1",
@@ -153,22 +153,22 @@ window.A4 = {
 "A3-14": {
 "s": "A3",
 "f": "Tờ 1 mặt trước",
-"h": "<p class=\"k\">Lân B4 · Ký hiệu: $t_n$ = đích của mẫu $n$, $t$ = vectơ đích · $\\hat y=w^Tx$ · $\\epsilon$ = nhiễu · $\\beta=1/\\sigma^2$ = độ chính xác · $N$ = số mẫu, $M$ = số đặc trưng, $X$ cỡ $N\\times M$ (mỗi hàng một mẫu) · $\\mathcal N(0,\\sigma^2)$ = phân phối chuẩn trung bình 0, phương sai $\\sigma^2$ · $T$ = ma trận đích khi có nhiều đầu ra · $B$ = số mẫu mỗi bước · $w^{(t)}$ = trọng số sau vòng lặp thứ $t$ (chỉ số trên là số vòng, không phải đích).</p>"
+"h": "<p class=\"k\">Ký hiệu (góc nhìn xác suất, Lân B4): $\\epsilon$ = nhiễu, $\\mathcal N(0,\\sigma^2)$ = phân phối chuẩn trung bình 0, phương sai $\\sigma^2$ · $\\beta=1/\\sigma^2$ = độ chính xác · $Y$ = ma trận nhãn khi có nhiều đầu ra · $B$ = số mẫu mỗi mini-batch.</p>"
 },
 "A3-15": {
 "s": "A3",
 "f": "Tờ 1 mặt trước",
-"h": "<p><b>Góc nhìn xác suất (Lân)</b>: $t=w^Tx+\\epsilon$, $\\epsilon\\sim\\mathcal N(0,\\sigma^2)$ ⇒ <b>likelihood</b> $p(t\\mid x,w,\\beta)=\\big(\\tfrac\\beta{2\\pi}\\big)^{1/2}\\exp\\!\\big(-\\tfrac\\beta2[t-\\hat y]^2\\big)$ · <b>NLL</b> <i>(âm log-likelihood, làm nhỏ nhất)</i> $L(w,\\beta)=\\beta E_D(w)-\\tfrac N2\\log\\beta+\\tfrac N2\\log2\\pi$, $E_D(w)=\\tfrac12\\sum_n[t_n-w^Tx_n]^2$ ⇒ MLE theo $w$ ⇔ cực tiểu $E_D$ (MSE) ⇒ $w_{ML}=(X^TX)^{-1}X^Tt$ = phương trình chuẩn ở trên; nhiều đích $W=(X^TX)^{-1}X^TT$.</p>"
+"h": "<p><b>Góc nhìn xác suất</b>: $y=\\theta^Tx+\\epsilon$, $\\epsilon\\sim\\mathcal N(0,\\sigma^2)$ ⇒ <b>likelihood</b> $p(y\\mid x,\\theta,\\beta)=\\big(\\tfrac\\beta{2\\pi}\\big)^{1/2}\\exp\\!\\big(-\\tfrac\\beta2[y-h_\\theta(x)]^2\\big)$ · <b>NLL</b> <i>(âm log-likelihood, làm nhỏ nhất)</i> $=\\beta E_D(\\theta)-\\tfrac m2\\log\\beta+\\tfrac m2\\log2\\pi$, $E_D(\\theta)=\\tfrac12\\sum_i\\big(y^{(i)}-\\theta^Tx^{(i)}\\big)^2$ ⇒ MLE theo $\\theta$ ⇔ cực tiểu $E_D$ (sai số bình phương) ⇒ ra đúng <b>phương trình chuẩn</b> $\\theta=(X^TX)^{-1}X^Ty$; nhiều đầu ra $\\Theta=(X^TX)^{-1}X^TY$.</p>"
 },
 "A3-16": {
 "s": "A3",
 "f": "Tờ 1 mặt trước",
-"h": "<p><b>GD mini-batch (Lân)</b>: $\\Delta W_B=\\frac1B\\sum_{n=1}^B\\big(w^{(t-1)T}x_n-t_n\\big)x_n$, $w^{(t)}=w^{(t-1)}-\\eta\\,\\Delta W_B$ · <b>gradient MSE dạng ma trận</b> $L=\\frac1N\\|Xw-t\\|^2$ ⇒ $\\nabla_wL=\\frac2NX^T(Xw-t)$ ($\\nabla_w$ = vectơ đạo hàm theo từng $w_j$).</p>"
+"h": "<p><b>GD mini-batch</b>: $\\theta:=\\theta-\\alpha\\,\\frac1B\\sum_{i\\in\\text{batch}}\\big(h_\\theta(x^{(i)})-y^{(i)}\\big)x^{(i)}$ · <b>gradient dạng ma trận</b>: $J=\\frac1m\\|X\\theta-y\\|^2$ ⇒ $\\nabla_\\theta J=\\frac2mX^T(X\\theta-y)$ ($\\nabla_\\theta$ = vectơ các $\\partial J/\\partial\\theta_j$; với $J$ chia $2m$ thì $\\frac1mX^T(X\\theta-y)$).</p>"
 },
 "A3-17": {
 "s": "A3",
 "f": "Tờ 1 mặt trước",
-"h": "<p><b>Đánh giá</b>: RMSE $=\\sqrt{\\text{MSE}}$ · <span class=\"d\">◇</span> $R^2=1-\\dfrac{SS_{res}}{SS_{tot}}$, $SS_{res}=\\sum(t_i-\\hat y_i)^2$, $SS_{tot}=\\sum(t_i-\\bar t)^2$ ($\\bar t$ = trung bình các đích; tỉ lệ phương sai được giải thích).</p>"
+"h": "<p><b>Đánh giá</b>: RMSE $=\\sqrt{\\frac1m\\sum_i(h_\\theta(x^{(i)})-y^{(i)})^2}$ · <span class=\"d\">◇</span> $R^2=1-\\dfrac{SS_{res}}{SS_{tot}}$, $SS_{res}=\\sum_i(y^{(i)}-h_\\theta(x^{(i)}))^2$, $SS_{tot}=\\sum_i(y^{(i)}-\\bar y)^2$ ($\\bar y$ = trung bình nhãn; tỉ lệ phương sai được giải thích).</p>"
 },
 "A4-1": {
 "s": "A4",
@@ -228,27 +228,27 @@ window.A4 = {
 "A4-12": {
 "s": "A4",
 "f": "Tờ 1 mặt trước",
-"h": "<p><b>Lân B4 viết</b> $\\hat y_n=\\sigma(w^Tx_n)=p(C_1\\mid x_n,w)$ ($\\sigma$ = sigmoid $g$; $C_1$ = lớp 1; $\\hat y_n$ = xác suất dự đoán của mẫu $n$ = $h$); NLL = cross-entropy $L(w)=-\\sum_n[y_n\\ln\\hat y_n+(1-y_n)\\ln(1-\\hat y_n)]$ (= $J$ ở trên, không chia $m$). <b>Chain rule</b>: $\\frac{dL}{d\\hat y}=\\frac{\\hat y-y}{\\hat y(1-\\hat y)}$, $\\frac{d\\hat y}{dz}=\\hat y(1-\\hat y)$, $\\frac{\\partial z}{\\partial w}=x$ ⇒ $\\frac{\\partial L}{\\partial w}=(\\hat y-y)x$, cả tập $\\sum_n(\\hat y_n-y_n)x_n$ (= đạo hàm ở trên). <span class=\"t\">Không có nghiệm dạng đóng ⇒ GD hoặc Newton (Hessian $H=X^TRX$, $R=\\mathrm{diag}(\\hat y_n(1-\\hat y_n))$).</span></p>"
+"h": "<p><b>Đạo hàm theo chain rule</b> (Lân B4): $\\frac{d\\,\\text{Cost}}{dh}=\\frac{h-y}{h(1-h)}$, $\\frac{dh}{dz}=h(1-h)$, $\\frac{\\partial z}{\\partial\\theta_j}=x_j$ ⇒ $\\frac{\\partial\\,\\text{Cost}}{\\partial\\theta_j}=(h-y)x_j$ (= đạo hàm ở trên). <span class=\"t\">Không có nghiệm dạng đóng ⇒ GD hoặc Newton (Hessian $H=X^TRX$, $R=\\mathrm{diag}\\big(h^{(i)}(1-h^{(i)})\\big)$).</span></p>"
 },
 "A4-13": {
 "s": "A4",
 "f": "Tờ 1 mặt trước",
-"h": "<p><b>Softmax (Lân)</b> <i>(xác suất $K$ lớp; $w_k,b_k$ = trọng số và bias của lớp $k$; $z_k=w_k^Tx+b_k$ = logit lớp $k$; $n$ = số mẫu; $\\hat p_{i,k}$ = xác suất mẫu $i$ thuộc lớp $k$; $\\mathbb 1\\{\\cdot\\}$ = 1 nếu điều kiện đúng, 0 nếu sai)</i>: $\\hat p_k=\\dfrac{\\exp(w_k^Tx+b_k)}{\\sum_j\\exp(w_j^Tx+b_j)}$; <b>mất mát CE</b> $L_{CE}=-\\frac1n\\sum_i\\sum_k\\mathbb 1\\{y_i=k\\}\\ln\\hat p_{i,k}$ (một mẫu: $-\\ln\\hat p_{\\text{lớp đúng}}$); $\\frac{\\partial L}{\\partial z_k}=\\hat p_k-y_k$ ($y$ one-hot).</p>"
+"h": "<p><b>Softmax</b> <i>(xác suất $K$ lớp; $\\theta^{(k)}$ = vectơ tham số của lớp $k$; $z_k=\\theta^{(k)T}x$ = logit lớp $k$; $p_k$ = xác suất thuộc lớp $k$; $y_k$ = nhãn one-hot; $\\mathbb 1\\{\\cdot\\}$ = 1 nếu đúng, 0 nếu sai)</i>: $p_k=\\dfrac{e^{z_k}}{\\sum_{j=1}^Ke^{z_j}}$; <b>chi phí CE</b> $J=-\\frac1m\\sum_i\\sum_k\\mathbb 1\\{y^{(i)}=k\\}\\ln p^{(i)}_k$ (một mẫu: $-\\ln p_{\\text{lớp đúng}}$); $\\frac{\\partial\\,\\text{Cost}}{\\partial z_k}=p_k-y_k$.</p>"
 },
 "A4-14": {
 "s": "A4",
 "f": "Tờ 1 mặt trước",
-"h": "<p class=\"k\">Đề cương E2 · Ký hiệu: $w,b$ = trọng số, hệ số tự do ($=\\theta$, $\\theta_0$); $z=w^Tx+b$ = logit, $p=\\sigma(z)$ · $TP$ = dương đoán dương; $FP$ = âm đoán dương; $FN$ = dương đoán âm; $TN$ = âm đoán âm; $\\tau$ = ngưỡng quyết định.</p>"
+"h": "<p class=\"k\">Ký hiệu đánh giá (đề cương E2): $TP$ = dương đoán dương; $FP$ = âm đoán dương; $FN$ = dương đoán âm; $TN$ = âm đoán âm; $\\tau$ = ngưỡng quyết định; $h$ = xác suất dự đoán lớp 1.</p>"
 },
 "A4-15": {
 "s": "A4",
 "f": "Tờ 1 mặt sau",
-"h": "<p><b>Precision</b> <i>(đoán dương thì đúng bao nhiêu)</i> $P=\\dfrac{TP}{TP+FP}$ · <b>Recall</b> <i>(dương thật bắt được bao nhiêu)</i> $R=\\dfrac{TP}{TP+FN}$ · <b>F1</b> <i>(trung bình điều hòa)</i> $=\\dfrac{2PR}{P+R}$ · <b>Accuracy</b> $=\\dfrac{TP+TN}{\\text{tổng}}$ <span class=\"t\">(vô nghĩa khi lớp dương hiếm)</span>. Dự đoán 1 $\\iff p\\ge\\tau$; tăng $\\tau$ ⇒ $R$ giảm, $P$ thường tăng.</p>"
+"h": "<p><b>Precision</b> <i>(đoán dương thì đúng bao nhiêu)</i> $P=\\dfrac{TP}{TP+FP}$ · <b>Recall</b> <i>(dương thật bắt được bao nhiêu)</i> $R=\\dfrac{TP}{TP+FN}$ · <b>F1</b> <i>(trung bình điều hòa)</i> $=\\dfrac{2PR}{P+R}$ · <b>Accuracy</b> $=\\dfrac{TP+TN}{\\text{tổng}}$ <span class=\"t\">(vô nghĩa khi lớp dương hiếm)</span>. Dự đoán 1 $\\iff h\\ge\\tau$ (mặc định $\\tau=0.5$); tăng $\\tau$ ⇒ $R$ giảm, $P$ thường tăng.</p>"
 },
 "A4-16": {
 "s": "A4",
 "f": "Tờ 1 mặt sau",
-"h": "<p><b>CE theo logit</b>: $L=-[y\\ln\\sigma(z)+(1-y)\\ln(1-\\sigma(z))]$ ⇒ $\\frac{\\partial L}{\\partial z}=\\sigma(z)-y$ · <b>MSE theo logit</b>: $L=\\frac12(\\sigma-y)^2$ ⇒ $\\frac{\\partial L}{\\partial z}=(\\sigma-y)\\sigma(1-\\sigma)$ <span class=\"t\">→ 0 khi $|z|$ lớn (dù sai) ⇒ triệt tiêu gradient</span>.</p>"
+"h": "<p><b>Cost theo logit $z$</b>: CE ⇒ $\\frac{\\partial\\,\\text{Cost}}{\\partial z}=g(z)-y$ · nếu dùng MSE $\\frac12(h-y)^2$ ⇒ $\\frac{\\partial}{\\partial z}=(h-y)\\,h(1-h)$ <span class=\"t\">→ 0 khi $|z|$ lớn (dù sai) ⇒ triệt tiêu gradient</span>.</p>"
 },
 "A5-1": {
 "s": "A5",
@@ -278,7 +278,7 @@ window.A4 = {
 "A5-6": {
 "s": "A5",
 "f": "Tờ 1 mặt sau",
-"h": "<p><b>Ridge (Lân)</b> <i>(phạt L2)</i>: $L(w)=\\tfrac12\\sum_n[t_n-w^Tx_n]^2+\\tfrac\\lambda2w^Tw$ ⇒ $w_{ridge}=(\\lambda I+X^TX)^{-1}X^Tt$ ($I$ = ma trận đơn vị; Lân dùng $I$; Trang dùng $L$ để không phạt $\\theta_0$). <b>Lasso</b> (phạt L1) ⇒ nhiều trọng số đúng 0 (nghiệm thưa). <b>Đề cương – L2 dạng weight decay</b>: $J+\\frac\\lambda2\\|w\\|^2$ ⇒ $w\\leftarrow(1-\\eta\\lambda)w-\\eta\\nabla J$ ($\\nabla J$ = gradient của $J$; co trọng số mỗi bước).</p>"
+"h": "<p><b>Ridge</b> (Lân): $\\theta=(\\lambda I+X^TX)^{-1}X^Ty$ ($I$ = ma trận đơn vị ⇒ phạt cả $\\theta_0$; dạng $L$ ở trên không phạt $\\theta_0$). <b>Lasso</b> (phạt $\\lambda\\sum|\\theta_j|$) ⇒ nhiều $\\theta_j$ đúng 0 (nghiệm thưa). Đề cương viết $w\\leftarrow(1-\\eta\\lambda)w-\\eta\\nabla J$ = đúng dạng <b>GD có phạt</b> ở trên (co trọng số mỗi bước).</p>"
 },
 "A5-7": {
 "s": "A5",
@@ -318,17 +318,17 @@ window.A4 = {
 "A6-5": {
 "s": "A6",
 "f": "Tờ 1 mặt sau",
-"h": "<p class=\"t\">Bỏ hàm phi tuyến ⇒ nhiều lớp = một lớp tuyến tính: $W_3(W_2(W_1x+b_1)+b_2)+b_3=Wx+b$, $W=W_3W_2W_1$ ($W_i,b_i$ = ma trận trọng số và bias lớp $i$).</p>"
+"h": "<p class=\"t\">Bỏ hàm phi tuyến ⇒ nhiều lớp = một lớp tuyến tính: $\\Theta^{(2)}(\\Theta^{(1)}x)=(\\Theta^{(2)}\\Theta^{(1)})x$ (bỏ bias cho gọn).</p>"
 },
 "A6-6": {
 "s": "A6",
 "f": "Tờ 1 mặt sau",
-"h": "<p class=\"k\">Lân B5 · Ký hiệu: $h^{(l)}$ = đầu ra lớp $l$, $h^{(0)}=x$; $W^{(l)},b^{(l)}$ = ma trận trọng số, vectơ bias lớp $l$; $z^{(l)}=W^{(l)}h^{(l-1)}+b^{(l)}$; $\\phi$ = hàm kích hoạt, $\\phi'$ = đạo hàm của nó; $Y$ = đầu ra của cả batch; lớp FC có $N$ đầu vào, $M$ đầu ra (khác A3-Lân: ở đó $N$ = số mẫu); $X$ = batch $B\\times N$; $\\mathbf 1$ = vectơ toàn 1.</p>"
+"h": "<p class=\"k\">Ký hiệu dạng batch (Lân B5): $X$ = ma trận $m$ mẫu, mỗi hàng một mẫu có thêm cột 1; $A^{(l)}$ = ma trận kích hoạt lớp $l$ của cả batch (mỗi hàng một mẫu).</p>"
 },
 "A6-7": {
 "s": "A6",
 "f": "Tờ 1 mặt sau",
-"h": "<p><b>Một lớp (Lân)</b>: $h^{(l)}=\\phi\\big(W^{(l)}h^{(l-1)}+b^{(l)}\\big)$; <b>lớp FC</b> $W\\in\\mathbb R^{M\\times N}$, $Y=XW^T+\\mathbf1b^T$ ⇒ <b>số tham số</b> $=M\\times N+M$ (= $(s_l+1)s_{l+1}$ ở trên; 784→128: 100 480; mạng 784–128–10: 101 770).</p>"
+"h": "<p><b>Lan truyền tiến cả batch</b>: $A^{(l+1)}=g\\big([\\mathbf1\\ A^{(l)}]\\,(\\Theta^{(l)})^T\\big)$ ($\\mathbf 1$ = cột toàn 1 cho bias). Số tham số một lớp $s_l\\to s_{l+1}$: $(s_l+1)s_{l+1}$ (784→128: 100 480; mạng 784–128–10: 101 770).</p>"
 },
 "A6-8": {
 "s": "A6",
@@ -338,7 +338,7 @@ window.A4 = {
 "A6-9": {
 "s": "A6",
 "f": "Tờ 1 mặt sau",
-"h": "<table><tr><th>Hàm kích hoạt $\\phi(z)$</th><th>Đạo hàm $\\phi'(z)$</th></tr><tr><td>sigmoid $\\frac1{1+e^{-z}}$</td><td>$\\sigma(1-\\sigma)\\le0.25$ (tại $z=0$)</td></tr><tr><td>tanh</td><td>$1-\\tanh^2\\le1$</td></tr><tr><td>ReLU $\\max(0,z)$</td><td>1 nếu $z\\gt0$; 0 nếu $z\\lt0$</td></tr></table>"
+"h": "<table><tr><th>Hàm kích hoạt $g(z)$</th><th>Đạo hàm $g'(z)$</th></tr><tr><td>sigmoid $\\frac1{1+e^{-z}}$</td><td>$g(1-g)\\le0.25$ (tại $z=0$)</td></tr><tr><td>tanh</td><td>$1-\\tanh^2\\le1$</td></tr><tr><td>ReLU $\\max(0,z)$</td><td>1 nếu $z\\gt0$; 0 nếu $z\\lt0$</td></tr></table>"
 },
 "A7-1": {
 "s": "A7",
@@ -398,17 +398,17 @@ window.A4 = {
 "A7-12": {
 "s": "A7",
 "f": "Tờ 1 mặt sau",
-"h": "<p><b>Lân viết dạng ma trận</b> (cùng công thức trên): $\\dfrac{\\partial L}{\\partial W^{(l)}}=\\delta^{(l)}(h^{(l-1)})^T$, $\\delta^{(l-1)}=(W^{(l)})^T\\delta^{(l)}\\odot\\phi'(z^{(l-1)})$ ($\\delta^{(l)}=\\partial L/\\partial z^{(l)}$).</p>"
+"h": "<p><b>Dạng ma trận</b> (cả lớp một lúc): $\\dfrac{\\partial\\,\\text{Cost}}{\\partial\\Theta^{(l)}}=\\delta^{(l+1)}\\big([1;a^{(l)}]\\big)^T$, $\\delta^{(l)}=(\\Theta^{(l)})^T\\delta^{(l+1)}\\odot g'(z^{(l)})$ (bỏ thành phần bias).</p>"
 },
 "A7-13": {
 "s": "A7",
 "f": "Tờ 1 mặt sau",
-"h": "<p class=\"k\">Softmax + CE ở lớp ra (Lân) · Ký hiệu: $z=Wa+b$ = vectơ logit; $a$ = đầu vào lớp ra; $p_k$ = xác suất lớp $k$; $y$ = one-hot; $c$ = lớp đúng; $K$ = số lớp.</p>"
+"h": "<p class=\"k\">Lớp ra softmax + CE (Lân B5): $z^{(L)}=\\Theta^{(L-1)}[1;a^{(L-1)}]$ = vectơ logit; $p_k$ = xác suất lớp $k$; $y$ = one-hot; $c$ = lớp đúng; $K$ = số lớp; viết gọn $a=a^{(L-1)}$, $\\Theta=\\Theta^{(L-1)}$.</p>"
 },
 "A7-14": {
 "s": "A7",
 "f": "Tờ 1 mặt sau",
-"h": "<p><b>Mất mát</b>: $L=-\\sum_ky_k\\ln p_k=-\\ln p_c$ · <b>gradient</b>: $\\dfrac{\\partial L}{\\partial z_k}=p_k-y_k$, $\\dfrac{\\partial L}{\\partial W_{kj}}=(p_k-y_k)a_j$, $\\dfrac{\\partial L}{\\partial b_k}=p_k-y_k$, <b>về lớp trước</b> $\\dfrac{\\partial L}{\\partial a_j}=\\sum_kW_{kj}(p_k-y_k)$ tức $\\dfrac{\\partial L}{\\partial a}=W^T(p-y)$ — cộng qua <b>mọi</b> $z_k$. Ổn định số: trừ $\\max z$ trước khi lấy $e^z$.</p>"
+"h": "<p><b>Cost</b> $=-\\sum_ky_k\\ln p_k=-\\ln p_c$ · <b>gradient</b>: $\\dfrac{\\partial\\,\\text{Cost}}{\\partial z_k}=p_k-y_k$, $\\dfrac{\\partial\\,\\text{Cost}}{\\partial\\Theta_{kj}}=(p_k-y_k)a_j$ ($j=0$: bias, $a_0=1$), <b>về lớp trước</b> $\\dfrac{\\partial\\,\\text{Cost}}{\\partial a_j}=\\sum_k\\Theta_{kj}(p_k-y_k)$ tức $\\Theta^T(p-y)$ bỏ hàng bias — cộng qua <b>mọi</b> $z_k$. Ổn định số: trừ $\\max z$ trước khi lấy $e^z$.</p>"
 },
 "A8-1": {
 "s": "A8",
@@ -453,12 +453,12 @@ window.A4 = {
 "A8-9": {
 "s": "A8",
 "f": "Tờ 1 mặt sau",
-"h": "<p class=\"k\">Đề cương E1 · Ký hiệu: $x_i,y_i$ = mẫu thứ $i$ ($=x^{(i)},y^{(i)}$), $y_i\\in\\{-1,+1\\}$; $\\xi_i$ = biến nới lỏng (mức vi phạm lề của điểm $i$); $C$ = hệ số phạt; $\\gamma$ = tham số kernel RBF; $K$ = ma trận Gram $m\\times m$.</p>"
+"h": "<p class=\"k\">Ký hiệu (đề cương E1): $\\xi^{(i)}$ = biến nới lỏng (mức vi phạm lề của mẫu $i$); $C$ = hệ số phạt; $\\gamma$ = tham số kernel RBF; $K$ = ma trận Gram $m\\times m$; dùng dạng hình học $w,b$, $y^{(i)}\\in\\{-1,+1\\}$ như trên.</p>"
 },
 "A8-10": {
 "s": "A8",
 "f": "Tờ 1 mặt sau",
-"h": "<p><b>Lề cứng</b>: $\\min\\frac12\\|w\\|^2$ với ràng buộc $y_i(w^Tx_i+b)\\ge1$ · <b>Lề mềm</b>: $\\min\\frac12\\|w\\|^2+C\\sum_i\\xi_i$ với $y_i(w^Tx_i+b)\\ge1-\\xi_i$, $\\xi_i\\ge0$. $\\xi_i=0$: ngoài/trên lề · $0\\lt\\xi_i\\le1$: trong lề, đúng phía · $\\xi_i\\gt1$: sai phía. $C\\to0$ ⇒ gần như không phạt ⇒ lề rất rộng.</p>"
+"h": "<p><b>Lề cứng</b>: $\\min\\frac12\\|w\\|^2$ với ràng buộc $y^{(i)}(w^Tx^{(i)}+b)\\ge1$ · <b>Lề mềm</b>: $\\min\\frac12\\|w\\|^2+C\\sum_i\\xi^{(i)}$ với $y^{(i)}(w^Tx^{(i)}+b)\\ge1-\\xi^{(i)}$, $\\xi^{(i)}\\ge0$. $\\xi^{(i)}=0$: ngoài/trên lề · $0\\lt\\xi^{(i)}\\le1$: trong lề, đúng phía · $\\xi^{(i)}\\gt1$: sai phía. $C\\to0$ ⇒ gần như không phạt ⇒ lề rất rộng.</p>"
 },
 "A8-11": {
 "s": "A8",
@@ -468,7 +468,7 @@ window.A4 = {
 "A8-12": {
 "s": "A8",
 "f": "Tờ 1 mặt sau",
-"h": "<p><b>Kernel RBF</b>: $K(x,z)=\\exp(-\\gamma\\|x-z\\|^2)$, $\\gamma=\\frac1{2\\sigma^2}$; <b>Gram</b> $K_{ij}=K(x_i,x_j)$: $0\\lt K_{ij}\\le1$, $K_{ii}=1$, đối xứng, nửa xác định dương (Mercer). $\\gamma\\to\\infty$ ⇒ $K\\to I$ (quá khớp); $\\gamma\\to0$ ⇒ toàn 1. Dữ liệu 1 chiều “− + −” ⇒ ánh xạ sang không gian đặc trưng mới $\\phi(x)=(x,x^2)$, $f=w^T\\phi(x)+b$.</p>"
+"h": "<p><b>Kernel RBF</b>: $K(x,l)=\\exp(-\\gamma\\|x-l\\|^2)$ (= kernel Gauss $f_i$ ở trên), $\\gamma=\\frac1{2\\sigma^2}$; <b>Gram</b> $K_{ij}=K(x^{(i)},x^{(j)})$: $0\\lt K_{ij}\\le1$, $K_{ii}=1$, đối xứng, nửa xác định dương (Mercer). $\\gamma\\to\\infty$ ⇒ $K\\to I$ (quá khớp); $\\gamma\\to0$ ⇒ toàn 1. Dữ liệu 1 chiều “− + −” ⇒ ánh xạ sang không gian đặc trưng mới $\\phi(x)=(x,x^2)$, $f=w^T\\phi(x)+b$.</p>"
 },
 "TB-1": {
 "s": "Ký hiệu thầy Lân",
@@ -828,12 +828,12 @@ window.A4 = {
 "D7-5": {
 "s": "D7",
 "f": "Tờ 2 mặt sau",
-"h": "<p class=\"k\">Gán nhãn từ loại (Lân B3) · Ký hiệu: $w_i$ = từ thứ $i$ (quan sát); $t_i$ = nhãn từ loại (trạng thái ẩn); $C(\\cdot)$ = số lần đếm trong kho ngữ liệu; $t_0$ = nhãn bắt đầu câu.</p>"
+"h": "<p class=\"k\">Gán nhãn từ loại (Lân B3) = HMM: quan sát $o_t$ = từ thứ $t$; trạng thái $q_t$ = nhãn từ loại; $C(\\cdot)$ = số lần đếm trong kho ngữ liệu; $q_0$ = nhãn bắt đầu câu.</p>"
 },
 "D7-6": {
 "s": "D7",
 "f": "Tờ 2 mặt sau",
-"h": "<p><b>Chuỗi nhãn tốt nhất</b>: $\\hat t_{1..n}=\\arg\\max_{t_{1..n}}\\prod_iP(t_i\\mid t_{i-1})P(w_i\\mid t_i)$ · <b>xác suất chuyển</b> $P(t_i\\mid t_{i-1})=\\dfrac{C(t_{i-1},t_i)}{C(t_{i-1})}$ (= $a_{ij}$) · <b>xác suất sinh từ</b> $P(w\\mid t)=\\dfrac{C(w,t)}{C(t)}$ (= $b_j(k)$) · <b>Viterbi</b>: $\\delta_1(t)=P(t\\mid\\text{start})P(w_1\\mid t)$, $\\delta_2(t)=\\max_{t'}[\\delta_1(t')P(t\\mid t')]\\,P(w_2\\mid t)$ ($t'$ = nhãn của từ trước; $\\delta$ như D4).</p>"
+"h": "<p><b>Chuỗi nhãn tốt nhất</b> = Viterbi (D4): $Q^*=\\arg\\max_Q\\prod_ta_{q_{t-1}q_t}\\,b_{q_t}(o_t)$ · <b>ước lượng bằng đếm</b> $a_{ij}=\\dfrac{C(i\\to j)}{C(i)}$, $b_j(v_k)=\\dfrac{C(\\text{từ }v_k\\text{ mang nhãn }j)}{C(j)}$ · $\\delta_1(j)=a_{q_0j}b_j(o_1)$, $\\delta_2(j)=\\max_i[\\delta_1(i)a_{ij}]\\,b_j(o_2)$.</p>"
 },
 "D7-7": {
 "s": "D7",

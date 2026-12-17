@@ -22,13 +22,18 @@
     const u = window.A4[id];
     let h = u.h;
     if (/^<li/.test(h)) h = '<ul>' + h + '</ul>';
-    return `<div class="a4row${sym ? ' a4sym' : ''}"><div class="a4where">${sym ? '🔤 Ký hiệu' : '📍'} <a href="to_a4.html#a4-${id}" target="_blank" rel="noopener">${u.f} · mục ${u.s}</a> <span class="a4id">[${id}]</span></div><div class="a4line">${h}</div></div>`;
+    return `<div class="a4row${sym ? ' a4sym' : ''}"><div class="a4where">${sym ? (id === 'TA-1' || id === 'TD-1' ? '🔁 Quy đổi ký hiệu đề → tờ A4' : '🔤 Ký hiệu') : '📍'} <a href="to_a4.html#a4-${id}" target="_blank" rel="noopener">${u.f} · mục ${u.s}</a> <span class="a4id">[${id}]</span></div><div class="a4line">${h}</div></div>`;
   }
   window.a4Block = function (item) {
     const ids = window.a4Ids(item);
     if (!ids.length) return '';
     const syms = [];
+    // Đề viết theo ký hiệu thầy Lân / đề cương → thêm dòng quy đổi (cũng chép từ tờ A4)
+    const txt = [item.q, ...(item.opts || []), item.exp, item.sol, item.steps].join(' ');
+    const secs = ids.map(id => id.split('-')[0]);
+    if (secs.some(s => /^A[3-7]$/.test(s)) && /\\eta|t_n|t_i|\\hat y|w\^T|w_\{?[0-9kj]|\\sigma\(|\\sigma'|h\^\{\(l|W\^\{|W_\{|\bW\b|\\phi/.test(txt)) syms.push('TA-1');
+    if (secs.some(s => /^D\d$/.test(s)) && /P_\{\w+\}|P\^\{\(|O_t|O_\{|\\phi_|X_n|s_i|s_j|p\(n\)|p\(0\)|\\bar\s*\\?[pa]/.test(txt)) syms.push('TD-1');
     ids.forEach(id => { const s = symFor(id); if (s && s !== id && !ids.includes(s) && !syms.includes(s)) syms.push(s); });
-    return `<div class="a4box"><div class="fh">📄 Dò trên tờ A4 — công thức dùng để giải (chép y nguyên từ tờ)</div>${ids.map(id => row(id, false)).join('')}${syms.map(id => row(id, true)).join('')}</div>`;
+    return `<div class="a4box"><div class="fh">📄 Dò trên tờ A4 — công thức dùng để giải (chép y nguyên từ tờ)</div>${ids.map(id => row(id, false)).join('')}${syms.filter(id => !ids.includes(id)).map(id => row(id, true)).join('')}</div>`;
   };
 })();

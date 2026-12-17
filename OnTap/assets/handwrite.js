@@ -32,7 +32,13 @@
     const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach(t => {
       const host = t.parentNode.closest('p,li,h3,td,th,div') || root;
-      if (host._drift === undefined) host._drift = 0;
+      if (host._drift === undefined) {
+        host._drift = 0;
+        // gieo ngẫu nhiên theo nội dung đoạn => kết quả không phụ thuộc thứ tự xử lý (bước xếp trang và trang thật giống nhau)
+        let h = 2166136261; const str = (host.id || '') + host.textContent;
+        for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 16777619);
+        seed = (h >>> 1) || 1;
+      }
       const parts = t.nodeValue.split(/(\s+)/), frag = document.createDocumentFragment();
       parts.forEach(p => {
         if (!p) return;
@@ -41,13 +47,21 @@
         host._drift = host._drift * 0.7 + rnd() * 0.2;
         // lực ấn bút / mực: đi theo chuỗi (lúc đậm lúc nhạt cả cụm từ)
         if (host._ink === undefined) host._ink = 0;
-        host._ink = Math.max(-1, Math.min(1, host._ink * 0.75 + rnd() * 0.5));
+        host._ink = Math.max(-1, Math.min(1, host._ink * 0.8 + rnd() * 0.6));
+        // thỉnh thoảng viết sai rồi gạch đi (chỉ là vài chữ cái đầu của chính từ đó), hoặc chèn chữ nhỏ ‸
+        const roll = rnd();
+        if (!host.closest('h3,.tch,table') && p.length >= 4 && /^[\p{L}]+$/u.test(p) && roll > 0.993) {
+          const x = document.createElement('span'); x.className = 'hw hx';
+          x.textContent = p.slice(0, 2 + (rnd() > 0 ? 1 : 0)); frag.appendChild(x);
+          frag.appendChild(document.createTextNode(' '));
+        }
         const w = document.createElement('span');
+        if (!host.closest('h3,.tch,table') && p.length <= 5 && /^[\p{L}]+$/u.test(p) && roll < -0.985) w.classList.add('hins');
         w.className = 'hw ' + inks[Math.floor((rnd() + 1) * 2) % 4];
         w.style.transform = `translateY(${f(host._drift, 3)}mm) rotate(${f(rnd() * 2.2, 2)}deg)`;
         const k = host._ink;
-        w.style.webkitTextStroke = `${f(Math.max(0, 0.12 + k * 0.22), 2)}px currentColor`;
-        w.style.color = `color-mix(in srgb, currentColor ${f(84 + Math.abs(rnd()) * 14, 0)}%, ${k > 0 ? '#000' : '#fff'})`;
+        w.style.webkitTextStroke = `${f(Math.max(0, 0.14 + k * 0.3), 2)}px currentColor`;
+        w.style.color = `color-mix(in srgb, currentColor ${f(78 + Math.abs(rnd()) * 20, 0)}%, ${k > 0 ? '#000' : '#fff'})`;
         for (const ch of p) w.appendChild(charSpan(ch, 0));
         frag.appendChild(w);
       });
@@ -63,6 +77,12 @@
       } else {
         m.style.transform = `translateY(${f(rnd() * 0.1, 3)}mm) rotate(${f(rnd() * 3, 1)}deg) scale(${f(1 + rnd() * 0.05, 3)})`;
       }
+    });
+    // gạch phân số không thẳng, chỉ số lệch nhiều hơn
+    root.querySelectorAll('.katex .frac-line').forEach(l => { l.style.transform = `rotate(${f(rnd() * 1.8, 2)}deg) scaleX(${f(1 + rnd() * 0.08, 3)})`; });
+    root.querySelectorAll('.katex .msupsub .vlist > span > .sizing, .katex .msupsub .vlist > span > .mord').forEach(m => {
+      m.style.display = 'inline-block';
+      m.style.transform = `translate(${f(rnd() * 0.08, 3)}mm,${f(rnd() * 0.12, 3)}mm) rotate(${f(rnd() * 5, 1)}deg)`;
     });
     // mỗi đoạn: thụt đầu dòng lệch, nghiêng nhẹ (như viết không thước)
     root.querySelectorAll('p,li').forEach(p => {
@@ -95,18 +115,37 @@
         line.x = rs[i].left; line.items.push([e, rs[i].left - line.x0]);
       });
       lines.forEach(L => {
-        const base = rnd() * 0.18 * MM, slope = -0.0015 + rnd() * 0.004;  // đa số hơi dốc lên về bên phải
-        L.items.forEach(([e, dx]) => { e.style.transform = `translateY(${f(base + slope * dx, 2)}px) ` + (e.style.transform || ''); });
+        const base = rnd() * 0.22 * MM, slope = -0.002 + rnd() * 0.005;  // đa số hơi dốc lên về bên phải
+        // lề trái mỗi dòng lệch riêng + lề cả cột trôi dần theo chiều dọc
+        const col = host.closest('.cols'), cr = col ? col.getBoundingClientRect() : { top: 0 };
+        const yy = (L.cy - cr.top) / MM;  // mm từ đỉnh cột
+        const xs = (rnd() * 0.45 + Math.sin(yy / 23 + (col ? col._ph || (col._ph = rnd() * 6) : 0)) * 0.55) * MM;
+        L.items.forEach(([e, dx]) => { e.style.transform = `translate(${f(xs, 2)}px,${f(base + slope * dx, 2)}px) ` + (e.style.transform || ''); });
       });
     });
   }
   window.hwWrap = wrap;
+  // mực bút bi: nét run nhẹ, lem và dính nét; nhiễu thay đổi theo vị trí => cùng một chữ ở hai chỗ có hình khác nhau
+  function inkFilter() {
+    if (document.getElementById('hwInk')) return;
+    const d = document.createElement('div');
+    d.innerHTML = `<svg width="0" height="0" style="position:absolute"><defs>
+      <filter id="hwInk" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="5" result="t"/>
+        <feDisplacementMap in="SourceGraphic" in2="t" scale="0.75" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="11" result="t2"/>
+        <feDisplacementMap in="d" in2="t2" scale="1.1" xChannelSelector="G" yChannelSelector="B" result="d2"/>
+        <feGaussianBlur in="d2" stdDeviation="0.16" result="b"/>
+        <feComponentTransfer in="b"><feFuncA type="table" tableValues="0 0.75 1 1"/></feComponentTransfer>
+      </filter></defs></svg>`;
+    document.body.appendChild(d.firstElementChild);
+  }
   function go() {
     if (window.HW_NOAUTO) return;
     const sh = document.querySelectorAll('.sheet');
     if (!sh.length) return;
     if (!document.querySelector('.sheet .katex')) return setTimeout(go, 150);
-    seed = 20261217; sh.forEach(wrap);
+    seed = 20261217; inkFilter(); sh.forEach(wrap);
     document.documentElement.classList.add('hw-done');
   }
   window.addEventListener('load', () => setTimeout(go, 50));

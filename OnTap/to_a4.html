@@ -54,6 +54,11 @@
   .sheet .katex .mfrac .frac-line{border-bottom-width:.06em!important}
   .sheet .hw{display:inline-block;white-space:pre}
   .sheet .hc{display:inline-block}
+  .hw-done .sheet .cols{filter:url(#hwInk)}
+  @media print{.hw-done .sheet .cols{filter:none}} /* in từ trình duyệt: bộ lọc bị rasterize mờ => tắt; bản quét 300 dpi giữ nét mực */
+  .sheet .hx{text-decoration:line-through;text-decoration-thickness:.09em;text-decoration-color:currentColor;opacity:.8}
+  .sheet .hins{position:relative;top:-.42em;font-size:.78em}
+  .sheet .hins::after{content:"‸";position:absolute;left:30%;top:.62em;font-size:1.1em;line-height:1;opacity:.85}
   .sheet .katex :is(.mord,.mbin,.mrel,.mpunct,.mopen,.mclose):not(:has(*)):not(.delimsizing){display:inline-block}
   .sheet .b,.sheet p,.sheet li{text-align:left!important}
   .sheet .hw-i1{opacity:.86}.sheet .hw-i2{opacity:.95}.sheet .hw-i3{opacity:.91}

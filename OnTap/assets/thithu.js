@@ -5,6 +5,8 @@
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const L = 'ABCD';
   let ex = null, st = null, tick = null;
+  // Mục trên tờ A4 viết tay (to_a4.html): số cũ 1–27 → mã mục mới + mặt giấy
+  const A4SEC = {1:"<b>A3 · B4</b> Chuẩn hóa · Hồi quy tuyến tính <span class=\"muted\">(Tờ 1 mặt trước · Tờ 1 mặt sau)</span>",2:"<b>A4</b> Hồi quy logistic <span class=\"muted\">(Tờ 1 mặt trước)</span>",3:"<b>A2</b> Cây quyết định <span class=\"muted\">(Tờ 1 mặt trước)</span>",4:"<b>A8 · E1</b> SVM <span class=\"muted\">(Tờ 1 mặt sau · Tờ 2 mặt sau)</span>",5:"<b>E5</b> PCA <span class=\"muted\">(Tờ 2 mặt sau)</span>",6:"<b>A5</b> Bias – Variance <span class=\"muted\">(Tờ 1 mặt trước)</span>",7:"<b>A6 · B5</b> Mạng nơ-ron – lan truyền tiến <span class=\"muted\">(Tờ 1 mặt trước · Tờ 1 mặt sau)</span>",8:"<b>A7 · B6</b> Lan truyền ngược <span class=\"muted\">(Tờ 1 mặt trước/sau · Tờ 1 mặt sau)</span>",9:"<b>B4 · A7</b> Softmax + cross-entropy <span class=\"muted\">(Tờ 1 mặt sau · Tờ 1 mặt trước/sau)</span>",10:"<b>B6</b> Tối ưu <span class=\"muted\">(Tờ 1 mặt sau)</span>",11:"<b>B7</b> CNN <span class=\"muted\">(Tờ 1 mặt sau)</span>",12:"<b>B4</b> Hồi quy theo xác suất <span class=\"muted\">(Tờ 1 mặt sau)</span>",13:"<b>B1 · D1</b> Chuỗi Markov <span class=\"muted\">(Tờ 2 mặt trước)</span>",14:"<b>B2 · D2</b> HMM <span class=\"muted\">(Tờ 2 mặt trước)</span>",15:"<b>D3 · B2</b> Forward / Backward <span class=\"muted\">(Tờ 2 mặt trước)</span>",16:"<b>D4 · B2</b> Viterbi <span class=\"muted\">(Tờ 2 mặt trước)</span>",17:"<b>D4</b> Posterior decoding <span class=\"muted\">(Tờ 2 mặt trước)</span>",18:"<b>E2</b> Đánh giá phân loại <span class=\"muted\">(Tờ 2 mặt sau)</span>",19:"<b>Số hay dùng</b> Số kiểm tra nhanh <span class=\"muted\">(Tờ 2 mặt sau)</span>",20:"<b>D5</b> Baum–Welch <span class=\"muted\">(Tờ 2 mặt trước/sau)</span>",21:"<b>D5</b> Hội tụ & bẫy khởi tạo <span class=\"muted\">(Tờ 2 mặt trước/sau)</span>",22:"<b>D6</b> Ổn định số <span class=\"muted\">(Tờ 2 mặt sau)</span>",23:"<b>D7</b> Chọn mô hình · ứng dụng <span class=\"muted\">(Tờ 2 mặt sau)</span>",24:"<b>E3</b> Naive Bayes <span class=\"muted\">(Tờ 2 mặt sau)</span>",25:"<b>E4</b> K-Means <span class=\"muted\">(Tờ 2 mặt sau)</span>",26:"<b>E5</b> KNN <span class=\"muted\">(Tờ 2 mặt sau)</span>",27:"<b>Checklist bẫy</b> Checklist bẫy <span class=\"muted\">(Tờ 2 mặt sau)</span>"};
 
   const store = {
     get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
@@ -141,7 +143,7 @@
     if (!it.hint) return '';
     const rs = [].concat(it.hint.r || []);
     const links = rs.map(r => `<a href="index.html#lt-${r}" target="_blank" rel="noopener">${THEORY[r] || r}</a> <span class="who">(${TEACHER[r[0]] || ''})</span>`).join(', ');
-    const a4 = it.a4 ? ` · 📄 <a href="to_a4.html" target="_blank" rel="noopener">Tờ A4</a> ${it.a4.map(n => 'mục ' + n).join(', ')}` : '';
+    const a4 = it.a4 ? ` · 📄 <a href="to_a4.html" target="_blank" rel="noopener">Tờ A4</a> ${it.a4.map(n => (A4SEC[n] || '').replace(/ <span.*$/, '')).join(', ')}` : '';
     return `<div class="hint">📖 ${label}: ${links || 'tờ A4'}${it.hint.t ? ` — <i>${it.hint.t}</i>` : ''}${a4}</div>`;
   }
 
@@ -182,9 +184,7 @@ ${wrong.length ? ` Câu sai: <b>${wrong.join(', ')}</b>.` : ''}${blank.length ? 
       else if (pick === it.ans) { mark.textContent = '✔ Đúng'; mark.className = 'mark verdict ok'; }
       else { mark.textContent = `✘ Sai (bạn chọn ${L[pick]})`; mark.className = 'mark verdict bad'; }
       const sol = box.querySelector('.sol');
-      const A4SEC = {1:'Chuẩn hóa · Hồi quy tuyến tính',2:'Hồi quy Logistic',3:'Cây quyết định',4:'SVM',5:'PCA',6:'Bias – Variance',7:'Mạng nơ-ron – lan truyền tiến',8:'Lan truyền ngược',9:'Softmax + cross-entropy',10:'Tối ưu',11:'CNN',12:'Hồi quy theo xác suất',13:'Chuỗi Markov',14:'HMM',15:'Forward / Backward',16:'Viterbi',17:'Posterior decoding',18:'Đánh giá phân loại',19:'Số kiểm tra nhanh',20:'Baum–Welch',21:'Hội tụ & bẫy khởi tạo',22:'Ổn định số',23:'Chọn mô hình · ứng dụng',24:'Naive Bayes',25:'K-Means',26:'KNN',27:'Checklist bẫy'};
-      const side = n => n <= 5 ? 'Tờ 1 mặt trước' : n <= 12 ? 'Tờ 1 mặt sau' : n <= 19 ? 'Tờ 2 mặt trước' : 'Tờ 2 mặt sau';
-      const a4 = it.a4 ? '<div class="a4ref">📄 Trên <a href="to_a4.html">tờ A4</a>: ' + it.a4.map(n => `<b>mục ${n}</b> ${A4SEC[n]} <span class="muted">(${side(n)})</span>`).join(' · ') + '</div>' : '';
+      const a4 = it.a4 ? '<div class="a4ref">📄 Trên <a href="to_a4.html">tờ A4</a>: ' + it.a4.map(n => A4SEC[n]).join(' · ') + '</div>' : '';
       const fb = it.f ? `<div class="fbox"><div class="fh">📐 Công thức áp dụng</div>${it.f[0]}<div class="legend"><b>Ký hiệu:</b> ${it.f[1]}</div>${a4}</div>` : '';
       sol.innerHTML = `<div><span class="lbl">Đáp án: ${L[it.ans]}</span></div>${fb}<div class="fh">✍️ Lời giải từng bước</div>${it.steps}${hintHTML(it, 'Ôn lại')}`;
       sol.classList.add('show');

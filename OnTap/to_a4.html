@@ -17,7 +17,7 @@
   .sheets{display:flex;flex-direction:column;align-items:center;gap:22px;margin:18px 0 40px}
   .sheet{width:210mm;height:297mm;background:var(--paper);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.18);
     padding:6mm 5mm 5mm 6mm;box-sizing:border-box;position:relative;overflow:hidden;
-    font-family:'Patrick Hand','Segoe Print','Comic Sans MS',cursive;font-size:3.3mm;line-height:1.12}
+    font-family:'Patrick Hand','Segoe Print','Comic Sans MS',cursive;font-size:3.2mm;line-height:1.12}
   .sheet .lab{position:absolute;top:1.5mm;right:8mm;font-size:3.4mm;color:#8a94a6}
   .cols{height:100%;column-count:2;column-gap:4mm;column-rule:1px dashed var(--rule);column-fill:auto}
   .sheet h3{font-size:1.12em;color:var(--ink2);margin:.3em 0 .08em;line-height:1.12;break-after:avoid;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
@@ -71,7 +71,7 @@
 <main class="wrap">
   <div class="hero no-print">
     <h1>2 tờ A4 viết tay – bản mẫu để chép <span class="tag exam">4 mặt</span></h1>
-    <p class="legend-a4">Mỗi trang dưới đây đúng khổ A4 (210×297 mm), chữ cỡ ~3.3 mm như viết tay thật; mỗi công thức có ghi “tính gì” và dòng KH: giải thích ký hiệu. Chép theo thứ tự, <b>chia theo từng thầy, tên mục giống trang Lý thuyết</b>: <b>Tờ 1 trước</b> = Thầy Trang A1–A6 · <b>Tờ 1 sau</b> = Trang A7–A8 + Thầy Lân B4–B6 · <b>Tờ 2 trước</b> = Lân B7, B1–B3 + Thầy Khương D1–D4 · <b>Tờ 2 sau</b> = Khương D5–D7 + Đề cương E1–E5 + PCA + số & checklist. Ký hiệu đã đối chiếu với slide của từng thầy (mỗi thầy có ô “KH” riêng). Màu: <span style="color:#1f3a93">xanh</span> = kiến thức, <span style="color:#b42318">đỏ</span> = tiêu đề / bẫy hay gặp, <span style="color:#0f6b3a">xanh lá</span> = mẹo làm nhanh, <span style="color:#8a4b08">nâu (KH:)</span> = giải thích ký hiệu, <span style="color:#7a5af8">◇</span> = không có trong slide của repo (lấy theo đề cương HK252 / đề thi thử).
+    <p class="legend-a4">Mỗi trang dưới đây đúng khổ A4 (210×297 mm), chữ cỡ ~3.2 mm như viết tay thật; mỗi công thức có ghi “tính gì” và dòng KH: giải thích ký hiệu. Chép theo thứ tự, <b>chia theo từng thầy, tên mục giống trang Lý thuyết</b>: <b>Tờ 1 trước</b> = Thầy Trang A1–A6 · <b>Tờ 1 sau</b> = Trang A7–A8 + Thầy Lân B4–B7 · <b>Tờ 2 trước</b> = Lân B1–B3 + Thầy Khương D1–D4 · <b>Tờ 2 sau</b> = Khương D5–D7 + Đề cương E1–E5 + PCA + số & checklist. Ký hiệu đã đối chiếu với slide của từng thầy (mỗi thầy có ô “KH” riêng). Màu: <span style="color:#1f3a93">xanh</span> = kiến thức, <span style="color:#b42318">đỏ</span> = tiêu đề / bẫy hay gặp, <span style="color:#0f6b3a">xanh lá</span> = mẹo làm nhanh, <span style="color:#8a4b08">nâu (KH:)</span> = giải thích ký hiệu, <span style="color:#7a5af8">◇</span> = không có trong slide của repo (lấy theo đề cương HK252 / đề thi thử).
     Muốn in: Ctrl+P → khổ A4, lề "Không".</p>
   </div>
 
@@ -170,24 +170,25 @@
 <p>$\sigma^2$ lớn ⇒ mượt, bias↑ variance↓; nhỏ ⇒ ngược lại. Chuẩn hóa đặc trưng trước kernel Gauss. Tách tuyến tính: 1D = 1 ngưỡng, 2D = đường thẳng, nD = siêu phẳng. <span class="g">$n\gg m$ ⇒ logistic/SVM tuyến tính; $n$ nhỏ, $m$ vừa ⇒ Gauss; $m$ rất lớn ⇒ thêm đặc trưng + tuyến tính.</span></p>
 <p class="t">⚑ Kernel: nhãn 1 khi $\theta^Tf\ge\mathbf 0$ (ngưỡng 0, KHÔNG phải 0.5). Nhân đôi $C$ ≈ chia đôi $\lambda$ (ít regularization). $\text{cost}_1(0.5)=0.5$: đúng phía nhưng trong lề vẫn phạt. Ngưỡng slide: $n\ge m$ (vd $n$=10 000, $m$=10–1000) ⇒ tuyến tính; $n$=1–1000, $m$=10–10 000 ⇒ Gauss (vd $n$=50, $m$=5000); $m$=50 000+ ⇒ thêm đặc trưng + tuyến tính.</p></div>
 <div class="tch">THẦY LÂN (B1–B7)</div>
-<div class="b kbox"><b>KH Lân:</b> $w$ trọng số, $b$ bias · $\sigma$ sigmoid · $\eta$ tốc độ học · $\mathcal L$ mất mát · $g_t=\nabla_\theta L_t$ gradient bước $t$ · $N$ số mẫu (B4) · vectơ là vectơ CỘT.</div>
+<div class="b kbox"><b>KH Lân:</b> $w$ trọng số, $b$ bias · $\sigma$ sigmoid, $\phi$ kích hoạt chung · $\eta$ tốc độ học · $t_n$ đích hồi quy, $\hat y$ dự đoán · $\mathcal L$ mất mát · $g_t=\nabla_\theta L_t$ gradient bước $t$ · $N$ số mẫu (B4) · vectơ là vectơ CỘT.</div>
 
 <h3>B4. Hồi quy tuyến tính & logistic theo xác suất</h3>
-<div class="b"><p>$y=w^Tx+\varepsilon$, $\varepsilon\sim\mathcal N(0,\sigma^2)$ ⇒ $\log L(w)=-\dfrac{1}{2\sigma^2}\sum_n(y_n-w^Tx_n)^2-\dfrac N2\log(2\pi\sigma^2)$ ⇒ MLE ⇔ min MSE</p>
-<p>$\hat w=\arg\min_w\sum_n(y_n-w^Tx_n)^2=(X^TX)^{-1}X^Ty$ · $\nabla_wL_{MSE}=\dfrac2NX^T(Xw-y)$</p>
-<p><b>Ridge:</b> $\min_w\|y-Xw\|^2+\lambda\|w\|^2$ ⇒ $\hat w=(X^TX+\lambda I)^{-1}X^Ty$; Lasso (L1) ⇒ nghiệm thưa; Ridge (L2) chỉ co nhỏ. <span class="t">Logistic không có nghiệm dạng đóng ⇒ GD/Newton.</span></p>
-<p>$R^2=1-\dfrac{SS_{res}}{SS_{tot}}$, $SS_{res}=\sum(y_i-\hat y_i)^2$, $SS_{tot}=\sum(y_i-\bar y)^2$</p>
-<p><b>Logistic:</b> $y_n\sim\text{Bernoulli}(p_n)$, $p_n=\sigma(w^Tx_n)$; $\mathcal L(w)=-\sum_n[y_n\log p_n+(1-y_n)\log(1-p_n)]$; $\nabla_w\mathcal L=\sum_n(p_n-y_n)x_n$; $w\leftarrow w-\eta\nabla_w\mathcal L$</p>
-<p><b>Softmax:</b> $p_k=\dfrac{e^{z_k}}{\sum_je^{z_j}}$, $\mathcal L=-\log p_y$, $\dfrac{\partial\mathcal L}{\partial z}=p-y$</p></div>
+<div class="b"><p class="k">KH: $t_n$ giá trị đích mẫu $n$ ($t$ vectơ đích); $\hat y=w^Tx$; $\beta=1/\sigma^2$ precision; $E_D$ tổng bình phương sai số; $X$ ma trận $N\times M$ (hàng = mẫu); $B$ số mẫu/bước; $w^{(t-1)}$ trọng số vòng trước.</p>
+<p>$t=w^Tx+\epsilon$, $\epsilon\sim\mathcal N(0,\sigma^2)$, $p(t|x,w,\beta)=\big(\frac\beta{2\pi}\big)^{1/2}e^{-\frac\beta2[t-\hat y]^2}$ ⇒ NLL $L(w,\beta)=\beta E_D(w)-\frac N2\log\beta+\frac N2\log2\pi$, $E_D(w)=\frac12\sum_n[t_n-w^Tx_n]^2$ ⇒ min NLL theo $w$ ⇔ min $E_D$ (MSE)</p>
+<p>$w_{ML}=(X^TX)^{-1}X^Tt$ · GD: $\Delta W_B=\frac1B\sum_{n=1}^B(w^{(t-1)T}x_n-t_n)x_n$, $w^{(t)}=w^{(t-1)}-\eta\Delta W_B$ · nhiều đích: $W=(X^TX)^{-1}X^TT$</p>
+<p><b>Ridge:</b> $L(w)=\frac12\sum_n[t_n-w^Tx_n]^2+\frac\lambda2w^Tw$ ⇒ $w_{ridge}=(\lambda I+X^TX)^{-1}X^Tt$; Lasso (L1) ⇒ nghiệm thưa; Ridge (L2) chỉ co nhỏ. <span class="t">Logistic không có nghiệm dạng đóng ⇒ GD/Newton ($H=X^TRX$).</span></p>
+<p>RMSE $=\sqrt{MSE}$ · $R^2=1-\dfrac{SS_{res}}{SS_{tot}}$, $SS_{res}=\sum(t_i-\hat y_i)^2$, $SS_{tot}=\sum(t_i-\bar t)^2$</p>
+<p><b>Logistic:</b> $\hat y_n=\sigma(w^Tx_n)=p(C_1|x_n,w)$; $L(w)=-\sum_n[y_n\log\hat y_n+(1-y_n)\log(1-\hat y_n)]$; chain: $\frac{dL}{d\hat y}=\frac{\hat y-y}{\hat y(1-\hat y)}$, $\frac{d\hat y}{dz}=\hat y(1-\hat y)$, $\frac{\partial z}{\partial w}=x$ ⇒ $\frac{\partial L}{\partial w}=(\hat y-y)x$; cả tập $\sum_n(\hat y_n-y_n)x_n$</p>
+<p><b>Softmax:</b> $\hat p_k=\dfrac{\exp(w_k^Tx+b_k)}{\sum_j\exp(w_j^Tx+b_j)}$, $L_{CE}=-\frac1n\sum_i\sum_k\mathbb I\{y_i=k\}\log\hat p_{i,k}$, $\frac{\partial L}{\partial z}=\hat p-y$</p></div>
 
 <h3>B5. Multilayer Perceptron</h3>
-<div class="b"><p><b>1 lớp:</b> $h=\sigma(Wx+b)$, $W\in\mathbb R^{d_{out}\times d_{in}}$ ⇒ $(d_{in}+1)d_{out}$ tham số (784→128: 100 480). FC: $(n_{in}+1)n_{out}$.</p>
+<div class="b"><p class="k">KH: $h^{(l)}$ đầu ra lớp $l$, $h^{(0)}=x$; $\phi$ hàm kích hoạt; FC $N$ vào → $M$ ra; $B$ cỡ batch.</p><p><b>Lớp $l$:</b> $h^{(l)}=\phi(W^{(l)}h^{(l-1)}+b^{(l)})$; FC $W\in\mathbb R^{M\times N}$, $Y=XW^T+\mathbf1b^T$ ⇒ <b>$M\times N+M$</b> tham số (784→128: 100 480).</p>
 <p>Bỏ kích hoạt: $W_3(W_2(W_1x+b_1)+b_2)+b_3=Wx+b$, $W=W_3W_2W_1$ ⇒ vẫn tuyến tính. <span class="t">Xấp xỉ vạn năng: "biểu diễn được", không phải "học được dễ dàng".</span></p>
-<table><tr><th>$\sigma(z)$</th><th>$\sigma'(z)$</th></tr>
+<table><tr><th>$\phi(z)$</th><th>$\phi'(z)$</th></tr>
 <tr><td>sigmoid $\frac1{1+e^{-z}}$</td><td>$\sigma(1-\sigma)\le0.25$ (tại $z=0$)</td></tr>
 <tr><td>tanh</td><td>$1-\tanh^2\le1$</td></tr>
 <tr><td>ReLU $\max(0,z)$</td><td>1 nếu $z\gt0$; 0 nếu $z\lt0$</td></tr></table>
-<p><b>Lan truyền ngược (ma trận):</b> $\dfrac{\partial L}{\partial W^{(l)}}=\delta^{(l)}(h^{(l-1)})^T$ · $\delta^{(l-1)}=(W^{(l)})^T\delta^{(l)}\odot\sigma'(z^{(l-1)})$</p>
+<p><b>Lan truyền ngược (ma trận)</b> <span class="d">◇ = A7 viết theo $W,h,\phi$</span>: $\dfrac{\partial L}{\partial W^{(l)}}=\delta^{(l)}(h^{(l-1)})^T$ · $\delta^{(l-1)}=(W^{(l)})^T\delta^{(l)}\odot\phi'(z^{(l-1)})$</p>
 <p class="k">Softmax+CE · KH: $z=Wa+b$; $z_k$ logit lớp $k$; $p_k$ XS lớp $k$; $y$ one-hot; $c$ lớp đúng; $K$ số lớp.</p>
 <p>$p_k=\dfrac{e^{z_k}}{\sum_{m=1}^Ke^{z_m}}$ · $L=-\sum_ky_k\log p_k=-\log p_c$ · $\dfrac{\partial L}{\partial z_k}=p_k-y_k$ · $\dfrac{\partial L}{\partial W_{kj}}=(p_k-y_k)a_j$ · $\dfrac{\partial L}{\partial b_k}=p_k-y_k$</p>
 <p>$\dfrac{\partial L}{\partial a_j}=\sum_kW_{kj}(p_k-y_k)$, tức $\dfrac{\partial L}{\partial a}=W^T(p-y)$ — cộng qua MỌI $z_k$. Ổn định: trừ $\max z$ trước khi lấy $e^z$.</p></div>
@@ -200,24 +201,24 @@
 <p><b>Adam+L2:</b> $g\leftarrow g+\lambda\theta$ (bị chia $\sqrt{\hat v}$) · <b>AdamW:</b> $\theta\leftarrow\theta-\eta\Big(\dfrac{\hat m_t}{\sqrt{\hat v_t+\epsilon}}+\lambda\theta\Big)$</p>
 <p>Early stopping (dừng khi loss validation hết giảm), dropout, BatchNorm, gradient clipping. Xavier $\mathrm{Var}=\dfrac1{n_{in}}$, He $\dfrac2{n_{in}}$.</p></div>
 
+<h3>B7. Mạng nơ-ron tích chập – CNN</h3>
+<div class="b"><p class="k">KH: ảnh vào $N\times N\times D$; bộ lọc $F\times F\times D$; $K$ số bộ lọc (= kênh ra); $S$ stride; $P$ padding; ra $M\times M\times K$; $C$ số kênh; $L$ số lớp.</p>
+<p><b>Tích chập</b> (cross-correlation, KHÔNG lật): $Y_{ij}=\sum_{u,v}X_{i+u,j+v}K_{uv}$</p>
+<p>Slide: $M=\dfrac{N-F}{S}+1$; padding $E=\dfrac{F-1}2$ số 0 mỗi bên ⇒ $M=N$. Tổng quát (pad $P$): $M=\dfrac{N-F+2P}{S}+1$ · <b>Tham số conv</b> $=(F\cdot F\cdot D+1)K$ · <b>RF</b> $=1+L(F-1)$, trọng số $L\cdot F^2C^2$</p>
+<p class="g">3 lớp 3×3 ≡ RF 7×7 nhưng $27C^2\lt49C^2$, thêm phi tuyến.</p>
+<p><b>Pooling</b> $F\times F$: $Y^{max}_{ij}=\max_{\text{khối}}X_{uv}$, $Y^{avg}_{ij}=\frac1{F^2}\sum_{\text{khối}}X_{uv}$; ra $\frac{N-F}S+1$, 0 tham số, giữ số kênh. Ngược: max → $\frac{\partial L}{\partial x_i}=\frac{\partial L}{\partial y}$ nếu $i=\arg\max$, 0 còn lại; avg → chia đều $\frac{g}{F^2}$.</p>
+<p><b>Conv 1×1:</b> $(D+1)K$ tham số. <span class="d">◇ Depthwise separable: $F^2D+DK$ so với $F^2DK$. Flatten→FC $(HWC)n+n$; GAP→FC $Cn+n$.</span> Đẳng biến $f(T_sx)=T_sf(x)$; bất biến $f(T_sx)=f(x)$ gần đúng sau pooling; không với phép quay ($T_s$: dịch $s$ pixel). LeNet, AlexNet (ReLU, dropout), VGG, GoogLeNet, ResNet (skip). <span class="t">Quên +1 bias.</span></p></div>
 </div></section>
 
 <!-- ===================== TỜ 2 – MẶT TRƯỚC ===================== -->
 <section class="sheet"><span class="lab">Tờ 2 · mặt trước</span><div class="cols">
 
-<h3>B7. Mạng nơ-ron tích chập – CNN</h3>
-<div class="b"><p class="k">KH: ảnh vào $N\times N\times D$; bộ lọc $F\times F\times D$; $K$ số bộ lọc (= kênh ra); $S$ stride; $P$ padding; ra $M\times M\times K$; $C$ số kênh; $L$ số lớp.</p>
-<p><b>Tích chập</b> (cross-correlation, KHÔNG lật): $Y_{ij}=\sum_{u,v}X_{i+u,j+v}K_{uv}$</p>
-<p>$M=\dfrac{N-F+2P}{S}+1$ (không padding, $S=1$: $N-F+1$); giữ cỡ: $P=\dfrac{F-1}2$ · <b>Tham số conv</b> $=(F\cdot F\cdot D+1)K$ · <b>RF</b> $=1+L(F-1)$, trọng số $L\cdot F^2C^2$</p>
-<p class="g">3 lớp 3×3 ≡ RF 7×7 nhưng $27C^2\lt49C^2$, thêm phi tuyến.</p>
-<p><b>Pooling</b> $F\times F$: $Y^{max}_{ij}=\max_{\text{khối}}X_{uv}$, $Y^{avg}_{ij}=\frac1{F^2}\sum_{\text{khối}}X_{uv}$; ra $\frac{N-F}S+1$, 0 tham số, giữ số kênh. Ngược: max → $\frac{\partial L}{\partial x_i}=\frac{\partial L}{\partial y}$ nếu $i=\arg\max$, 0 còn lại; avg → chia đều $\frac{g}{F^2}$.</p>
-<p><b>Conv 1×1:</b> $(D+1)K$ tham số. <span class="d">◇ Depthwise separable: $F^2D+DK$ so với $F^2DK$. Flatten→FC $(HWC)n+n$; GAP→FC $Cn+n$.</span> Đẳng biến $f(T_sx)=T_sf(x)$; bất biến $f(T_sx)=f(x)$ gần đúng sau pooling; không với phép quay ($T_s$: dịch $s$ pixel). LeNet, AlexNet (ReLU, dropout), VGG, GoogLeNet, ResNet (skip). <span class="t">Quên +1 bias.</span></p></div>
 <h3>B1. Chuỗi Markov (Lân)</h3>
 <div class="b"><p class="k">KH: $X_n$ trạng thái bước $n$; $P=(P_{ij})$; $p(n)$ phân phối bước $n$, $p_i(0)=P[X_0=i]$; $\pi$ phân phối dừng; $m_i$ thời gian quay lại TB; $D$ tập đích; $a$ trạng thái hấp thụ đích.</p>
 <p><b>Tính Markov:</b> $P(X_{n+1}=j|X_n=i,X_{n-1},..,X_0)=P(X_{n+1}=j|X_n=i)=P_{ij}$, $\sum_jP_{ij}=1$</p>
 <p><b>C–K:</b> $P^{(m+n)}_{ij}=\sum_kP^{(m)}_{ik}P^{(n)}_{kj}$ ⇔ $P^{(m+n)}=P^{(m)}P^{(n)}$ ⇒ $P^{(n)}=P^n$</p>
-<p><b>Phân phối:</b> slide dạng cột $p(n)=(P^n)^Tp(0)$ ⇔ hàng $p(n)^T=p(0)^TP^n$</p>
-<p><b>Dừng:</b> $\pi=P^T\pi$, $\pi^T\mathbf1=1$ (⇔ $\pi P=\pi$). 2 trạng thái: $\pi_1P_{12}=\pi_2P_{21}$ ⇒ $\pi_1=\dfrac{P_{21}}{P_{12}+P_{21}}$, $\pi_2=\dfrac{P_{12}}{P_{12}+P_{21}}$; $m_i=\dfrac1{\pi_i}$</p>
+<p><b>Phân phối:</b> $p_j(n)=\sum_iP^{(n)}_{ij}p_i(0)$ ⇒ slide dạng cột $p(n)=(P^n)^Tp(0)$ ⇔ hàng $p(n)^T=p(0)^TP^n$ (Khương D1)</p>
+<p><b>Dừng</b> (slide): $\pi_j=\sum_i\pi_iP_{ij}$, $\sum_j\pi_j=1$ ⇔ cột $\pi=P^T\pi$ ⇔ hàng $\pi^TP=\pi^T$. 2 trạng thái: $\pi_1P_{12}=\pi_2P_{21}$ ⇒ $\pi_1=\dfrac{P_{21}}{P_{12}+P_{21}}$, $\pi_2=\dfrac{P_{12}}{P_{12}+P_{21}}$; $m_i=\dfrac1{\pi_i}$</p>
 <p><b>Lớp trạng thái:</b> liên thông $i\leftrightarrow j$; lớp đóng ⇒ hồi quy; có lối ra không quay lại ⇒ tạm thời; $P_{ii}=1$ ⇒ hấp thụ; tối giản ⇔ 1 lớp. <b>Chu kỳ</b> $d(i)=\gcd\{n\ge1:P^{(n)}_{ii}\gt0\}$; $P_{ii}\gt0$ ⇒ $d=1$. Ergodic ⇒ $p(n)\to\pi$. <span class="t">$\begin{bmatrix}0&1\\1&0\end{bmatrix}$ có $\pi$ nhưng không hội tụ.</span></p>
 <p class="g"><b>Số bước kỳ vọng tới $D$:</b> $h_i=1+\sum_{j\notin D}P_{ij}h_j$ ($i\notin D$), $h_i=0$ ($i\in D$)</p>
 <p class="g"><b>XS bị hấp thụ ở $a$:</b> $u_i=P_{ia}+\sum_{j\text{ tạm thời}}P_{ij}u_j$ (⇔ $u_i=\sum_jP_{ij}u_j$, $u_a=1$, $u_{\text{hấp thụ khác}}=0$) <span class="t">— có vòng ⇒ giải hệ</span></p>
@@ -225,8 +226,12 @@
 <p><b>Hình học</b> (đợi lần thành công đầu, XS $p$ mỗi bước): $P(\tau=n)=(1-p)^{n-1}p$, $\mathbb E[\tau]=\dfrac1p$</p></div>
 
 <h3>B2. Mô hình Markov ẩn – HMM (Lân)</h3>
-<div class="b"><p>$\lambda=(\pi,A,B)$, $\pi$ vectơ $N\times1$. Slide viết $O_t$ hoa, cộng theo $k$: $\alpha_1(i)=\pi_ib_i(O_1)$, $\alpha_t(i)=\big[\sum_k\alpha_{t-1}(k)a_{ki}\big]b_i(O_t)$ = D3.</p>
-<p><b>Định nghĩa:</b> $\alpha_t(i)=P(o_{1..t},q_t=i|\lambda)$ · $\beta_t(i)=P(o_{t+1..T}|q_t=i,\lambda)$ · $\gamma_t(i)=P(q_t=i|O,\lambda)$ · $\delta_t(i)=\max_{q_{1:t-1}}P(q_{1:t-1},q_t=i,o_{1:t}|\lambda)$. Công thức tính: D3–D5.</p>
+<div class="b"><p class="k">KH slide Lân: trạng thái $s_i$; quan sát $O_t$ (hoa); $k$ = trạng thái bước trước; $\phi_t(i)$ bảng truy vết. Khương (D3–D4) viết chỉ số $j$, cộng theo $i$, truy vết $\psi$ — chỉ đổi tên, cùng số.</p>
+<p>$\lambda=(\pi,A,B)$: $\pi_i=P(q_1=s_i)$, $a_{ij}=P(q_{t+1}=s_j|q_t=s_i)$, $b_j(k)=P(O_t=v_k|q_t=s_j)$</p>
+<p><b>Định nghĩa:</b> $\alpha_t(i)=P(O_{1..t},q_t=s_i|\lambda)$ · $\beta_t(i)=P(O_{t+1..T}|q_t=s_i,\lambda)$ · $\gamma_t(i)=P(q_t=s_i|O,\lambda)$ · $\xi_t(i,j)=P(q_t=s_i,q_{t+1}=s_j|O,\lambda)$</p>
+<p><b>Forward:</b> $\alpha_1(i)=\pi_ib_i(O_1)$, $\alpha_t(i)=\big[\sum_{k=1}^N\alpha_{t-1}(k)a_{ki}\big]b_i(O_t)$, $P(O|\lambda)=\sum_i\alpha_T(i)$ · <b>Backward:</b> $\beta_T(i)=1$, $\beta_t(i)=\sum_k a_{ik}b_k(O_{t+1})\beta_{t+1}(k)$</p>
+<p><b>Viterbi:</b> $\delta_1(i)=\pi_ib_i(O_1)$, $\phi_1(i)=0$; $\delta_t(i)=\max_k[\delta_{t-1}(k)a_{ki}]\,b_i(O_t)$, $\phi_t(i)=\arg\max_k[\delta_{t-1}(k)a_{ki}]$; $P^*=\max_k\delta_T(k)$, $q_T^*=\arg\max_k\delta_T(k)$, $q_t^*=\phi_{t+1}(q_{t+1}^*)$</p>
+<p><b>Baum–Welch:</b> $\gamma_t(i)=\frac{\alpha_t(i)\beta_t(i)}{P(O|\lambda)}$, $\xi_t(i,j)=\frac{\alpha_t(i)a_{ij}b_j(O_{t+1})\beta_{t+1}(j)}{P(O|\lambda)}$; $\bar\pi_i=\gamma_1(i)$, $\bar a_{ij}=\frac{\sum_{t=1}^{T-1}\xi_t(i,j)}{\sum_{t=1}^{T-1}\gamma_t(i)}$, $\bar b_j(k)=\frac{\sum_{t:O_t=v_k}\gamma_t(j)}{\sum_{t=1}^T\gamma_t(j)}$</p>
 <p class="g">#tự do $=(N-1)+N(N-1)+N(M-1)$; #chuỗi $N^T$; Forward $\sim N^2T$. $N=2,T=10$: vét cạn $2TN^T=20\,480$, Forward 40.</p></div>
 
 <h3>B3. Ứng dụng HMM – gán nhãn từ loại</h3>

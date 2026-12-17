@@ -42,7 +42,7 @@ $$h_M=1+0.5h_M+0.4h_Q,\qquad h_Q=1+0.3h_M+0.4h_Q$$
 /* ------------------------------------------------------------------ */
 { id: 'hmm', short: 'HMM', title: '2. Mô hình Markov ẩn – HMM (B6, B7)', desc: 'Ba bài toán, Forward, Backward, Viterbi, γ, ξ, Baum–Welch, số tham số, underflow.', items: [
 { t:'mcq', topic:'Định nghĩa α', q:R`Biến Forward $\alpha_t(i)$ được định nghĩa là`,
-  opts:['$P(o_{t+1},\\dots,o_T\\mid q_t=i,\\lambda)$','$P(o_1,\\dots,o_t,\\,q_t=i\\mid\\lambda)$','$P(q_t=i\\mid O,\\lambda)$','$\\max_{q_1..q_{t-1}}P(q_1..q_{t-1},q_t=i,o_1..o_t\\mid\\lambda)$'], ans:1,
+  opts:['$P(O_{t+1},\\dots,O_T\\mid q_t=s_i,\\lambda)$','$P(O_1,\\dots,O_t,\\,q_t=s_i\\mid\\lambda)$','$P(q_t=s_i\\mid O,\\lambda)$','$\\max_{q_1..q_{t-1}}P(q_1..q_{t-1},q_t=s_i,O_1..O_t\\mid\\lambda)$'], ans:1,
   exp:R`A là $\beta_t(i)$, C là $\gamma_t(i)$, D là $\delta_t(i)$ của Viterbi.` },
 { t:'mcq', topic:'γ', q:R`Công thức nào đúng cho $\gamma_t(i)=P(q_t=i\mid O,\lambda)$?`,
   opts:['$\\alpha_t(i)\\beta_t(i)$','$\\dfrac{\\alpha_t(i)\\beta_t(i)}{\\sum_j\\alpha_t(j)\\beta_t(j)}$','$\\dfrac{\\alpha_t(i)}{\\sum_j\\beta_t(j)}$','$\\alpha_t(i)+\\beta_t(i)$'], ans:1,
@@ -75,11 +75,11 @@ $$h_M=1+0.5h_M+0.4h_Q,\qquad h_Q=1+0.3h_M+0.4h_Q$$
 { t:'tl', topic:'Viterbi', q:HMM_SETUP + R`Chạy Viterbi: tính $\delta_2(N),\delta_2(L),\delta_3(N),\delta_3(L)$, xác suất đường đi tốt nhất $P^*$ và chuỗi trạng thái tối ưu. (Nhập trạng thái ở $t=2$: 1 = N, 2 = L.)`,
   fields:[{l:'δ₂(N)',a:0.0384,tol:0.00006},{l:'δ₂(L)',a:0.064,tol:0.00006},{l:'δ₃(N)',a:0.0128,tol:0.00002},{l:'δ₃(L)',a:0.0032,tol:0.00002},{l:'P*',a:0.0128,tol:0.00002},{l:'q₂* (1=N, 2=L)',a:2,tol:0}],
   sol:R`<p>$\delta_1=(0.32,\ 0.02)$.</p>
-<p><b>t=2</b> ($o=1$): đến N: $\max(0.32\cdot0.6,\ 0.02\cdot0.5)=\max(0.192,0.01)=0.192$ từ N ⇒ $\delta_2(N)=0.192\cdot0.2=0.0384$, $\psi_2(N)=N$.<br>
-đến L: $\max(0.32\cdot0.4,\ 0.02\cdot0.5)=0.128$ từ N ⇒ $\delta_2(L)=0.128\cdot0.5=0.064$, $\psi_2(L)=N$.</p>
-<p><b>t=3</b> ($o=3$): đến N: $\max(0.0384\cdot0.6,\ 0.064\cdot0.5)=\max(0.02304,0.032)=0.032$ từ L ⇒ $\delta_3(N)=0.032\cdot0.4=0.0128$, $\psi_3(N)=L$.<br>
-đến L: $\max(0.01536,\ 0.032)=0.032$ từ L ⇒ $\delta_3(L)=0.0032$, $\psi_3(L)=L$.</p>
-<p><b>Truy vết:</b> $q_3^*=\arg\max(0.0128,0.0032)=N$; $q_2^*=\psi_3(N)=L$; $q_1^*=\psi_2(L)=N$ ⇒ <b>(N, L, N)</b>, $P^*=0.0128$ (khớp vét cạn: NLN = 0.0128 là lớn nhất).</p>
+<p><b>t=2</b> ($o=1$): đến N: $\max(0.32\cdot0.6,\ 0.02\cdot0.5)=\max(0.192,0.01)=0.192$ từ N ⇒ $\delta_2(N)=0.192\cdot0.2=0.0384$, $\phi_2(N)=N$.<br>
+đến L: $\max(0.32\cdot0.4,\ 0.02\cdot0.5)=0.128$ từ N ⇒ $\delta_2(L)=0.128\cdot0.5=0.064$, $\phi_2(L)=N$.</p>
+<p><b>t=3</b> ($o=3$): đến N: $\max(0.0384\cdot0.6,\ 0.064\cdot0.5)=\max(0.02304,0.032)=0.032$ từ L ⇒ $\delta_3(N)=0.032\cdot0.4=0.0128$, $\phi_3(N)=L$.<br>
+đến L: $\max(0.01536,\ 0.032)=0.032$ từ L ⇒ $\delta_3(L)=0.0032$, $\phi_3(L)=L$.</p>
+<p><b>Truy vết:</b> $q_3^*=\arg\max(0.0128,0.0032)=N$; $q_2^*=\phi_3(N)=L$; $q_1^*=\phi_2(L)=N$ ⇒ <b>(N, L, N)</b>, $P^*=0.0128$ (khớp vét cạn: NLN = 0.0128 là lớn nhất).</p>
 <p class="note">So sánh: giải mã từng vị trí theo $\gamma_t$ ($\gamma_1(N)=0.937$, $\gamma_2(N)=0.396$, $\gamma_3(N)=0.823$) cũng cho (N, L, N) – trùng Viterbi ở ví dụ này, nhưng nói chung hai cách có thể khác nhau.</p>` },
 { t:'tl', topic:'γ và ξ', q:HMM_SETUP + R`Dùng kết quả Forward/Backward, tính $\gamma_1(N)$, $\gamma_2(N)$ và $\xi_1(N,L)=P(q_1=N,q_2=L\mid O,\lambda)$.`,
   fields:[{l:'γ₁(N)',a:0.9366,tol:0.0006},{l:'γ₂(N)',a:0.3961,tol:0.0006},{l:'ξ₁(N,L)',a:0.5602,tol:0.0006}],
@@ -91,7 +91,7 @@ $$h_M=1+0.5h_M+0.4h_Q,\qquad h_Q=1+0.3h_M+0.4h_Q$$
   fields:[{l:'π̂_N',a:0.9366,tol:0.0006},{l:'â_NN',a:0.5372,tol:0.0008},{l:'b̂_N(3)',a:0.8162,tol:0.0008}],
   sol:R`<p>$\hat\pi_N=\gamma_1(N)=0.9366$.</p>
 <p>$\hat a_{NN}=\frac{\sum_{t=1}^{T-1}\xi_t(N,N)}{\sum_{t=1}^{T-1}\gamma_t(N)}=\frac{0.3764+0.3395}{0.9366+0.3961}=\frac{0.7159}{1.3327}=0.5372$ (mẫu số chỉ tới $T-1=2$).</p>
-<p>$\hat b_N(3)=\frac{\sum_{t:o_t=3}\gamma_t(N)}{\sum_{t=1}^{T}\gamma_t(N)}=\frac{0.9366+0.8226}{0.9366+0.3961+0.8226}=\frac{1.7592}{2.1553}=0.8162$ (mẫu số tới $T$).</p>` },
+<p>$\bar b_N(3)=\frac{\sum_{t:O_t=3}\gamma_t(N)}{\sum_{t=1}^{T}\gamma_t(N)}=\frac{0.9366+0.8226}{0.9366+0.3961+0.8226}=\frac{1.7592}{2.1553}=0.8162$ (mẫu số tới $T$).</p>` },
 { t:'tl', topic:'Số tham số & độ phức tạp', q:R`HMM có $N=4$ trạng thái, $M=5$ ký hiệu, chuỗi dài $T=20$. Tính số tham số tự do, số chuỗi trạng thái có thể có (dạng $N^T$, nhập số mũ của 10 làm tròn 1 chữ số, ví dụ 12.0) và số phép tính cỡ $N^2T$ của Forward.`,
   fields:[{l:'Số tham số tự do',a:31,tol:0},{l:'log₁₀(N^T)',a:12.04,tol:0.06,show:'≈ 12.04 (4²⁰ ≈ 1.1×10¹²)'},{l:'N²T',a:320,tol:0}],
   sol:R`<p>$(N-1)+N(N-1)+N(M-1)=3+12+16=31$.</p><p>$N^T=4^{20}=2^{40}\approx1.1\times10^{12}$ ⇒ $\log_{10}=20\log_{10}4=12.04$.</p><p>Forward: $N^2T=16\cdot20=320$ – nhanh hơn vét cạn hàng tỉ lần.</p>` },
@@ -112,12 +112,12 @@ $$h_M=1+0.5h_M+0.4h_Q,\qquad h_Q=1+0.3h_M+0.4h_Q$$
 ]},
 /* ------------------------------------------------------------------ */
 { id: 'reg', short: 'Hồi quy (MLE)', title: '4. Hồi quy tuyến tính & logistic theo MLE (B8)', desc: 'Least squares ⇔ MLE Gauss, cross-entropy ⇔ MLE Bernoulli, softmax.', items: [
-{ t:'mcq', topic:'MLE', q:R`Giả sử $y=w^Tx+\varepsilon$ với $\varepsilon\sim\mathcal N(0,\sigma^2)$ độc lập. Cực đại hóa likelihood theo $w$ tương đương với`,
+{ t:'mcq', topic:'MLE', q:R`Giả sử $t=w^Tx+\epsilon$ với $\epsilon\sim\mathcal N(0,\sigma^2)$ độc lập. Cực đại hóa likelihood theo $w$ tương đương với`,
   opts:['Cực tiểu tổng trị tuyệt đối sai số','Cực tiểu tổng bình phương sai số','Cực đại hóa $\\|w\\|$','Cực tiểu cross-entropy'], ans:1,
   exp:R`$\log L=-\frac{1}{2\sigma^2}\sum(y_n-w^Tx_n)^2+\text{const}$ ⇒ cực đại $\log L$ ⇔ cực tiểu SSE. (Nhiễu Laplace mới dẫn tới trị tuyệt đối.)` },
 { t:'mcq', topic:'Logistic', q:R`Gradient của hàm mất mát cross-entropy (tổng) của hồi quy logistic theo $w$ là`,
-  opts:['$\\sum_n(y_n-p_n)^2x_n$','$\\sum_n(p_n-y_n)x_n$','$\\sum_n p_n(1-p_n)x_n$','Không tính được dạng đóng nên không có gradient'], ans:1,
-  exp:R`Nhờ $\sigma'=\sigma(1-\sigma)$ triệt tiêu với đạo hàm của log, $\partial\mathcal L/\partial z_n=p_n-y_n$. Không có <b>nghiệm</b> dạng đóng (khác với gradient) ⇒ dùng GD/Newton.` },
+  opts:['$\\sum_n(y_n-\\hat y_n)^2x_n$','$\\sum_n(\\hat y_n-y_n)x_n$','$\\sum_n \\hat y_n(1-\\hat y_n)x_n$','Không tính được dạng đóng nên không có gradient'], ans:1,
+  exp:R`Nhờ $\sigma'=\sigma(1-\sigma)$ triệt tiêu với đạo hàm của log, $\partial L/\partial z_n=\hat y_n-y_n$. Không có <b>nghiệm</b> dạng đóng (khác với gradient) ⇒ dùng GD/Newton.` },
 { t:'mcq', topic:'Ridge', q:R`Nghiệm của hồi quy Ridge (L2) là`,
   opts:['$(X^TX)^{-1}X^Ty$','$(X^TX+\\lambda I)^{-1}X^Ty$','$(X^TX-\\lambda I)^{-1}X^Ty$','$X^T(XX^T)y$'], ans:1,
   exp:R`Thêm $\lambda I$ làm ma trận luôn khả nghịch và co trọng số về 0 ⇒ giảm overfitting. Lasso (L1) không có dạng đóng và cho nghiệm thưa.` },
@@ -126,7 +126,7 @@ $$h_M=1+0.5h_M+0.4h_Q,\qquad h_Q=1+0.3h_M+0.4h_Q$$
   sol:R`<p>$e^2=7.389,\ e^1=2.718,\ e^{0.1}=1.105$; tổng $=11.212$.</p><p>$p=(0.6590,\ 0.2424,\ 0.0986)$; $\mathcal L=-\ln0.6590=0.4170$.</p><p>$\partial\mathcal L/\partial z=p-y=(0.6590-1,\ 0.2424,\ 0.0986)=(-0.3410,\ 0.2424,\ 0.0986)$.</p>` },
 { t:'tl', topic:'GD logistic', q:R`Hồi quy logistic với $x_n=(1,x)$ (có bias): dữ liệu $(x,y)=(1,0),(2,1),(3,1)$, khởi tạo $w=(0,0)$, learning rate $\eta=0.1$, loss = tổng cross-entropy. Tính gradient và $w$ sau một bước.`,
   fields:[{l:'∂L/∂w₀',a:-0.5},{l:'∂L/∂w₁',a:-2},{l:'w₀ mới',a:0.05},{l:'w₁ mới',a:0.2}],
-  sol:R`<p>$w=0$ ⇒ $p_n=\sigma(0)=0.5$ ⇒ $p-y=(0.5,-0.5,-0.5)$.</p>
+  sol:R`<p>$w=0$ ⇒ $\hat y_n=\sigma(0)=0.5$ ⇒ $\hat y-y=(0.5,-0.5,-0.5)$.</p>
 <p>$\nabla_{w_0}=0.5-0.5-0.5=-0.5$; $\nabla_{w_1}=0.5\cdot1-0.5\cdot2-0.5\cdot3=-2$.</p>
 <p>$w\leftarrow w-\eta\nabla=(0.05,\ 0.2)$. Loss giảm từ $3\ln2=2.0794$ xuống $1.7392$.</p>` },
 { t:'tl', topic:'R² (bổ sung, không có trong slide)', q:R`Mô hình $\hat y=\frac13+1.5x$ trên dữ liệu $x=(1,2,3)$, $y=(2,3,5)$. Tính $SS_{res}$ và hệ số xác định $R^2$.`,
@@ -207,83 +207,83 @@ $Y_{22}$: cột trái $1+1+0=2$, cột phải $0+1+2=3$ ⇒ $-1$.</p>
   const KT = 'Kiến thức áp dụng';
   const st = (...a) => '<ol class="steps">' + a.map(x => '<li>' + x + '</li>').join('') + '</ol>';
   const F = {}, S = {};
-  const HMM = R`$\pi_i=P(q_1=i)$: xác suất ban đầu; $a_{ij}=P(q_{t+1}=j\mid q_t=i)$: chuyển trạng thái; $b_j(o)=P(o\mid q=j)$: phát xạ; $O=o_1..o_T$: chuỗi quan sát; $N$: số trạng thái.`;
-  F[1] = [R`$$P(X_{n+1}=j\mid X_n=i,X_{n-1},\dots,X_0)$$$$=P(X_{n+1}=j\mid X_n=i)=p_{ij},\quad \sum_j p_{ij}=1$$`, R`$X_n$: trạng thái tại bước $n$; $p_{ij}$: xác suất chuyển $i\to j$; tổng mỗi <b>hàng</b> của $P$ bằng 1.`, KT];
+  const HMM = R`$\pi_i=P(q_1=s_i)$: xác suất ban đầu; $a_{ij}=P(q_{t+1}=s_j\mid q_t=s_i)$: chuyển trạng thái; $b_j(k)=P(O_t=v_k\mid q_t=s_j)$: phát xạ; $O=O_1..O_T$: chuỗi quan sát; $N$: số trạng thái; $k$ trong tổng/max: trạng thái bước trước (ký hiệu slide thầy Lân).`;
+  F[1] = [R`$$P(X_{n+1}=j\mid X_n=i,X_{n-1},\dots,X_0)$$$$=P(X_{n+1}=j\mid X_n=i)=P_{ij},\quad P_{ij}\ge0,\ \sum_j P_{ij}=1$$`, R`$X_n$: trạng thái tại bước $n$; $P_{ij}$: xác suất chuyển $i\to j$ (ký hiệu slide thầy Lân); tổng mỗi <b>hàng</b> của $P$ bằng 1.`, KT];
   S[1] = st(R`Tính Markov: biết hiện tại $X_n$ thì tương lai không phụ thuộc quá khứ ⇒ B.`, R`A sai (vẫn phụ thuộc $X_n$); C là định nghĩa tính dừng; D sai vì hàng (không phải cột) tổng bằng 1.`, R`⇒ đáp án <b>B</b>.`);
-  F[2] = [R`$$P^{(n)}=P^n,\qquad p^{(2)}_{ij}=\sum_k p_{ik}\,p_{kj}$$`, R`$p^{(n)}_{ij}$: xác suất đi từ $i$ tới $j$ sau $n$ bước (Chapman–Kolmogorov).`];
-  S[2] = st(R`$p^{(2)}_{12}=p_{11}p_{12}+p_{12}p_{22}$.`, R`$=0.8\cdot0.2+0.2\cdot0.6=0.16+0.12=0.28$.`, R`⇒ đáp án <b>C</b>.`);
-  F[3] = [R`$$\pi P=\pi,\quad \sum_i\pi_i=1;\qquad \text{2 trạng thái: }\pi_1p_{12}=\pi_2p_{21}$$`, R`$\pi$: phân phối dừng (vector hàng); $p_{12},p_{21}$: xác suất rời mỗi trạng thái.`];
+  F[2] = [R`$$P^{(m+n)}_{ij}=\sum_k P^{(m)}_{ik}P^{(n)}_{kj},\qquad P^{(n)}=P^n,\qquad P^{(2)}_{ij}=\sum_k P_{ik}\,P_{kj}$$`, R`$P^{(n)}_{ij}$: xác suất đi từ $i$ tới $j$ sau $n$ bước (Chapman–Kolmogorov).`];
+  S[2] = st(R`$P^{(2)}_{12}=P_{11}P_{12}+P_{12}P_{22}$.`, R`$=0.8\cdot0.2+0.2\cdot0.6=0.16+0.12=0.28$.`, R`⇒ đáp án <b>C</b>.`);
+  F[3] = [R`$$\pi_j=\sum_i\pi_iP_{ij},\quad \sum_j\pi_j=1\ \ (\Leftrightarrow\pi=P^T\pi);\qquad \text{2 trạng thái: }\pi_1P_{12}=\pi_2P_{21}$$`, R`$\pi$: phân phối dừng (slide: vector cột); $P_{12},P_{21}$: xác suất rời mỗi trạng thái.`];
   S[3] = st(R`Cân bằng dòng: $0.2\pi_1=0.4\pi_2$ ⇒ $\pi_1=2\pi_2$.`, R`$\pi_1+\pi_2=1$ ⇒ $3\pi_2=1$ ⇒ $\pi=(2/3,\ 1/3)$.`, R`Kiểm tra: $\frac23\cdot0.8+\frac13\cdot0.4=\frac23$ ✔ ⇒ đáp án <b>B</b>.`);
-  F[4] = [R`Lớp liên thông: $i\leftrightarrow j$. Lớp <b>đóng</b> (không thoát ra) ⇒ hồi quy; lớp có lối ra không quay lại ⇒ tạm thời; $p_{ii}=1$ ⇒ hấp thụ. Tối giản ⇔ chỉ 1 lớp.`, R`$p_{ij}$: phần tử hàng $i$ cột $j$ của $P$.`, KT];
+  F[4] = [R`Lớp liên thông: $i\leftrightarrow j$. Lớp <b>đóng</b> (không thoát ra) ⇒ hồi quy; lớp có lối ra không quay lại ⇒ tạm thời; $P_{ii}=1$ ⇒ hấp thụ. Tối giản ⇔ chỉ 1 lớp.`, R`$P_{ij}$: phần tử hàng $i$ cột $j$ của $P$.`, KT];
   S[4] = st(R`{1,2}: chỉ đi qua lại nhau ($p_{13}=p_{14}=0$) ⇒ lớp đóng ⇒ hồi quy.`, R`{3}: đi sang 1, 2, 4 nhưng không ai quay về 3 ⇒ tạm thời.`, R`{4}: $p_{44}=1$ ⇒ hấp thụ (hồi quy).`, R`Có 3 lớp ⇒ không tối giản ⇒ đáp án <b>B</b>.`);
-  F[5] = [R`$$d(i)=\gcd\{n\ge1: p^{(n)}_{ii}\gt0\},\qquad \pi P=\pi$$`, R`$d(i)$: chu kỳ của trạng thái $i$; $P^n$ hội tụ cần tối giản + không tuần hoàn ($d=1$).`];
-  S[5] = st(R`$P^2=I$, $P^3=P$, … ⇒ $p^{(n)}_{11}\gt0$ chỉ khi $n$ chẵn ⇒ $d=2$.`, R`$\pi=(0.5,0.5)$: $(0.5,0.5)P=(0.5,0.5)$ ✔ ⇒ có phân phối dừng.`, R`$P^n$ luân phiên $P, I$ ⇒ không hội tụ ⇒ đáp án <b>B</b>.`);
+  F[5] = [R`$$d(i)=\gcd\{n\ge1: P^{(n)}_{ii}\gt0\},\qquad \pi_j=\sum_i\pi_iP_{ij}$$`, R`$d(i)$: chu kỳ của trạng thái $i$; $P^n$ hội tụ cần tối giản + không tuần hoàn ($d=1$).`];
+  S[5] = st(R`$P^2=I$, $P^3=P$, … ⇒ $P^{(n)}_{11}\gt0$ chỉ khi $n$ chẵn ⇒ $d=2$.`, R`$\pi=(0.5,0.5)$: $(0.5,0.5)P=(0.5,0.5)$ ✔ ⇒ có phân phối dừng.`, R`$P^n$ luân phiên $P, I$ ⇒ không hội tụ ⇒ đáp án <b>B</b>.`);
   F[6] = [R`$$P_i=\begin{cases}\dfrac{1-(q/p)^i}{1-(q/p)^N}&p\ne q\\[2mm]\dfrac iN&p=q=\tfrac12\end{cases}$$`, R`$P_i$: xác suất đạt $N$ trước khi về 0 khi bắt đầu với $i$; $p$: xác suất thắng 1 ván; $q=1-p$.`];
   S[6] = st(R`$p=q=0.5$ ⇒ dùng $P_i=i/N$.`, R`$i=3$, $N=10$ ⇒ $P_3=3/10=0.3$.`, R`⇒ đáp án <b>A</b>.`);
-  F[7] = [R`$$p^{(n)}=p^{(n-1)}P=p^{(0)}P^n,\qquad \pi P=\pi,\ \sum\pi_i=1,\qquad m_i=\frac1{\pi_i}$$`, R`$p^{(n)}$: phân phối (vector hàng) tại bước $n$ (slide viết dạng cột $p(n)=(P^n)^Tp(0)$, $\pi=P^T\pi$ — cùng số); $\pi$: phân phối dừng; $m_i$: thời gian quay lại trung bình.`];
-  F[8] = [R`$$h_i=1+\sum_{j}p_{ij}h_j\ (i\ \text{không hấp thụ}),\qquad h_{\text{hấp thụ}}=0$$`, R`$h_i$: số bước kỳ vọng tới trạng thái hấp thụ khi bắt đầu ở $i$ (phân tích bước đầu).`];
+  F[7] = [R`$$p(n)=P^Tp(n-1)=(P^n)^Tp(0),\qquad \pi=P^T\pi,\ \sum_j\pi_j=1,\qquad m_i=\frac1{\pi_i}$$`, R`$p(n)=[p_1(n),p_2(n),\dots]^T$: phân phối (vector <b>cột</b>, theo slide) tại bước $n$; dạng hàng $p(n)^T=p(0)^TP^n$ cho cùng số; $\pi$: phân phối dừng; $m_i$: thời gian quay lại trung bình.`];
+  F[8] = [R`$$h_i=1+\sum_{j}P_{ij}h_j\ (i\ \text{không hấp thụ}),\qquad h_{\text{hấp thụ}}=0$$`, R`$h_i$: số bước kỳ vọng tới trạng thái hấp thụ khi bắt đầu ở $i$ (phân tích bước đầu).`];
   F[9] = [R`$$P_i=\frac{1-r^i}{1-r^N},\quad r=\frac qp\ (p\ne q)$$`, R`$P_i$: xác suất đạt $N$ khi bắt đầu với $i$; $p$: xác suất thắng; $q=1-p$.`];
-  F[10] = [R`$$\alpha_t(i)=P(o_1..o_t,q_t=i\mid\lambda),\ \beta_t(i)=P(o_{t+1}..o_T\mid q_t=i,\lambda),\ \gamma_t(i)=P(q_t=i\mid O,\lambda),\ \delta_t(i)=\max_{q_{1:t-1}}P(q_{1:t-1},q_t=i,o_{1:t}\mid\lambda)$$`, R`$\lambda=(\pi,A,B)$: tham số HMM; $q_t$: trạng thái tại $t$.`, KT];
+  F[10] = [R`$$\alpha_t(i)=P(O_1..O_t,q_t=s_i\mid\lambda),\ \beta_t(i)=P(O_{t+1}..O_T\mid q_t=s_i,\lambda),\ \gamma_t(i)=P(q_t=s_i\mid O,\lambda),\ \delta_t(i)=\max_{q_{1:t-1}}P(q_{1:t-1},q_t=s_i,O_{1:t}\mid\lambda)$$`, R`$\lambda=(\pi,A,B)$: tham số HMM; $q_t$: trạng thái tại $t$; $s_i$: trạng thái thứ $i$; $O_t$: quan sát tại $t$.`, KT];
   S[10] = st(R`So khớp định nghĩa: A là $\beta_t(i)$, C là $\gamma_t(i)$, D là $\delta_t(i)$.`, R`$\alpha_t(i)$: xác suất <b>đồng thời</b> quan sát tới $t$ và đang ở $i$ ⇒ đáp án <b>B</b>.`);
-  F[11] = [R`$$\gamma_t(i)=\frac{\alpha_t(i)\beta_t(i)}{P(O\mid\lambda)},\qquad P(O\mid\lambda)=\sum_j\alpha_t(j)\beta_t(j)\ \ \forall t$$`, R`$\alpha,\beta$: biến Forward/Backward; $\gamma_t(i)$: xác suất hậu nghiệm ở trạng thái $i$ tại $t$.`];
+  F[11] = [R`$$\gamma_t(i)=\frac{\alpha_t(i)\beta_t(i)}{P(O\mid\lambda)}=\frac{\alpha_t(i)\beta_t(i)}{\sum_{i=1}^N\alpha_t(i)\beta_t(i)},\qquad P(O\mid\lambda)=\sum_i\alpha_t(i)\beta_t(i)\ \ \forall t$$`, R`$\alpha,\beta$: biến Forward/Backward; $\gamma_t(i)$: xác suất hậu nghiệm ở trạng thái $s_i$ tại $t$.`];
   S[11] = st(R`$\alpha_t(i)\beta_t(i)=P(O,q_t=i\mid\lambda)$ (chưa chuẩn hóa) ⇒ loại A.`, R`Chia cho $P(O\mid\lambda)=\sum_j\alpha_t(j)\beta_t(j)$ để tổng theo $i$ bằng 1.`, R`⇒ đáp án <b>B</b>.`);
   F[12] = [R`$$\#\text{tự do}=(N-1)+N(N-1)+N(M-1)$$`, R`$N$: số trạng thái; $M$: số ký hiệu; $N-1$: của $\pi$; $N(N-1)$: của $A$; $N(M-1)$: của $B$ (mỗi hàng mất 1 bậc tự do do tổng = 1).`];
   S[12] = st(R`$\pi$: $N-1=3$.`, R`$A$: $N(N-1)=4\cdot3=12$.`, R`$B$: $N(M-1)=4\cdot2=8$.`, R`Tổng $=3+12+8=23$ ⇒ đáp án <b>A</b>.`);
-  F[13] = [R`$$\alpha_{t+1}(j)=\Big[\sum_{i=1}^N\alpha_t(i)a_{ij}\Big]b_j(o_{t+1})\ \Rightarrow\ O(N^2T)$$`, R`$N$: số trạng thái; $T$: độ dài chuỗi; vét cạn tốn $O(2T\,N^T)$.`];
+  F[13] = [R`$$\alpha_t(i)=\Big[\sum_{k=1}^N\alpha_{t-1}(k)a_{ki}\Big]b_i(O_t)\ \Rightarrow\ O(N^2T)$$`, R`$N$: số trạng thái; $T$: độ dài chuỗi; $k$: trạng thái bước trước; vét cạn tốn $O(2T\,N^T)$.`];
   S[13] = st(R`Mỗi bước $t$: $N$ giá trị $j$, mỗi giá trị là tổng $N$ số hạng ⇒ $N^2$ phép.`, R`$T$ bước ⇒ $N^2T=25\cdot100=2500$.`, R`⇒ đáp án <b>B</b>.`);
   F[14] = [R`Baum–Welch = EM: E-step tính $\gamma_t(i),\xi_t(i,j)$ bằng Forward–Backward; M-step ước lượng lại $\pi,A,B$. Đảm bảo $P(O\mid\lambda^{(k+1)})\ge P(O\mid\lambda^{(k)})$.`, R`$\xi_t(i,j)=P(q_t=i,q_{t+1}=j\mid O,\lambda)$.`, KT];
   S[14] = st(R`EM chỉ đảm bảo likelihood không giảm ⇒ hội tụ về cực đại <b>địa phương</b> (loại A).`, R`Tìm chuỗi trạng thái tốt nhất là Viterbi (loại C); BW cần Forward–Backward (loại D).`, R`⇒ đáp án <b>B</b>.`);
   F[15] = [R`$$\hat\alpha_t(i)=c_t\alpha_t(i),\ c_t=\frac{1}{\sum_i\alpha_t(i)},\quad \log P(O\mid\lambda)=-\sum_t\log c_t;\qquad \log\sum_ie^{x_i}=m+\log\sum_ie^{x_i-m}$$`, R`$c_t$: hệ số chuẩn hóa tại $t$; $m=\max_i x_i$.`, KT];
   S[15] = st(R`$\log(a+b)\ne\log a+\log b$ ⇒ cách A sai.`, R`Forward có phép <b>tổng</b> ⇒ cần scaling hoặc log-sum-exp.`, R`⇒ đáp án <b>B</b>.`);
-  F[16] = [R`$$\alpha_1(i)=\pi_ib_i(o_1),\quad \alpha_{t+1}(j)=\Big[\sum_i\alpha_t(i)a_{ij}\Big]b_j(o_{t+1}),\quad P(O\mid\lambda)=\sum_i\alpha_T(i)$$`, HMM];
-  F[17] = [R`$$\beta_T(i)=1,\quad \beta_t(i)=\sum_j a_{ij}b_j(o_{t+1})\beta_{t+1}(j),\quad P(O\mid\lambda)=\sum_i\pi_ib_i(o_1)\beta_1(i)$$`, HMM];
-  F[18] = [R`$$\delta_1(i)=\pi_ib_i(o_1),\quad \delta_t(j)=\max_i[\delta_{t-1}(i)a_{ij}]\,b_j(o_t),\quad \psi_t(j)=\arg\max_i[\delta_{t-1}(i)a_{ij}],\quad P^*=\max_i\delta_T(i)$$`, HMM + R` $\psi$: con trỏ truy vết.`];
-  F[19] = [R`$$\gamma_t(i)=\frac{\alpha_t(i)\beta_t(i)}{P(O\mid\lambda)},\qquad \xi_t(i,j)=\frac{\alpha_t(i)\,a_{ij}\,b_j(o_{t+1})\,\beta_{t+1}(j)}{P(O\mid\lambda)}$$`, HMM + R` $\xi_t(i,j)$: xác suất ở $i$ tại $t$ và $j$ tại $t+1$.`];
-  F[20] = [R`$$\hat\pi_i=\gamma_1(i),\quad \hat a_{ij}=\frac{\sum_{t=1}^{T-1}\xi_t(i,j)}{\sum_{t=1}^{T-1}\gamma_t(i)},\quad \hat b_j(k)=\frac{\sum_{t:o_t=k}\gamma_t(j)}{\sum_{t=1}^{T}\gamma_t(j)}$$`, R`$\gamma,\xi$: kết quả bước E; $k$: ký hiệu quan sát; chú ý mẫu số của $\hat a$ tới $T-1$, của $\hat b$ tới $T$.`];
+  F[16] = [R`$$\alpha_1(i)=\pi_ib_i(O_1),\quad \alpha_t(i)=\Big[\sum_{k=1}^N\alpha_{t-1}(k)a_{ki}\Big]b_i(O_t),\quad P(O\mid\lambda)=\sum_i\alpha_T(i)$$`, HMM];
+  F[17] = [R`$$\beta_T(i)=1,\quad \beta_t(i)=\sum_{k=1}^N a_{ik}b_k(O_{t+1})\beta_{t+1}(k),\quad P(O\mid\lambda)=\sum_i\pi_ib_i(O_1)\beta_1(i)$$`, HMM];
+  F[18] = [R`$$\delta_1(i)=\pi_ib_i(O_1),\ \phi_1(i)=0;\quad \delta_t(i)=\max_k[\delta_{t-1}(k)a_{ki}]\,b_i(O_t),\quad \phi_t(i)=\arg\max_k[\delta_{t-1}(k)a_{ki}];\quad P^*=\max_k\delta_T(k),\ q_t^*=\phi_{t+1}(q_{t+1}^*)$$`, HMM + R` $\phi$: con trỏ truy vết (thầy Khương gọi $\psi$).`];
+  F[19] = [R`$$\gamma_t(i)=\frac{\alpha_t(i)\beta_t(i)}{P(O\mid\lambda)},\qquad \xi_t(i,j)=\frac{\alpha_t(i)\,a_{ij}\,b_j(O_{t+1})\,\beta_{t+1}(j)}{P(O\mid\lambda)}$$`, HMM + R` $\xi_t(i,j)=P(q_t=s_i,q_{t+1}=s_j\mid O,\lambda)$.`];
+  F[20] = [R`$$\bar\pi_i=\gamma_1(i),\quad \bar a_{ij}=\frac{\sum_{t=1}^{T-1}\xi_t(i,j)}{\sum_{t=1}^{T-1}\gamma_t(i)},\quad \bar b_j(k)=\frac{\sum_{t=1,\,O_t=v_k}^{T}\gamma_t(j)}{\sum_{t=1}^{T}\gamma_t(j)}$$`, R`$\gamma,\xi$: kết quả bước E; $v_k$: ký hiệu quan sát thứ $k$; chú ý mẫu số của $\bar a$ tới $T-1$, của $\bar b$ tới $T$.`];
   F[21] = [R`$$\#\text{tự do}=(N-1)+N(N-1)+N(M-1);\quad \#\text{chuỗi}=N^T;\quad \text{Forward}\sim N^2T$$`, R`$N$: số trạng thái; $M$: số ký hiệu; $T$: độ dài chuỗi.`];
   F[22] = [R`HMM POS tagging: trạng thái ẩn = nhãn $t_i$; quan sát = từ $w_i$; $P(t_i\mid t_{i-1})$: chuyển; $P(w_i\mid t_i)$: phát xạ.`, R`$t_i$: nhãn từ loại; $w_i$: từ thứ $i$.`, KT];
   S[22] = st(R`Thứ ta nhìn thấy là từ ⇒ quan sát = từ.`, R`Thứ cần suy ra là nhãn ⇒ trạng thái ẩn = nhãn.`, R`⇒ đáp án <b>B</b>.`);
   F[23] = [R`$$P(t_j\mid t_i)=\frac{C(t_i,t_j)}{C(t_i)},\qquad P(w\mid t)=\frac{C(w,t)}{C(t)}$$`, R`$C(\cdot)$: số lần đếm trong kho ngữ liệu.`];
   S[23] = st(R`$P(V\mid N)=120/300=0.4$.`, R`$P(\text{flies}\mid N)=6/300=0.02$.`, R`⇒ đáp án <b>A</b>.`);
   F[24] = [R`$$\delta_1(t)=P(t\mid\text{start})P(w_1\mid t),\quad \delta_2(t)=\max_{t'}[\delta_1(t')P(t\mid t')]\,P(w_2\mid t)$$`, R`$t,t'$: nhãn; $w_1,w_2$: các từ; $\delta$: xác suất đường tốt nhất (Viterbi).`];
-  F[25] = [R`$$\log L(w)=-\frac{1}{2\sigma^2}\sum_n(y_n-w^Tx_n)^2-\frac N2\log(2\pi\sigma^2)$$`, R`$\varepsilon\sim\mathcal N(0,\sigma^2)$: nhiễu Gauss; $N$: số mẫu.`];
+  F[25] = [R`$$L(w,\beta)=-\sum_n\log p(t_n\mid x_n,w,\beta)=\beta E_D(w)-\frac N2\log\beta+\frac N2\log(2\pi),\quad E_D(w)=\frac12\sum_n[t_n-w^Tx_n]^2$$`, R`$t_n$: giá trị đích; $\epsilon\sim\mathcal N(0,\sigma^2)$: nhiễu Gauss; $\beta=1/\sigma^2$: precision; $N$: số mẫu. min NLL theo $w$ ⇔ min $E_D$ (MSE).`];
   S[25] = st(R`Viết likelihood Gauss và lấy log (dòng công thức trên).`, R`Số hạng thứ hai không phụ thuộc $w$ ⇒ $\max\log L\iff\min\sum(y_n-w^Tx_n)^2$.`, R`⇒ đáp án <b>B</b> (nhiễu Laplace mới cho trị tuyệt đối).`);
-  F[26] = [R`$$\mathcal L=-\sum_n[y_n\ln p_n+(1-y_n)\ln(1-p_n)],\ p_n=\sigma(w^Tx_n),\ \sigma'=\sigma(1-\sigma)\Rightarrow\nabla_w\mathcal L=\sum_n(p_n-y_n)x_n$$`, R`$p_n$: xác suất dự đoán; $y_n\in\{0,1\}$.`];
-  S[26] = st(R`$\frac{\partial\mathcal L}{\partial p_n}=-\frac{y_n}{p_n}+\frac{1-y_n}{1-p_n}$; $\frac{\partial p_n}{\partial z_n}=p_n(1-p_n)$.`, R`Nhân lại: $\frac{\partial\mathcal L}{\partial z_n}=p_n-y_n$; $\frac{\partial z_n}{\partial w}=x_n$.`, R`⇒ $\nabla_w\mathcal L=\sum_n(p_n-y_n)x_n$: đáp án <b>B</b>.`);
-  F[27] = [R`$$\min_w\|y-Xw\|^2+\lambda\|w\|^2\ \Rightarrow\ w=(X^TX+\lambda I)^{-1}X^Ty$$`, R`$\lambda\gt0$: hệ số phạt L2; $I$: ma trận đơn vị.`];
+  F[26] = [R`$$L(w)=-\sum_n[y_n\ln\hat y_n+(1-y_n)\ln(1-\hat y_n)],\ \hat y_n=\sigma(w^Tx_n),\ \frac{d\hat y}{dz}=\hat y(1-\hat y)\Rightarrow\frac{\partial L}{\partial w}=\sum_n(\hat y_n-y_n)x_n$$`, R`$\hat y_n$: xác suất dự đoán; $y_n\in\{0,1\}$.`];
+  S[26] = st(R`$\frac{dL}{d\hat y_n}=-\frac{y_n}{\hat y_n}+\frac{1-y_n}{1-\hat y_n}=\frac{\hat y_n-y_n}{\hat y_n(1-\hat y_n)}$; $\frac{d\hat y_n}{dz_n}=\hat y_n(1-\hat y_n)$.`, R`Nhân lại: $\frac{\partial L}{\partial z_n}=\hat y_n-y_n$; $\frac{\partial z_n}{\partial w}=x_n$.`, R`⇒ $\frac{\partial L}{\partial w}=\sum_n(\hat y_n-y_n)x_n$: đáp án <b>B</b>.`);
+  F[27] = [R`$$L(w)=\frac12\sum_n[t_n-w^Tx_n]^2+\frac\lambda2w^Tw\ \Rightarrow\ w_{ridge}=(\lambda I+X^TX)^{-1}X^Tt$$`, R`$\lambda\gt0$: hệ số weight decay (phạt L2); $I$: ma trận đơn vị; $t$: vector đích.`];
   S[27] = st(R`Đạo hàm: $-2X^T(y-Xw)+2\lambda w=0$.`, R`$(X^TX+\lambda I)w=X^Ty$ ⇒ $w=(X^TX+\lambda I)^{-1}X^Ty$.`, R`⇒ đáp án <b>B</b>.`);
-  F[28] = [R`$$p_k=\frac{e^{z_k}}{\sum_j e^{z_j}},\qquad \mathcal L=-\ln p_{y},\qquad \frac{\partial\mathcal L}{\partial z_k}=p_k-y_k$$`, R`$z$: logit; $p$: xác suất softmax; $y$: one-hot nhãn đúng.`];
-  F[29] = [R`$$p_n=\sigma(w^Tx_n),\quad \nabla_w\mathcal L=\sum_n(p_n-y_n)x_n,\quad w\leftarrow w-\eta\nabla_w\mathcal L$$`, R`$\eta$: learning rate; $x_n=(1,x)$ có bias.`];
-  F[30] = [R`$$SS_{res}=\sum(y_i-\hat y_i)^2,\quad SS_{tot}=\sum(y_i-\bar y)^2,\quad R^2=1-\frac{SS_{res}}{SS_{tot}}$$`, R`$\hat y_i$: dự đoán; $\bar y$: trung bình $y$.`];
-  F[31] = [R`$$h=W_3(W_2(W_1x+b_1)+b_2)+b_3=Wx+b,\ W=W_3W_2W_1$$`, R`$W_l,b_l$: trọng số, bias lớp $l$.`, KT];
+  F[28] = [R`$$\hat p_k=\frac{e^{z_k}}{\sum_j e^{z_j}},\ z_k=w_k^Tx+b_k,\qquad L_{CE}=-\ln\hat p_{y},\qquad \frac{\partial L}{\partial z_k}=\hat p_k-y_k$$`, R`$z$: logit; $\hat p$: xác suất softmax; $y$: one-hot nhãn đúng.`];
+  F[29] = [R`$$\hat y_n=\sigma(w^Tx_n),\quad \frac{\partial L}{\partial w}=\sum_n(\hat y_n-y_n)x_n,\quad w\leftarrow w-\eta\frac{\partial L}{\partial w}$$`, R`$\eta$: learning rate; $x_n=(1,x)$ có bias.`];
+  F[30] = [R`$$SS_{res}=\sum(t_i-\hat y_i)^2,\quad SS_{tot}=\sum(t_i-\bar t)^2,\quad R^2=1-\frac{SS_{res}}{SS_{tot}}$$`, R`$t_i$: giá trị đích; $\hat y_i$: dự đoán; $\bar t$: trung bình đích ($R^2$ là phần bổ sung, slide có MSE/RMSE).`];
+  F[31] = [R`$$h=W_3(W_2(W_1x+b_1)+b_2)+b_3=Wx+b,\ W=W_3W_2W_1$$`, R`$W_l,b_l$: trọng số, bias lớp $l$. Có kích hoạt: $h^{(l)}=\phi(W^{(l)}h^{(l-1)}+b^{(l)})$.`, KT];
   S[31] = st(R`Không có hàm kích hoạt ⇒ mỗi lớp là ánh xạ affine.`, R`Hợp các ánh xạ affine vẫn là affine (công thức trên).`, R`⇒ tương đương 1 lớp tuyến tính: đáp án <b>B</b>.`);
   F[32] = [R`$$m_t=\beta_1m_{t-1}+(1-\beta_1)g_t,\quad \hat m_t=\frac{m_t}{1-\beta_1^t}$$`, R`$m_t$: trung bình trượt của gradient $g_t$; $\beta_1$: hệ số (0.9); $t$: số bước.`];
   S[32] = st(R`$m_0=0$ ⇒ $m_1=(1-\beta_1)g_1=0.1g_1$: bị kéo về 0.`, R`$\hat m_1=0.1g_1/(1-0.9)=g_1$ ⇒ đúng thang đo.`, R`⇒ đáp án <b>B</b>.`);
   F[33] = [R`$$\text{Adam+L2: } g\leftarrow g+\lambda\theta;\qquad \text{AdamW: }\theta\leftarrow\theta-\eta\Big(\frac{\hat m_t}{\sqrt{\hat v_t+\epsilon}}+\lambda\theta\Big)$$`, R`$\lambda$: weight decay; $\hat m,\hat v$: moment đã hiệu chỉnh.`, KT];
   S[33] = st(R`Adam+L2: $\lambda\theta$ nằm trong $g$ ⇒ bị chia cho $\sqrt{\hat v}$ ⇒ tham số gradient lớn bị phạt ít.`, R`AdamW tách decay ra ngoài ⇒ phạt đều mọi tham số.`, R`⇒ đáp án <b>B</b>.`);
-  F[34] = [R`$$G_t=G_{t-1}+g_t^2,\qquad \theta\leftarrow\theta-\frac{\eta}{\sqrt{G_t}+\epsilon}g_t$$`, R`$G_t$: tổng bình phương gradient tích lũy; $\eta$: learning rate.`];
+  F[34] = [R`$$G_t=G_{t-1}+g_t^2,\qquad \theta\leftarrow\theta-\frac{\eta}{\sqrt{G_t+\epsilon}}g_t$$`, R`$G_t$: tổng bình phương gradient tích lũy; $\eta$: learning rate; $\epsilon\approx10^{-8}$ (slide đặt trong căn).`];
   S[34] = st(R`$G_t$ chỉ tăng ⇒ $\eta/\sqrt{G_t}\to0$.`, R`Learning rate hiệu dụng tắt dần ⇒ dừng học sớm.`, R`⇒ đáp án <b>B</b> (RMSProp sửa bằng trung bình trượt).`);
   F[35] = [R`Early stopping: theo dõi $\mathcal L_{val}$ mỗi epoch; nếu không giảm sau <i>patience</i> epoch ⇒ dừng, khôi phục trọng số có $\mathcal L_{val}$ nhỏ nhất.`, R`$\mathcal L_{val}$: loss trên tập validation.`, KT];
   S[35] = st(R`Loss train = 0 thường là overfit ⇒ loại A.`, R`Tiêu chí đúng dựa trên validation + patience ⇒ đáp án <b>B</b>.`);
   F[36] = [R`$$v_t=\mu v_{t-1}+g_t,\qquad \theta_t=\theta_{t-1}-\eta v_t$$`, R`$v$: vận tốc; $\mu$: hệ số momentum (slide thầy Lân); $\eta$: learning rate; $g$: gradient.`];
   F[37] = [R`$$m_t=\beta_1m_{t-1}+(1-\beta_1)g_t,\ v_t=\beta_2v_{t-1}+(1-\beta_2)g_t^2,\ \hat m_t=\frac{m_t}{1-\beta_1^t},\ \hat v_t=\frac{v_t}{1-\beta_2^t},\ \theta_t=\theta_{t-1}-\eta\frac{\hat m_t}{\sqrt{\hat v_t+\epsilon}}$$`, R`$m,v$: moment bậc 1, 2; $\beta_1,\beta_2$: hệ số trượt; $\eta$: learning rate.`];
-  const CONV = R`$W$: kích thước vào; $F$: kích thước bộ lọc; $P$: padding; $S$: stride; $C_{in}$: số kênh vào; $K$: số bộ lọc.`;
-  F[38] = [R`$$W_{out}=\frac{W-F+2P}{S}+1,\qquad \text{kênh ra}=K$$`, CONV];
-  S[38] = st(R`$W_{out}=\frac{227-11+0}{4}+1=54+1=55$.`, R`Kênh ra $=K=96$ ⇒ $55\times55\times96$.`, R`⇒ đáp án <b>A</b>.`);
-  F[39] = [R`$$\#\text{tham số}=(F\cdot F\cdot C_{in}+1)\cdot K$$`, CONV];
+  const CONV = R`$N$: cạnh ảnh vào ($N\times N\times D$); $F$: cạnh bộ lọc ($F\times F\times D$); $P$: padding; $S$: stride; $D$: số kênh vào; $K$: số bộ lọc = kênh ra; $M$: cạnh đầu ra (ký hiệu slide Lecture 7).`;
+  F[38] = [R`$$M=\frac{N-F+2P}{S}+1\ \ (\text{slide: }P=0),\qquad \text{kênh ra}=K$$`, CONV];
+  S[38] = st(R`$M=\frac{N-F+2P}{S}+1=\frac{227-11+0}{4}+1=54+1=55$.`, R`Kênh ra $=K=96$ ⇒ $55\times55\times96$.`, R`⇒ đáp án <b>A</b>.`);
+  F[39] = [R`$$\#\text{tham số}=(F\cdot F\cdot D+1)\cdot K$$`, CONV];
   S[39] = st(R`Mỗi bộ lọc: $11\cdot11\cdot3=363$ trọng số $+1$ bias $=364$.`, R`$364\cdot96=34\,944$.`, R`⇒ đáp án <b>A</b> (34 848 là quên bias).`);
-  F[40] = [R`$$W_{out}=\frac{W-F+2P}{S}+1=W\ (S=1)\Rightarrow P=\frac{F-1}{2};\quad \#=(F^2C_{in}+1)K$$`, CONV];
+  F[40] = [R`$$M=\frac{N-F+2P}{S}+1=N\ (S=1)\Rightarrow P=\frac{F-1}{2};\quad \#=(F^2D+1)K$$`, CONV];
   S[40] = st(R`$P=(5-1)/2=2$.`, R`Tham số $=(5\cdot5\cdot3+1)\cdot10=76\cdot10=760$.`, R`⇒ đáp án <b>A</b>.`);
-  F[41] = [R`$$W_{out}=\frac{W-F}{S}+1,\quad \#\text{tham số pooling}=0,\quad \text{kênh ra}=\text{kênh vào}$$`, R`$F=2$, $S=2$ ⇒ $W_{out}=W/2$.`];
-  S[41] = st(R`Pooling chỉ lấy max/average ⇒ không có tham số học.`, R`$W_{out}=(W-2)/2+1=W/2$; áp dụng riêng từng kênh ⇒ giữ số kênh.`, R`⇒ đáp án <b>B</b>.`);
-  F[42] = [R`Conv: kết nối cục bộ + chia sẻ trọng số ⇒ $\#=(F^2C_{in}+1)K$, không phụ thuộc kích thước ảnh. FC: $\#=(n_{in}+1)n_{out}$.`, CONV, KT];
-  S[42] = st(R`FC trên ảnh lớn: $n_{in}=W\cdot H\cdot C$ ⇒ cực nhiều tham số.`, R`Conv dùng cùng bộ lọc mọi vị trí ⇒ ít tham số, giữ cấu trúc không gian, bất biến dịch chuyển.`, R`⇒ đáp án <b>B</b>.`);
+  F[41] = [R`$$M=\frac{N-F}{S}+1,\quad \#\text{tham số pooling}=0,\quad \text{kênh ra}=\text{kênh vào}$$`, R`$F=2$, $S=2$ ⇒ $M=N/2$.`];
+  S[41] = st(R`Pooling chỉ lấy max/average ⇒ không có tham số học.`, R`$M=(N-2)/2+1=N/2$; áp dụng riêng từng kênh ⇒ giữ số kênh.`, R`⇒ đáp án <b>B</b>.`);
+  F[42] = [R`Conv: kết nối cục bộ + chia sẻ trọng số ⇒ $\#=(F^2D+1)K$, không phụ thuộc kích thước ảnh. FC: $\#=M\times N+M$ ($N$ vào, $M$ ra).`, CONV, KT];
+  S[42] = st(R`FC trên ảnh lớn: số đầu vào $=N\cdot N\cdot D$ ⇒ cực nhiều tham số.`, R`Conv dùng cùng bộ lọc mọi vị trí ⇒ ít tham số, giữ cấu trúc không gian, bất biến dịch chuyển.`, R`⇒ đáp án <b>B</b>.`);
   F[43] = [R`$$RF_L=1+L(F-1)\quad(S=1)$$`, R`$RF_L$: cạnh vùng tiếp nhận sau $L$ lớp; $F$: kích thước bộ lọc.`];
   S[43] = st(R`$L=2$, $F=3$.`, R`$RF=1+2\cdot2=5$ ⇒ $5\times5$.`, R`⇒ đáp án <b>B</b>.`);
-  F[44] = [R`$$Y_{ij}=\sum_{u=1}^{F}\sum_{v=1}^{F}X_{i+u-1,\,j+v-1}K_{uv},\qquad W_{out}=W-F+1$$`, R`$X$: đầu vào; $K$: bộ lọc $F\times F$; $Y$: bản đồ đặc trưng (cross-correlation, không lật).`];
+  F[44] = [R`$$Y_{ij}=\sum_{u=1}^{F}\sum_{v=1}^{F}X_{i+u-1,\,j+v-1}K_{uv},\qquad M=N-F+1$$`, R`$X$: đầu vào $N\times N$; $K$: bộ lọc $F\times F$; $Y$: bản đồ đặc trưng $M\times M$ (cross-correlation, không lật).`];
   F[45] = [R`$$Y^{max}_{ij}=\max_{(u,v)\in\text{khối}}X_{uv},\qquad Y^{avg}_{ij}=\frac{1}{F^2}\sum_{(u,v)\in\text{khối}}X_{uv}$$`, R`Khối: cửa sổ $F\times F=2\times2$ không chồng lấn (stride 2).`];
-  F[46] = [R`$$W_{out}=\frac{W-F+2P}{S}+1,\quad \#_{conv}=(F^2C_{in}+1)K,\quad \#_{FC}=(n_{in}+1)n_{out}$$`, CONV + R` $n_{in},n_{out}$: số nơ-ron vào/ra lớp FC.`];
-  F[47] = [R`$$\#_{1\times1}=(C_{in}+1)K,\qquad RF_L=1+L(F-1),\qquad \#W=L\cdot F^2C^2$$`, R`$C_{in}$: kênh vào; $K$: số bộ lọc; $L$: số lớp; $F$: kích thước bộ lọc; $C$: số kênh mỗi lớp.`];
+  F[46] = [R`$$M=\frac{N-F+2P}{S}+1,\quad \#_{conv}=(F^2D+1)K,\quad \#_{FC}=(N_{in}+1)M_{out}$$`, CONV + R` $N_{in},M_{out}$: số nơ-ron vào/ra lớp FC.`];
+  F[47] = [R`$$\#_{1\times1}=(D+1)K,\qquad RF_L=1+L(F-1),\qquad \#W=L\cdot F^2C^2$$`, R`$D$: kênh vào; $K$: số bộ lọc; $L$: số lớp; $F$: kích thước bộ lọc; $C$: số kênh mỗi lớp.`];
   let k = 0;
   for (const s of window.QUIZ.sections) for (const it of s.items) {
     k++;

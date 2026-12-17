@@ -585,42 +585,42 @@ $$\text{khoảng cách từ }x\text{ tới siêu phẳng}=\frac{|w^Tx+b|}{\|w\|}
 <section class="step"><h4 class="step-h"><span>1</span>Ý tưởng: tương lai chỉ phụ thuộc hiện tại</h4>
 <p>Thời tiết ngày mai phụ thuộc nhiều vào hôm nay, hầu như không phụ thuộc vào tuần trước. <b>Chuỗi Markov</b> lấy đúng giả thiết đó làm luật, gọi là <b>tính Markov</b>:</p>
 <div class="formula">$$P(X_{n+1}=j\mid X_n=i,X_{n-1},\dots,X_0)$$
-$$=P(X_{n+1}=j\mid X_n=i)=p_{ij}$$</div>
-<div class="sym"><b>Ký hiệu.</b> $X_n$: trạng thái tại bước $n$. $p_{ij}$: xác suất chuyển từ $i$ sang $j$ trong một bước. Các $p_{ij}$ xếp thành <b>ma trận chuyển</b> $P=(p_{ij})$, với $p_{ij}\ge0$ và mỗi <b>hàng</b> cộng lại bằng 1 (đang ở $i$ thì bước sau chắc chắn phải đi đâu đó).</div>
+$$=P(X_{n+1}=j\mid X_n=i)=P_{ij}$$</div>
+<div class="sym"><b>Ký hiệu.</b> $X_n$: trạng thái tại bước $n$. $P_{ij}$: xác suất chuyển từ $i$ sang $j$ trong một bước. Các $P_{ij}$ xếp thành <b>ma trận chuyển</b> $P=(P_{ij})$, với $P_{ij}\ge0$ và mỗi <b>hàng</b> cộng lại bằng 1 (đang ở $i$ thì bước sau chắc chắn phải đi đâu đó).</div>
 </section>
 
 <section class="step"><h4 class="step-h"><span>2</span>Đi nhiều bước: Chapman–Kolmogorov</h4>
 <p>Muốn đi từ $i$ tới $j$ trong $m+n$ bước, ta phải đi qua một trạng thái trung gian $k$ nào đó sau $m$ bước. Cộng qua mọi $k$:</p>
-<div class="formula">$$p_{ij}^{(m+n)}=\sum_k p_{ik}^{(m)}p_{kj}^{(n)}$$
+<div class="formula">$$P_{ij}^{(m+n)}=\sum_k P_{ik}^{(m)}P_{kj}^{(n)}$$
 $$P^{(m+n)}=P^{(m)}P^{(n)}\ \Rightarrow\ P^{(n)}=P^n$$</div>
-<p>Nếu biết phân phối ban đầu $p^{(0)}$, viết dưới dạng <b>vector hàng</b>, thì phân phối sau $n$ bước là:</p>
-<div class="formula">$$p^{(n)}=p^{(0)}P^n$$</div>
-<div class="sym">Vector phân phối nhân <b>bên trái</b> ma trận $P$, vì mỗi hàng của $P$ ứng với trạng thái đang đứng.</div>
+<p>Gọi $p_j(n)=P[X_n=j]$. Slide thầy Lân gom thành <b>vector cột</b> $p(n)=[p_1(n),p_2(n),\dots]^T$. Theo xác suất toàn phần $p_j(n)=\sum_iP^{(n)}_{ij}p_i(0)$, nên:</p>
+<div class="formula">$$p(n)=\left(P^n\right)^Tp(0)$$</div>
+<div class="sym">Vì $p(n)$ là vector <b>cột</b> nên phải lấy <b>chuyển vị</b> $P^T$. Viết dạng hàng thì tương đương: $p(n)^T=p(0)^TP^n$ (vector hàng nhân <b>bên trái</b> $P$, cách viết của thầy Khương ở D1). Hai cách cho cùng số.</div>
 <figure class="fig" data-fig="markov" data-names="Nắng,Mưa" data-p12="0.1" data-p21="0.4"><figcaption>Bấm "Bước +1" nhiều lần: dù xuất phát từ Nắng hay Mưa, các cột đều dần chạm vạch xanh lá π*.</figcaption></figure>
 </section>
 
 <section class="step"><h4 class="step-h"><span>3</span>Phân loại trạng thái: đi tới đâu, có quay lại không</h4>
 <ul>
-<li>$j$ <b>đến được</b> từ $i$ nếu $p_{ij}^{(n)}\gt0$ với một $n$ nào đó. $i$ và $j$ <b>liên thông</b> (communicate) nếu đến được nhau. Quan hệ liên thông chia các trạng thái thành từng lớp. Chuỗi chỉ có một lớp gọi là <b>tối giản</b> (irreducible).</li>
-<li><b>Hồi quy</b> (recurrent): xuất phát từ $i$ thì chắc chắn quay lại $i$, tức $f_{ii}=1$, tương đương $\sum_n p_{ii}^{(n)}=\infty$. <b>Tạm thời</b> (transient): $f_{ii}\lt1$, có khả năng đi luôn không về. Hồi quy hay tạm thời là tính chất chung của <b>cả lớp</b>. Chuỗi hữu hạn có ít nhất một trạng thái hồi quy.</li>
+<li>$j$ <b>đến được</b> từ $i$ nếu $P_{ij}^{(n)}\gt0$ với một $n$ nào đó. $i$ và $j$ <b>liên thông</b> (communicate) nếu đến được nhau. Quan hệ liên thông chia các trạng thái thành từng lớp. Chuỗi chỉ có một lớp gọi là <b>tối giản</b> (irreducible).</li>
+<li><b>Hồi quy</b> (recurrent): xuất phát từ $i$ thì chắc chắn quay lại $i$, tức $f_{ii}=1$, tương đương $\sum_n P_{ii}^{(n)}=\infty$. <b>Tạm thời</b> (transient): $f_{ii}\lt1$, có khả năng đi luôn không về. Hồi quy hay tạm thời là tính chất chung của <b>cả lớp</b>. Chuỗi hữu hạn có ít nhất một trạng thái hồi quy.</li>
 <li><b>Hồi quy dương</b>: thời gian quay lại kỳ vọng hữu hạn. <b>Hồi quy không</b> (null recurrent): chắc chắn quay lại nhưng thời gian kỳ vọng vô hạn.</li>
-<li><b>Chu kỳ</b> $d(i)=\gcd\{n\ge1: p_{ii}^{(n)}\gt0\}$. Nếu $d=1$ thì trạng thái <b>không tuần hoàn</b> (aperiodic). Có khuyên $p_{ii}\gt0$ thì chắc chắn aperiodic.</li>
-<li><b>Hấp thụ</b>: $p_{ii}=1$, đã vào là không ra được.</li>
-<li><b>Ergodic</b> = tối giản + hồi quy dương + không tuần hoàn. Khi đó $\lim_n p_{ij}^{(n)}=\pi_j$ và giới hạn này <b>không phụ thuộc</b> trạng thái xuất phát $i$.</li>
+<li><b>Chu kỳ</b> $d(i)=\gcd\{n\ge1: P_{ii}^{(n)}\gt0\}$. Nếu $d=1$ thì trạng thái <b>không tuần hoàn</b> (aperiodic). Có khuyên $P_{ii}\gt0$ thì chắc chắn aperiodic.</li>
+<li><b>Hấp thụ</b>: $P_{ii}=1$, đã vào là không ra được.</li>
+<li><b>Ergodic</b> = tối giản + hồi quy dương + không tuần hoàn. Khi đó $\lim_n P_{ij}^{(n)}=\pi_j$ và giới hạn này <b>không phụ thuộc</b> trạng thái xuất phát $i$.</li>
 </ul>
 </section>
 
 <section class="step"><h4 class="step-h"><span>4</span>Trạng thái cân bằng: phân phối dừng</h4>
 <p>Chuỗi ergodic chạy đủ lâu sẽ "quên" điểm xuất phát và ổn định ở một phân phối $\pi$. Phân phối này không đổi khi đi thêm một bước nữa:</p>
-<div class="formula">$$\pi P=\pi$$
-$$\sum_i\pi_i=1$$
+<div class="formula">$$\pi_j=\sum_i\pi_iP_{ij}\ \ (\forall j),\qquad \sum_j\pi_j=1$$
+$$\text{dạng cột: }\pi=P^T\pi\ \ \Leftrightarrow\ \ \text{dạng hàng: }\pi^TP=\pi^T$$
 $$m_i=\frac1{\pi_i}$$</div>
 <div class="sym">$\pi_i$ là <b>tỉ lệ thời gian dài hạn</b> chuỗi ở trạng thái $i$. $m_i$ là số bước trung bình để quay lại $i$.</div>
 <p>Với hai trạng thái có một mẹo nhanh: ở trạng thái cân bằng, lượng "chảy đi" bằng lượng "chảy về":</p>
-<div class="formula">$$\pi_1p_{12}=\pi_2p_{21}$$
-$$\pi_1=\frac{p_{21}}{p_{12}+p_{21}}$$
-$$\pi_2=\frac{p_{12}}{p_{12}+p_{21}}$$</div>
-<div class="calc"><b>Tính tay.</b> Nắng/Mưa với $p_{12}=0.1$, $p_{21}=0.4$:
+<div class="formula">$$\pi_1P_{12}=\pi_2P_{21}$$
+$$\pi_1=\frac{P_{21}}{P_{12}+P_{21}}$$
+$$\pi_2=\frac{P_{12}}{P_{12}+P_{21}}$$</div>
+<div class="calc"><b>Tính tay.</b> Nắng/Mưa với $P_{12}=0.1$, $P_{21}=0.4$:
 <ul>
 <li>$\pi_1=0.4/0.5=0.8$, nên về lâu dài 80% số ngày nắng.</li>
 <li>$m_1=1/0.8=1.25$ ngày.</li>
@@ -629,11 +629,11 @@ $$\pi_2=\frac{p_{12}}{p_{12}+p_{21}}$$</div>
 </section>
 
 <section class="step"><h4 class="step-h"><span>5</span>Bao lâu thì tới đích? Phân tích bước đầu</h4>
-<p>Gọi $h_i$ là số bước trung bình để đi từ $i$ tới tập đích $D$. Từ $i$ ta đi <b>một bước</b> (tốn 1), sang $j$ với xác suất $p_{ij}$, rồi từ $j$ còn tốn trung bình $h_j$ bước nữa:</p>
-<div class="formula">$$h_i=1+\sum_{j\notin D}p_{ij}h_j\quad(i\notin D)$$
+<p>Gọi $h_i$ là số bước trung bình để đi từ $i$ tới tập đích $D$. Từ $i$ ta đi <b>một bước</b> (tốn 1), sang $j$ với xác suất $P_{ij}$, rồi từ $j$ còn tốn trung bình $h_j$ bước nữa:</p>
+<div class="formula">$$h_i=1+\sum_{j\notin D}P_{ij}h_j\quad(i\notin D)$$
 $$h_i=0\quad(i\in D)$$</div>
 <p>Tương tự, xác suất bị <b>hấp thụ vào trạng thái $a$</b> khi xuất phát từ $i$ là:</p>
-<div class="formula">$$u_i=p_{ia}+\sum_{j\ \text{tạm thời}}p_{ij}u_j$$</div>
+<div class="formula">$$u_i=P_{ia}+\sum_{j\ \text{tạm thời}}P_{ij}u_j$$</div>
 <p>Một trạng thái mỗi bước rời đi với xác suất $p$ thì thời gian ở lại tuân theo <b>phân phối hình học</b>, với $E[\tau]=1/p$.</p>
 <div class="calc"><b>Tính tay.</b> Mỗi bước rời đi với $p=0.25$, nên ở lại trung bình $1/0.25=4$ bước.</div>
 </section>
@@ -645,9 +645,9 @@ $$h_i=0\quad(i\in D)$$</div>
 </section>
 </div>
 <div class="recap"><div class="recap-h">📌 Ôn nhanh 1 phút trước khi thi</div>
-<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$p^{(n)}=p^{(0)}P^n,\qquad \pi P=\pi,\ \sum_i\pi_i=1,\qquad m_i=\frac1{\pi_i}$$ $$h_i=1+\sum_{j\notin D}p_{ij}h_j\ (i\notin D),\quad h_i=0\ (i\in D)$$<div class="lg">$p^{(n)}$: vector hàng phân phối ở bước $n$; $\pi_i$: tỉ lệ thời gian dài hạn ở $i$; $m_i$: số bước trung bình để quay lại $i$; $h_i$: số bước trung bình từ $i$ tới tập đích $D$.</div></div></div>
-<div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">Hai trạng thái: $\pi_1p_{12}=\pi_2p_{21}$ ("dòng chảy đi = dòng chảy về"). $p_{12}=0.1$, $p_{21}=0.4$ ⇒ $\pi_1=0.4/0.5=0.8$.</div></div>
-<div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">Phân phối là vector <b>hàng</b>, nhân <b>bên trái</b> $P$. Có phân phối dừng chưa chắc hội tụ (chuỗi tuần hoàn chu kỳ 2 dao động mãi). Trạng thái hấp thụ: $p_{ii}=1$.</div></div>
+<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$p(n)=(P^n)^Tp(0),\qquad \pi_j=\sum_i\pi_iP_{ij},\ \sum_j\pi_j=1,\qquad m_i=\frac1{\pi_i}$$ $$h_i=1+\sum_{j\notin D}P_{ij}h_j\ (i\notin D),\quad h_i=0\ (i\in D)$$<div class="lg">$P_{ij}$: xác suất chuyển $i\to j$ (mỗi hàng cộng 1); $p(n)$: vector cột phân phối ở bước $n$; $\pi_i$: tỉ lệ thời gian dài hạn ở $i$; $m_i$: số bước trung bình để quay lại $i$; $h_i$: số bước trung bình từ $i$ tới tập đích $D$.</div></div></div>
+<div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">Hai trạng thái: $\pi_1P_{12}=\pi_2P_{21}$ ("dòng chảy đi = dòng chảy về"). $P_{12}=0.1$, $P_{21}=0.4$ ⇒ $\pi_1=0.4/0.5=0.8$.</div></div>
+<div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">Slide Lân viết $p(n)$ là vector <b>cột</b> ⇒ nhớ chuyển vị: $(P^n)^Tp(0)$; dạng hàng $p(0)^TP^n$ cho cùng kết quả. Phương trình dừng cộng theo <b>cột</b> $j$: $\pi_j=\sum_i\pi_iP_{ij}$. Có phân phối dừng chưa chắc hội tụ (chuỗi tuần hoàn chu kỳ 2 dao động mãi). Trạng thái hấp thụ: $P_{ii}=1$.</div></div>
 </div>
 </div></details>
 
@@ -657,17 +657,17 @@ $$h_i=0\quad(i\in D)$$</div>
 <p>Ở chuỗi Markov (B1), ta nhìn thấy trực tiếp trạng thái. Thực tế thường chỉ thấy <b>dấu hiệu</b>: bác sĩ không thấy bệnh, chỉ thấy triệu chứng; ta không biết server có quá tải hay không, chỉ đo được độ trễ. <b>Mô hình Markov ẩn</b> (HMM) có hai tầng:</p>
 <ul>
 <li>tầng trên là chuỗi Markov <b>ẩn</b> $q_1,q_2,\dots$;</li>
-<li>tầng dưới là chuỗi <b>quan sát</b> $o_1,o_2,\dots$, mỗi quan sát do trạng thái cùng thời điểm "phát ra".</li>
+<li>tầng dưới là chuỗi <b>quan sát</b> $O_1,O_2,\dots$, mỗi quan sát do trạng thái cùng thời điểm "phát ra".</li>
 </ul>
 <div class="formula">$$\lambda=(\pi,A,B)$$
-$$\pi_i=P(q_1=i)$$
-$$a_{ij}=P(q_{t+1}=j\mid q_t=i)$$
-$$b_j(k)=P(o_t=v_k\mid q_t=j)$$</div>
+$$\pi_i=P(q_1=s_i)$$
+$$a_{ij}=P(q_{t+1}=s_j\mid q_t=s_i)$$
+$$b_j(k)=P(O_t=v_k\mid q_t=s_j)$$</div>
 <div class="sym"><b>Ký hiệu.</b>
 <ul>
 <li>$N$: số trạng thái ẩn. $M$: số ký hiệu quan sát $v_1..v_M$. $T$: độ dài chuỗi.</li>
 <li>$\pi$: xác suất ban đầu. $A$: ma trận chuyển ($N\times N$). $B$: ma trận phát xạ ($N\times M$).</li>
-<li>Hai giả thiết: (1) chuỗi trạng thái là Markov bậc 1; (2) $o_t$ chỉ phụ thuộc $q_t$.</li>
+<li>Hai giả thiết: (1) chuỗi trạng thái là Markov bậc 1; (2) $O_t$ chỉ phụ thuộc $q_t$.</li>
 </ul></div>
 <div class="formula">$$\text{Số tham số tự do: }(N-1)+N(N-1)+N(M-1)$$</div>
 <div class="sym">Mỗi phân phối xác suất bớt đi 1 tham số tự do, vì các xác suất phải cộng lại bằng 1. Ví dụ server: $N=M=2$, nên có $1+2+2=5$ tham số tự do.</div>
@@ -685,13 +685,13 @@ $$b_j(k)=P(o_t=v_k\mid q_t=j)$$</div>
 </section>
 
 <section class="step"><h4 class="step-h"><span>3</span>Forward và Backward (bài toán 1)</h4>
-<p>$\alpha_t(j)$ gom tổng xác suất của <b>mọi</b> đường đi tới trạng thái $j$ ở thời điểm $t$ (phần quá khứ). $\beta_t(i)$ gom phần tương lai:</p>
-<div class="formula">$$\alpha_t(j)=P(o_1\dots o_t,q_t=j\mid\lambda)$$
-$$\alpha_1(j)=\pi_jb_j(o_1),\quad \alpha_t(j)=\Big[\sum_{i}\alpha_{t-1}(i)a_{ij}\Big]b_j(o_t)$$
-$$P(O\mid\lambda)=\sum_j\alpha_T(j)$$</div>
-<div class="formula">$$\beta_t(i)=P(o_{t+1}\dots o_T\mid q_t=i,\lambda)$$
-$$\beta_T(i)=1,\quad \beta_t(i)=\sum_{j}a_{ij}b_j(o_{t+1})\beta_{t+1}(j)$$
-$$P(O\mid\lambda)=\sum_i\pi_ib_i(o_1)\beta_1(i)$$</div>
+<p>$\alpha_t(i)$ gom tổng xác suất của <b>mọi</b> đường đi tới trạng thái $s_i$ ở thời điểm $t$ (phần quá khứ). $\beta_t(i)$ gom phần tương lai:</p>
+<div class="formula">$$\alpha_t(i)=P(O_1\dots O_t,q_t=s_i\mid\lambda)$$
+$$\alpha_1(i)=\pi_ib_i(O_1),\quad \alpha_t(i)=\Big[\sum_{k=1}^{N}\alpha_{t-1}(k)a_{ki}\Big]b_i(O_t)$$
+$$P(O\mid\lambda)=\sum_{i=1}^{N}\alpha_T(i)$$</div>
+<div class="formula">$$\beta_t(i)=P(O_{t+1}\dots O_T\mid q_t=s_i,\lambda)$$
+$$\beta_T(i)=1,\quad \beta_t(i)=\sum_{k=1}^{N}a_{ik}b_k(O_{t+1})\beta_{t+1}(k)$$
+$$P(O\mid\lambda)=\sum_i\pi_ib_i(O_1)\beta_1(i)$$</div>
 <p>Ghép quá khứ với tương lai: với <b>mọi</b> $t$ đều có $P(O\mid\lambda)=\sum_i\alpha_t(i)\beta_t(i)$.</p>
 <div class="calc"><b>Tính tay.</b>
 <ul>
@@ -704,23 +704,23 @@ $$P(O\mid\lambda)=\sum_i\pi_ib_i(o_1)\beta_1(i)$$</div>
 </section>
 
 <section class="step"><h4 class="step-h"><span>4</span>Viterbi (bài toán 2): đổi tổng thành max</h4>
-<p>Muốn tìm <b>một</b> đường tốt nhất chứ không cần cộng tất cả các đường, ta thay $\sum$ bằng $\max$. Đồng thời ghi lại "tốt nhất đến từ đâu" vào $\psi$ để cuối cùng lần ngược:</p>
-<div class="formula">$$\delta_1(j)=\pi_jb_j(o_1)$$
-$$\delta_t(j)=\max_i[\delta_{t-1}(i)a_{ij}]\,b_j(o_t)$$
-$$\psi_t(j)=\arg\max_i[\delta_{t-1}(i)a_{ij}]$$</div>
-<div class="sym">Truy vết: $q_T^*=\arg\max_j\delta_T(j)$, rồi $q_t^*=\psi_{t+1}(q_{t+1}^*)$ đi lùi về đầu. Xác suất của đường tốt nhất là $P^*=\max_j\delta_T(j)$.</div>
+<p>Muốn tìm <b>một</b> đường tốt nhất chứ không cần cộng tất cả các đường, ta thay $\sum$ bằng $\max$. Đồng thời ghi lại "tốt nhất đến từ đâu" vào $\phi$ để cuối cùng lần ngược:</p>
+<div class="formula">$$\delta_1(i)=\pi_ib_i(O_1),\quad \phi_1(i)=0$$
+$$\delta_t(i)=\max_k[\delta_{t-1}(k)a_{ki}]\,b_i(O_t)$$
+$$\phi_t(i)=\arg\max_k[\delta_{t-1}(k)a_{ki}]$$</div>
+<div class="sym">Truy vết: $q_T^*=\arg\max_k\delta_T(k)$, rồi $q_t^*=\phi_{t+1}(q_{t+1}^*)$ đi lùi về đầu. Xác suất của đường tốt nhất là $P^*=\max_k\delta_T(k)$. <b>Ký hiệu slide thầy Lân:</b> trạng thái $s_i$, quan sát $O_t$ viết hoa, cộng/max theo $k$ (trạng thái trước), bảng truy vết $\phi$. Thầy Khương (D3–D4) viết cùng công thức nhưng chỉ số $j$, cộng theo $i$, truy vết $\psi$: <b>chỉ đổi tên biến, cùng số</b>.</div>
 <div class="calc"><b>Tính tay.</b>
 <ul>
 <li>$\delta_1=(0.54,\ 0.08)$.</li>
 <li>$t=2$:
  <ul>
- <li>$\delta_2(N)=\max(0.432,\ 0.024)\cdot0.1=0.0432$, $\psi=N$.</li>
- <li>$\delta_2(O)=\max(0.108,\ 0.056)\cdot0.8=0.0864$, $\psi=N$.</li>
+ <li>$\delta_2(N)=\max(0.432,\ 0.024)\cdot0.1=0.0432$, $\phi=N$.</li>
+ <li>$\delta_2(O)=\max(0.108,\ 0.056)\cdot0.8=0.0864$, $\phi=N$.</li>
  </ul></li>
 <li>$t=3$:
  <ul>
  <li>$\delta_3(N)=\max(0.03456,\ 0.02592)\cdot0.1=0.003456$.</li>
- <li>$\delta_3(O)=\max(0.00864,\ 0.06048)\cdot0.8=0.048384$, $\psi=O$.</li>
+ <li>$\delta_3(O)=\max(0.00864,\ 0.06048)\cdot0.8=0.048384$, $\phi=O$.</li>
  </ul></li>
 <li>Kết thúc ở $O$; lần ngược được chuỗi <b>N, O, O</b> với $P^*=0.048384$.</li>
 </ul></div>
@@ -729,13 +729,13 @@ $$\psi_t(j)=\arg\max_i[\delta_{t-1}(i)a_{ij}]$$</div>
 <section class="step"><h4 class="step-h"><span>5</span>Baum–Welch (bài toán 3): đoán mềm rồi đếm</h4>
 <p>Nếu biết trạng thái thật thì ước lượng tham số chỉ là <b>đếm</b>. Vì trạng thái bị giấu, ta dùng mô hình hiện tại để tính <b>xác suất</b> của trạng thái và của từng cặp chuyển (bước E):</p>
 <div class="formula">$$\gamma_t(i)=\frac{\alpha_t(i)\beta_t(i)}{P(O\mid\lambda)}$$
-$$\xi_t(i,j)=\frac{\alpha_t(i)a_{ij}b_j(o_{t+1})\beta_{t+1}(j)}{P(O\mid\lambda)}$$
+$$\xi_t(i,j)=\frac{\alpha_t(i)a_{ij}b_j(O_{t+1})\beta_{t+1}(j)}{P(O\mid\lambda)}$$
 $$\gamma_t(i)=\sum_j\xi_t(i,j)$$</div>
 <div class="sym">$\gamma_t(i)$: xác suất ở $i$ lúc $t$ khi đã biết cả chuỗi. $\xi_t(i,j)$: xác suất lúc $t$ ở $i$ và lúc $t+1$ ở $j$.</div>
 <p>Sau đó coi các xác suất này là "số đếm mềm" và chuẩn hóa để ra tham số mới (bước M):</p>
 <div class="formula">$$\hat\pi_i=\gamma_1(i)$$
 $$\hat a_{ij}=\frac{\sum_{t=1}^{T-1}\xi_t(i,j)}{\sum_{t=1}^{T-1}\gamma_t(i)}$$
-$$\hat b_j(k)=\frac{\sum_{t:o_t=v_k}\gamma_t(j)}{\sum_{t=1}^{T}\gamma_t(j)}$$</div>
+$$\hat b_j(k)=\frac{\sum_{t:O_t=v_k}\gamma_t(j)}{\sum_{t=1}^{T}\gamma_t(j)}$$</div>
 <p>Mỗi vòng lặp EM làm $P(O\mid\lambda)$ <b>không giảm</b>, nhưng chỉ hội tụ tới cực đại <b>địa phương</b>, nên kết quả phụ thuộc vào cách khởi tạo (xem D5).</p>
 </section>
 
@@ -749,7 +749,7 @@ $$\hat b_j(k)=\frac{\sum_{t:o_t=v_k}\gamma_t(j)}{\sum_{t=1}^{T}\gamma_t(j)}$$</d
 </section>
 </div>
 <div class="recap"><div class="recap-h">📌 Ôn nhanh 1 phút trước khi thi</div>
-<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$\alpha_t(j)=\Big[\sum_i\alpha_{t-1}(i)a_{ij}\Big]b_j(o_t),\qquad \delta_t(j)=\max_i\big[\delta_{t-1}(i)a_{ij}\big]b_j(o_t)$$ $$\gamma_t(i)=\frac{\alpha_t(i)\beta_t(i)}{P(O\mid\lambda)},\qquad P(O\mid\lambda)=\sum_j\alpha_T(j)$$<div class="lg">$\lambda=(\pi,A,B)$: xác suất ban đầu, chuyển $a_{ij}$, phát xạ $b_j(o)$; $\alpha_t(j)$: xác suất thấy $o_1..o_t$ và đang ở $j$; $\beta_t(i)$: xác suất thấy phần còn lại $o_{t+1}..o_T$ khi đang ở $i$; $\delta$: xác suất của đường tốt nhất; $\gamma_t(i)$: xác suất ở $i$ tại $t$ khi biết cả chuỗi.</div></div></div>
+<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$\alpha_t(i)=\Big[\sum_k\alpha_{t-1}(k)a_{ki}\Big]b_i(O_t),\qquad \delta_t(i)=\max_k\big[\delta_{t-1}(k)a_{ki}\big]b_i(O_t)$$ $$\gamma_t(i)=\frac{\alpha_t(i)\beta_t(i)}{P(O\mid\lambda)},\qquad P(O\mid\lambda)=\sum_i\alpha_T(i)$$<div class="lg">$\lambda=(\pi,A,B)$: xác suất ban đầu, chuyển $a_{ki}$ (từ $s_k$ sang $s_i$), phát xạ $b_i(O_t)$; $k$: trạng thái ở bước trước; $\alpha_t(i)$: xác suất thấy $O_1..O_t$ và đang ở $s_i$; $\beta_t(i)$: xác suất thấy phần còn lại $O_{t+1}..O_T$ khi đang ở $i$; $\delta$: xác suất của đường tốt nhất; $\gamma_t(i)$: xác suất ở $i$ tại $t$ khi biết cả chuỗi.</div></div></div>
 <div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">$N=2$, $T=10$: vét cạn $2T\cdot N^T=20\,480$ phép tính; Forward $N^2T=40$.</div></div>
 <div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">Forward dùng <b>tổng</b>, Viterbi dùng <b>max</b>. $\beta_T(i)=1$. Xác suất nhỏ dần theo cấp số nhân ⇒ tràn số dưới (underflow) ⇒ Viterbi dùng log, Forward dùng scaling.</div></div>
 </div>
@@ -810,19 +810,27 @@ $$\text{Xác suất sinh từ (lexical generation): }P(w\mid t)\approx\frac{C(w,
 
 <section class="step"><h4 class="step-h"><span>2</span>Hồi quy tuyến tính = MLE với nhiễu Gauss</h4>
 <p>Giả sử mỗi điểm dữ liệu bằng đường thẳng cộng một nhiễu Gauss:</p>
-<div class="formula">$$y=w^Tx+\varepsilon$$
-$$\varepsilon\sim\mathcal N(0,\sigma^2)$$</div>
-<p>Khi đó khả năng thấy $y_n$ tỉ lệ với $e^{-(y_n-w^Tx_n)^2/2\sigma^2}$. Lấy log rồi cộng qua mọi điểm, log-likelihood bằng <b>trừ tổng bình phương sai số</b> (cộng thêm một hằng số). Vì vậy làm likelihood lớn nhất cũng chính là làm tổng bình phương sai số nhỏ nhất:</p>
-<div class="formula">$$\hat w=\arg\min_w\sum_n(y_n-w^Tx_n)^2=(X^TX)^{-1}X^Ty$$
-$$\nabla_wL=\frac{2}{N}X^T(Xw-y)\quad\text{(với } L \text{ là MSE)}$$</div>
-<div class="sym"><b>Ký hiệu.</b> $X$: ma trận dữ liệu, mỗi hàng một mẫu. $N$: số mẫu. Bài nhiều đầu ra (đa mục tiêu) thì gom các nhãn thành ma trận $Y$, và $W=(X^TX)^{-1}X^TY$.</div>
+<div class="formula">$$t=\hat y(x,w)+\epsilon=w^Tx+\epsilon$$
+$$\epsilon\sim\mathcal N(0,\sigma^2),\qquad \beta=\frac1{\sigma^2}$$
+$$p(t\mid x,w,\beta)=\Big(\frac{\beta}{2\pi}\Big)^{1/2}\exp\Big(-\frac\beta2[t-\hat y(x,w)]^2\Big)$$</div>
+<p>Lấy âm log rồi cộng qua mọi điểm (Negative Log-Likelihood, NLL):</p>
+<div class="formula">$$L(w,\beta)=-\sum_{n=1}^N\log p(t_n\mid x_n,w,\beta)$$
+$$=\beta E_D(w)-\frac N2\log\beta+\frac N2\log(2\pi)$$
+$$E_D(w)=\frac12\sum_{n=1}^N[t_n-w^Tx_n]^2$$</div>
+<p>Hai số hạng sau không chứa $w$, nên <b>min NLL theo $w$ ⇔ min $E_D(w)$</b> (tổng bình phương sai số). Đặt gradient bằng 0:</p>
+<div class="formula">$$w_{ML}=(X^TX)^{-1}X^Tt$$</div>
+<p>Dữ liệu lớn hoặc đến online thì dùng <b>gradient descent</b> trên $B$ mẫu mỗi bước:</p>
+<div class="formula">$$\bar E_D(w)=\frac1{2B}\sum_{n=1}^B[t_n-w^Tx_n]^2$$
+$$\Delta W_B=\frac1B\sum_{n=1}^B\big(w^{(t-1)T}x_n-t_n\big)x_n$$
+$$w^{(t)}=w^{(t-1)}-\eta\,\Delta W_B$$</div>
+<div class="sym"><b>Ký hiệu (theo slide thầy Lân).</b> $t_n$: giá trị đích (target) của mẫu $n$, $t$ là vector đích; $\hat y(x,w)=w^Tx$: dự đoán; $\beta$: precision (nghịch đảo phương sai nhiễu); $X$: ma trận dữ liệu $N\times M$, mỗi hàng một mẫu; $N$: số mẫu; $B$: số mẫu mỗi bước; $\eta$: tốc độ học; $w^{(t-1)}$: trọng số ở vòng lặp trước. Bài nhiều đầu ra: $W=(X^TX)^{-1}X^TT$, cột $k$: $w_k=(X^TX)^{-1}X^Tt_k$. $\sigma^2_{ML}=1/\beta_{ML}$ = phương sai nhiễu trên tập huấn luyện.</div>
 <figure class="fig" data-fig="mle" ><figcaption>Kéo độ dốc: đoạn đỏ (sai số) ngắn lại thì MSE giảm và log-likelihood tăng, đúng cùng một lúc.</figcaption></figure>
 <p>Muốn mô hình phi tuyến, ta biến đổi đặc trưng thành $\phi(x)$ (đa thức, RBF), rồi hồi quy tuyến tính trên $\phi(x)$.</p>
 </section>
 
 <section class="step"><h4 class="step-h"><span>3</span>Chống quá khớp và đánh giá</h4>
 <ul>
-<li><b>Ridge</b> (phạt L2): $\hat w=(X^TX+\lambda I)^{-1}X^Ty$. Cách này <b>co nhỏ</b> mọi trọng số. Về mặt xác suất, nó tương đương với việc tin trước rằng trọng số nên nhỏ.</li>
+<li><b>Ridge</b> (phạt L2): $L(w)=\dfrac12\sum_{n=1}^N[t_n-w^Tx_n]^2+\dfrac\lambda2w^Tw$ ⇒ $w_{ridge}=(\lambda I+X^TX)^{-1}X^Tt$ ($\lambda$: hệ số weight decay; $I$: ma trận đơn vị $M\times M$). Cách này <b>co nhỏ</b> mọi trọng số. Về mặt xác suất, nó tương đương với việc tin trước rằng trọng số nên nhỏ.</li>
 <li><b>Lasso</b> (phạt L1): đẩy nhiều trọng số về <b>đúng 0</b>, tạo nghiệm thưa, đồng thời chọn luôn đặc trưng.</li>
 <li>Các cách khác: thêm dữ liệu, dùng cross-validation để chọn $\lambda$.</li>
 </ul>
@@ -830,31 +838,38 @@ $$\nabla_wL=\frac{2}{N}X^T(Xw-y)\quad\text{(với } L \text{ là MSE)}$$</div>
 <div class="calc"><b>Tính tay.</b>
 <ul>
 <li>MSE $=4$, nên RMSE $=2$ (cùng đơn vị với $y$).</li>
-<li>Dữ liệu một chiều $x=(1,2)$, $y=(1,2)$: $X^TX=5$, $X^Ty=5$, nên $\hat w=1$.</li>
-<li>Thêm Ridge với $\lambda=1$: $\hat w=5/6\approx0.83$, trọng số bị co nhỏ lại.</li>
+<li>Dữ liệu một chiều $x=(1,2)$, $t=(1,2)$: $X^TX=5$, $X^Tt=5$, nên $w_{ML}=1$.</li>
+<li>Thêm Ridge với $\lambda=1$: $w_{ridge}=5/(1+5)=5/6\approx0.83$, trọng số bị co nhỏ lại.</li>
 </ul></div>
 </section>
 
 <section class="step"><h4 class="step-h"><span>4</span>Hồi quy logistic = MLE với nhãn Bernoulli</h4>
-<p>Với nhãn 0/1, giả sử mỗi nhãn là một lần "tung đồng xu" có xác suất ra 1 là $p_n$:</p>
-<div class="formula">$$p_n=\sigma(w^Tx_n)$$
-$$y_n\sim\text{Bernoulli}(p_n)$$
-$$\mathcal L(w)=-\sum_n\big[y_n\log p_n+(1-y_n)\log(1-p_n)\big]$$
-$$\nabla_w\mathcal L=\sum_n(p_n-y_n)x_n$$</div>
-<div class="sym">$\mathcal L$ là <b>âm log-likelihood</b>, cũng chính là cross-entropy. Gradient có dạng "sai số × đầu vào", giống hệt A4.</div>
+<p>Với nhãn 0/1, giả sử mỗi nhãn là một lần "tung đồng xu" có xác suất ra 1 là $\hat y_n$:</p>
+<div class="formula">$$\hat y\triangleq p(C_1\mid x,w)=\sigma(w^Tx)=\frac1{1+\exp(-w^Tx)}$$
+$$p(t\mid X,w)=\prod_{n=1}^N\hat y_n^{\,y_n}(1-\hat y_n)^{1-y_n}$$
+$$L(w)\triangleq-\log p(t\mid X,w)$$
+$$=-\sum_{n=1}^N\big[y_n\log\hat y_n+(1-y_n)\log(1-\hat y_n)\big]$$</div>
+<p>Đạo hàm theo đồ thị tính toán $w\to z=w^Tx\to\hat y=\sigma(z)\to L$ (chain rule):</p>
+<div class="formula">$$\frac{dL}{d\hat y}=\frac{\hat y-y}{\hat y(1-\hat y)},\qquad\frac{d\hat y}{dz}=\hat y(1-\hat y)$$
+$$\frac{\partial z}{\partial w}=x$$
+$$\Rightarrow\ \frac{\partial L}{\partial w}=(\hat y-y)\,x$$
+$$\text{cả tập: }\nabla_wL=\sum_n(\hat y_n-y_n)x_n=X^T(\hat y-y)$$</div>
+<div class="sym"><b>Ký hiệu (theo slide thầy Lân).</b> $\hat y_n$: xác suất dự đoán mẫu $n$ thuộc lớp $C_1$; $y_n\in\{0,1\}$: nhãn thật; $L(w)$: âm log-likelihood = cross-entropy. Gradient có dạng "sai số × đầu vào", giống hệt A4. Newton–Raphson dùng Hessian $H=\nabla\nabla L(w)=X^TRX$, $R=\mathrm{diag}(\hat y_n(1-\hat y_n))$.</div>
 <p>Khác với hồi quy tuyến tính, logistic <b>không có nghiệm dạng đóng</b>, vì sigmoid phi tuyến nên đặt gradient bằng 0 không giải ra được. Phải dùng gradient descent hoặc phương pháp Newton.</p>
 </section>
 
 <section class="step"><h4 class="step-h"><span>5</span>Nhiều lớp: softmax</h4>
 <p>Với $K$ lớp, mô hình tính một điểm số (logit) $z_k$ cho mỗi lớp, rồi đổi thành xác suất bằng <b>softmax</b>:</p>
-<div class="formula">$$p_k=\frac{e^{z_k}}{\sum_j e^{z_j}}$$
-$$\frac{\partial\mathcal L}{\partial z}=p-y$$</div>
-<div class="sym">$y$: nhãn one-hot. Gradient theo logit lại có dạng "dự đoán − đáp án".</div>
+<div class="formula">$$\hat p_k=P(y=k\mid x)=\frac{\exp(w_k^Tx+b_k)}{\sum_{j=1}^K\exp(w_j^Tx+b_j)}$$
+$$z_k=w_k^Tx+b_k$$
+$$L_{CE}=-\frac1n\sum_{i=1}^n\sum_{k=1}^K\mathbb I\{y_i=k\}\log\hat p_{i,k}$$
+$$\frac{\partial L}{\partial z_k}=\hat p_k-\mathbb I\{y=k\}\quad(\text{1 mẫu; dạng vector } \hat p-y)$$</div>
+<div class="sym">$\hat p_k$: xác suất lớp $k$; $\mathbb I\{y_i=k\}$: bằng 1 nếu nhãn thật là $k$ (tức one-hot $y$); $n$: số mẫu. Gradient theo logit lại có dạng "dự đoán − đáp án" (dòng cuối là suy ra, slide không ghi).</div>
 <div class="calc"><b>Tính tay.</b> Logit $(0,0,0)$ cho softmax $(\tfrac13,\tfrac13,\tfrac13)$, nên loss $=-\ln\tfrac13=\ln3\approx1.0986$.</div>
 </section>
 </div>
 <div class="recap"><div class="recap-h">📌 Ôn nhanh 1 phút trước khi thi</div>
-<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$\hat w=(X^TX)^{-1}X^Ty,\qquad\text{Ridge: }\hat w=(X^TX+\lambda I)^{-1}X^Ty$$ $$\nabla_w\mathcal L=\sum_n(p_n-y_n)x_n,\qquad p_k=\frac{e^{z_k}}{\sum_je^{z_j}},\quad\frac{\partial\mathcal L}{\partial z}=p-y$$<div class="lg">$p_n=\sigma(w^Tx_n)$: xác suất dự đoán; $\lambda$: độ mạnh phạt L2; softmax $p_k$: xác suất lớp $k$; $y$: one-hot.</div></div></div>
+<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$w_{ML}=(X^TX)^{-1}X^Tt,\qquad w_{ridge}=(\lambda I+X^TX)^{-1}X^Tt,\qquad w^{(t)}=w^{(t-1)}-\eta\frac1B\sum_n(w^Tx_n-t_n)x_n$$ $$\frac{\partial L}{\partial w}=\sum_n(\hat y_n-y_n)x_n,\qquad \hat p_k=\frac{e^{z_k}}{\sum_je^{z_j}},\quad\frac{\partial L}{\partial z}=\hat p-y$$<div class="lg">$t_n$: giá trị đích (hồi quy); $\hat y_n=\sigma(w^Tx_n)$: xác suất dự đoán (logistic); $\lambda$: hệ số weight decay; $B$: số mẫu mỗi bước; softmax $\hat p_k$: xác suất lớp $k$; $y$: one-hot.</div></div></div>
 <div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">Logit $(0,0,0)$ ⇒ softmax $(\frac13,\frac13,\frac13)$ ⇒ loss $=\ln3\approx1.0986$. MSE $=4$ ⇒ RMSE $=2$.</div></div>
 <div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">Logistic <b>không</b> có nghiệm dạng đóng (sigmoid phi tuyến) ⇒ GD/Newton. Lasso (L1) cho nghiệm thưa, Ridge (L2) chỉ co nhỏ.</div></div>
 </div>
@@ -872,10 +887,11 @@ $$\frac{\partial\mathcal L}{\partial z}=p-y$$</div>
 </section>
 
 <section class="step"><h4 class="step-h"><span>2</span>Một lớp kết nối đầy đủ (fully connected)</h4>
-<div class="formula">$$h=\sigma(Wx+b)$$
-$$W\in\mathbb R^{d_{out}\times d_{in}}$$
-$$\#\text{tham số}=(d_{in}+1)\,d_{out}$$</div>
-<div class="sym"><b>Ký hiệu.</b> $d_{in}$: số chiều vào. $d_{out}$: số chiều ra (số nơ-ron của lớp). $b$: vector bias, mỗi nơ-ron một bias, nên có "+1". $\sigma$: hàm kích hoạt (sigmoid, tanh, ReLU).</div>
+<div class="formula">$$h^{(l)}=\phi\big(W^{(l)}h^{(l-1)}+b^{(l)}\big),\quad l=1,\dots,L,\qquad h^{(0)}=x$$
+$$\text{Lớp FC: }W\in\mathbb R^{M\times N}\ (N\text{ vào},\ M\text{ ra})$$
+$$Y=XW^T+\mathbf 1b^T\in\mathbb R^{B\times M}$$
+$$\#\text{tham số}=M\times N+M=(N+1)\,M$$</div>
+<div class="sym"><b>Ký hiệu (theo slide thầy Lân).</b> $h^{(l)}$: đầu ra lớp $l$; $\phi(\cdot)$: hàm kích hoạt phi tuyến (ReLU, sigmoid, tanh…); $N$: số chiều vào ($d_{in}$); $M$: số nơ-ron ra ($d_{out}$); $b$: vector bias, mỗi nơ-ron một bias, nên có "+1" (gộp bias: $\tilde x=[x;1]$, $\tilde W=[W\ b]$); $X$: batch $B\times N$. Đầu ra: hồi quy $\hat y=W^{(L+1)}h^{(L)}+b^{(L+1)}$; phân lớp dùng sigmoid/softmax (B4).</div>
 <div class="calc"><b>Tính tay.</b> Lớp 784 → 128 có $(784+1)\cdot128=100\,480$ tham số. Cả mạng 784–128–10 có $100\,480+(128+1)\cdot10=101\,770$ tham số.</div>
 <figure class="fig" data-fig="mlpcount" data-layers="784,128,10"><figcaption>Gõ số nơ-ron từng lớp (ví dụ 400,25,10 hoặc 784,128,10) để đếm tham số như trong đề.</figcaption></figure>
 </section>
@@ -891,13 +907,14 @@ $$\#\text{tham số}=(d_{in}+1)\,d_{out}$$</div>
 </section>
 
 <section class="step"><h4 class="step-h"><span>5</span>Huấn luyện: lan truyền ngược bằng chain rule</h4>
+<p class="note">◇ Slide MLP của thầy Lân chỉ nói "tính $\nabla_\theta L$ bằng backpropagation" (slide TrainingANN), không ghi công thức ma trận. Dạng dưới là cùng thuật toán A7 viết bằng ký hiệu $W,h,\phi$.</p>
 <div class="formula">$$\frac{\partial L}{\partial W^{(l)}}=\delta^{(l)}(h^{(l-1)})^T$$
-$$\delta^{(l-1)}=(W^{(l)})^T\delta^{(l)}\odot\sigma'(z^{(l-1)})$$</div>
-<div class="sym"><b>Ký hiệu.</b> $\delta^{(l)}=\partial L/\partial z^{(l)}$: lỗi tại lớp $l$. $h^{(l-1)}$: đầu ra của lớp trước. $\odot$: nhân từng phần tử. Đây là cùng thuật toán với A7, chỉ khác cách viết ký hiệu: $W$ thay cho $\Theta$, $h$ thay cho $a$.</div>
+$$\delta^{(l-1)}=(W^{(l)})^T\delta^{(l)}\odot\phi'(z^{(l-1)})$$</div>
+<div class="sym"><b>Ký hiệu.</b> $\delta^{(l)}=\partial L/\partial z^{(l)}$: lỗi tại lớp $l$. $h^{(l-1)}$: đầu ra của lớp trước. $\odot$: nhân từng phần tử. Đây là cùng thuật toán với A7, chỉ khác cách viết ký hiệu: $W$ thay cho $\Theta$, $h$ thay cho $a$, $\phi$ thay cho $g$.</div>
 </section>
 </div>
 <div class="recap"><div class="recap-h">📌 Ôn nhanh 1 phút trước khi thi</div>
-<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$h=\sigma(Wx+b),\quad W\in\mathbb R^{d_{out}\times d_{in}}\ \Rightarrow\ (d_{in}+1)\,d_{out}\ \text{tham số}$$<div class="lg">$d_{in}, d_{out}$: số chiều vào / ra của lớp; "+1" là bias.</div></div></div>
+<div class="ez"><div class="ek">📐 Công thức cốt lõi</div><div class="ev">$$h^{(l)}=\phi\big(W^{(l)}h^{(l-1)}+b^{(l)}\big),\quad W\in\mathbb R^{M\times N}\ \Rightarrow\ MN+M=(N+1)M\ \text{tham số}$$<div class="lg">$\phi$: hàm kích hoạt; $N$, $M$: số chiều vào / ra của lớp; "+M" là bias.</div></div></div>
 <div class="ez"><div class="ek">🧮 Ví dụ 10 giây</div><div class="ev">Lớp 784 → 128: $(784+1)\cdot128=100\,480$ tham số.</div></div>
 <div class="ez"><div class="ek">⚠️ Hay nhầm</div><div class="ev">Bỏ hàm kích hoạt: $W_2(W_1x)=(W_2W_1)x$ – nhiều lớp vẫn chỉ là một lớp tuyến tính. Xấp xỉ vạn năng nói "biểu diễn được", <b>không</b> nói "học được dễ dàng".</div></div>
 </div>
@@ -1010,7 +1027,7 @@ $$\#\text{tham số lớp conv}=(F\cdot F\cdot D+1)\cdot K$$</div>
 <li>$P$: padding (số hàng số 0 thêm vào mỗi mép). $S$: stride (bước trượt).</li>
 <li>Có $K$ bộ lọc, nên đầu ra là $M\times M\times K$.</li>
 <li>"+1" là bias của mỗi bộ lọc; nếu không có bias thì chỉ còn $F^2DK$.</li>
-<li>"Same" padding với $S=1$: chọn $P=(F-1)/2$ để đầu ra giữ nguyên kích thước.</li>
+<li>"Same" padding với $S=1$: chọn $P=(F-1)/2$ để đầu ra giữ nguyên kích thước. Slide Lecture 7 viết công thức không padding $M=(N-F)/S+1$ và gọi padding là $E=(F-1)/2$ số 0 mỗi bên (khi đó thay $N$ bằng $N+2E$).</li>
 </ul></div>
 <div class="calc"><b>Tính tay.</b>
 <ul>
@@ -1074,8 +1091,8 @@ $$\#\text{tham số lớp conv}=(F\cdot F\cdot D+1)\cdot K$$</div>
 <tr><td>12</td><td>Tính feature map</td><td>Trượt không lật, kích thước $(N-F)/S+1$</td><td>Lật bộ lọc (đó là tích chập toán học)</td></tr>
 <tr><td>13</td><td>Receptive field xếp chồng</td><td>$1+L(F-1)$; trọng số $L\cdot F^2C^2$</td><td></td></tr>
 <tr><td>14</td><td>Conv $1\times1$</td><td>Giữ $H\times W$; tham số $(D+1)K$</td><td></td></tr>
-<tr><td>15</td><td>Phân phối dừng 2 trạng thái</td><td>$\pi_1p_{12}=\pi_2p_{21}$</td><td>Lấy hàng thay vì giải $\pi P=\pi$</td></tr>
-<tr><td>16</td><td>Kỳ vọng thời gian chạm</td><td>$h_i=1+\sum_{j\notin D}p_{ij}h_j$; 1 trạng thái: $1/p$</td><td>Quên “+1”</td></tr>
+<tr><td>15</td><td>Phân phối dừng 2 trạng thái</td><td>$\pi_1P_{12}=\pi_2P_{21}$</td><td>Lấy hàng thay vì giải $\pi_j=\sum_i\pi_iP_{ij}$</td></tr>
+<tr><td>16</td><td>Kỳ vọng thời gian chạm</td><td>$h_i=1+\sum_{j\notin D}P_{ij}h_j$; 1 trạng thái: $1/p$</td><td>Quên “+1”</td></tr>
 <tr><td>17</td><td>Ba bài toán HMM</td><td>Forward – Viterbi – Baum–Welch</td><td></td></tr>
 <tr><td>18</td><td>Độ phức tạp</td><td>$N^T$ chuỗi; vét cạn $2TN^T$; Forward $N^2T$</td><td></td></tr>
 <tr><td>19</td><td>Định nghĩa $\alpha,\beta,\gamma$</td><td>$\alpha$: quá khứ + trạng thái; $\beta$: tương lai | trạng thái</td><td>Nhầm $\beta$ có $o_t$</td></tr>

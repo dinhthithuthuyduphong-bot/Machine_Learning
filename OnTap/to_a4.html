@@ -17,7 +17,7 @@
   .sheets{display:flex;flex-direction:column;align-items:center;gap:22px;margin:18px 0 40px}
   .sheet{width:210mm;height:297mm;background:var(--paper);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.18);
     padding:6mm 5mm 5mm 6mm;box-sizing:border-box;position:relative;overflow:hidden;
-    font-family:'Patrick Hand','Segoe Print','Comic Sans MS',cursive;font-size:3.6mm;line-height:1.12}
+    font-family:'Patrick Hand','Segoe Print','Comic Sans MS',cursive;font-size:3.3mm;line-height:1.12}
   .sheet .lab{position:absolute;top:1.5mm;right:8mm;font-size:3.4mm;color:#8a94a6}
   .cols{height:100%;column-count:2;column-gap:4mm;column-rule:1px dashed var(--rule);column-fill:auto}
   .sheet h3{font-size:1.12em;color:var(--ink2);margin:.3em 0 .08em;line-height:1.12;break-after:avoid;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
@@ -71,7 +71,7 @@
 <main class="wrap">
   <div class="hero no-print">
     <h1>2 tờ A4 viết tay – bản mẫu để chép <span class="tag exam">4 mặt</span></h1>
-    <p class="legend-a4">Mỗi trang dưới đây đúng khổ A4 (210×297 mm), chữ cỡ ~3.6 mm như viết tay thật; mỗi công thức có ghi “tính gì” và dòng KH: giải thích ký hiệu. Chép theo thứ tự, <b>chia theo từng thầy, tên mục giống trang Lý thuyết</b>: <b>Tờ 1 trước</b> = Thầy Trang A1–A5, A8 · <b>Tờ 1 sau</b> = Trang A6–A7 + Thầy Lân B4–B7 · <b>Tờ 2 trước</b> = Lân B1–B3 + Thầy Khương D1–D4 · <b>Tờ 2 sau</b> = Khương D5–D7 + Đề cương E1–E5 + checklist. Ký hiệu đã đối chiếu với slide của từng thầy (mỗi thầy có ô “KH” riêng). Màu: <span style="color:#1f3a93">xanh</span> = kiến thức, <span style="color:#b42318">đỏ</span> = tiêu đề / bẫy hay gặp, <span style="color:#0f6b3a">xanh lá</span> = mẹo làm nhanh, <span style="color:#8a4b08">nâu (KH:)</span> = giải thích ký hiệu, <span style="color:#7a5af8">◇</span> = không có trong slide của repo (lấy theo đề cương HK252 / đề thi thử).
+    <p class="legend-a4">Mỗi trang dưới đây đúng khổ A4 (210×297 mm), chữ cỡ ~3.3 mm như viết tay thật; mỗi công thức có ghi “tính gì” và dòng KH: giải thích ký hiệu. Chép theo thứ tự, <b>chia theo từng thầy, tên mục giống trang Lý thuyết</b>: <b>Tờ 1 trước</b> = Thầy Trang A1–A6 · <b>Tờ 1 sau</b> = Trang A7–A8 + Thầy Lân B4–B6 · <b>Tờ 2 trước</b> = Lân B7, B1–B3 + Thầy Khương D1–D4 · <b>Tờ 2 sau</b> = Khương D5–D7 + Đề cương E1–E5 + PCA + số & checklist. Ký hiệu đã đối chiếu với slide của từng thầy (mỗi thầy có ô “KH” riêng). Màu: <span style="color:#1f3a93">xanh</span> = kiến thức, <span style="color:#b42318">đỏ</span> = tiêu đề / bẫy hay gặp, <span style="color:#0f6b3a">xanh lá</span> = mẹo làm nhanh, <span style="color:#8a4b08">nâu (KH:)</span> = giải thích ký hiệu, <span style="color:#7a5af8">◇</span> = không có trong slide của repo (lấy theo đề cương HK252 / đề thi thử).
     Muốn in: Ctrl+P → khổ A4, lề "Không".</p>
   </div>
 
@@ -98,7 +98,9 @@
 <p><b>GainRatio</b> $=\dfrac{\text{Gain}}{\text{SplitInfo}}$, $\text{SplitInfo}=-\sum_v\dfrac{|T_v|}{|T|}\log_2\dfrac{|T_v|}{|T|}$ (C4.5) — IG thiên vị thuộc tính nhiều giá trị (mã số), GainRatio sửa.</p>
 <p class="g">VD slide (0.4/0.5/0.1): entropy 1.36 · Gini $\tfrac12(1-0.42)=0.29$ · phân loại sai 0.5.</p>
 <p class="t">Quên nhân trọng số $|T_v|/|T|$ khi tính sau chia. Cây quá sâu ⇒ quá khớp ⇒ tỉa.</p>
-<p>Tiền tỉa = dừng sớm (ngưỡng $\Delta i$, độ sâu). Hậu tỉa (C4.5) = cây đầy đủ rồi thay cây con bằng lá nếu sai số kiểm định không tăng.</p></div>
+<p class="t">⚑ $P(\omega_j)=\dfrac{\#\text{mẫu lớp }j\text{ Ở NÚT}}{\#\text{mẫu ở nút}}$ (tỉ lệ, $\sum_j=1$), không phải số mẫu toàn tập. $K$ lớp chia đều: entropy $=\log_2K$ (2 lớp 1, 4 lớp <b>2</b>), Gini $1-\frac1K$ (4 lớp 0.75). Gini sau chia: Gini từng nhánh → nhân $\frac{|T_v|}{|T|}$ → cộng → chọn nhỏ nhất.</p>
+<p>Tiền tỉa = dừng sớm (ngưỡng $\Delta i$, độ sâu). Hậu tỉa (C4.5) = cây đầy đủ rồi thay cây con bằng lá nếu sai số kiểm định không tăng.</p>
+<p class="t">⚑ Tiền tỉa KHÔNG cho cây mọc hết (đó là hậu tỉa). Tỉa để GIẢM sai số kiểm định (giảm quá khớp), dùng cho cả cây phân lớp.</p></div>
 
 <h3>A3. Hồi quy tuyến tính</h3>
 <div class="b"><p><b>Mean normalization:</b> $x'=\dfrac{x-\mu}{s}$ · <b>Min-max:</b> $x'=\dfrac{x-\min}{\max-\min}\in[0,1]$ <span class="k">($\mu$ TB cột; $s=\max-\min$ hoặc độ lệch chuẩn; không chuẩn hóa $x_0$)</span></p>
@@ -108,7 +110,10 @@
 <p><b>Normal equation:</b> $\theta=(X^TX)^{-1}X^Ty$ <span class="k">($X$ cỡ $m\times(n+1)$, cột đầu toàn 1; $y$ vectơ nhãn)</span></p>
 <p><b>Nghịch đảo 2×2:</b> $\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\dfrac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$</p>
 <p class="t">$X^TX$ suy biến khi đặc trưng phụ thuộc tuyến tính (m² và feet²) hoặc $m\le n$ ⇒ bỏ đặc trưng thừa / regularize / pinv.</p>
-<p>Normal eq: không cần $\alpha$, không lặp, nghịch đảo $O(n^3)$ ⇒ $n$ rất lớn ($10^6$) dùng GD ($O(mn)$/vòng). $\alpha$ lớn ⇒ $J$ tăng/dao động; nhỏ ⇒ chậm.</p></div>
+<p>Normal eq: không cần $\alpha$, không lặp, nghịch đảo $O(n^3)$ ⇒ $n$ rất lớn ($10^6$) dùng GD ($O(mn)$/vòng). $\alpha$ lớn ⇒ $J$ tăng/dao động; nhỏ ⇒ chậm.</p>
+<p class="t">⚑ Sau mean normalization TB cột mới $=0$. $J$: nhớ chia $2m$ ($m$ số mẫu). GD: $\theta_0$ nhân $x_0=1$, $\theta_1$ nhân THÊM $x^{(i)}$; tính mọi đạo hàm bằng $\theta$ cũ rồi mới gán. $n$ tăng 10 lần ⇒ nghịch đảo $O(n^3)$ tăng <b>1000</b> lần.</p>
+<p class="t">⚑ 1 đặc trưng: $X^TX=\begin{bmatrix}m&\sum x\\\sum x&\sum x^2\end{bmatrix}$, $X^Ty=\begin{bmatrix}\sum y\\\sum xy\end{bmatrix}$; kiểm tra: $\theta_1=\dfrac{S_{xy}}{S_{xx}}=\dfrac{\sum(x-\bar x)(y-\bar y)}{\sum(x-\bar x)^2}$, $\theta_0=\bar y-\theta_1\bar x$.</p>
+<p class="t">⚑ Hồi quy đa thức $\theta_0+\theta_1x+\theta_2x^2+\theta_3x^3$ vẫn là <b>tuyến tính theo $\theta$</b> (đặt $x_k=x^k$); $x^3$ rất lớn ⇒ càng phải chuẩn hóa.</p></div>
 
 <h3>A4. Hồi quy logistic</h3>
 <div class="b"><p><b>Giả thuyết:</b> $h_\theta(x)=g(\theta^Tx)=\dfrac{1}{1+e^{-\theta^Tx}}=P(y=1|x;\theta)$; $g'(z)=g(1-g)\le\frac14$</p>
@@ -117,7 +122,9 @@
 <p><b>Đạo hàm:</b> $\dfrac{\partial J}{\partial\theta_j}=\dfrac1m\sum_i(h_\theta(x^{(i)})-y^{(i)})x_j^{(i)}$ (giống tuyến tính, $h$ khác)</p>
 <p><b>Biên quyết định:</b> $y=1\iff h\ge0.5\iff\theta^Tx\ge0$</p>
 <p><b>One-vs-all</b> ($K$ lớp): $h_\theta^{(k)}(x)=P(y=k|x;\theta)$, $\hat y=\arg\max_kh_\theta^{(k)}(x)$</p>
-<p><b>Odds</b> $=\dfrac{h}{1-h}=e^{\theta^Tx}$, log-odds $\log\dfrac h{1-h}=\theta^Tx$; $\dfrac{\text{odds}_{mới}}{\text{odds}_{cũ}}=e^{\theta_j\Delta x_j}$ (nhân, không cộng). One-vs-one: $\binom K2$ bộ.</p></div>
+<p><b>Odds</b> $=\dfrac{h}{1-h}=e^{\theta^Tx}$, log-odds $\log\dfrac h{1-h}=\theta^Tx$; $\dfrac{\text{odds}_{mới}}{\text{odds}_{cũ}}=e^{\theta_j\Delta x_j}$ (nhân, không cộng). One-vs-one: $\binom K2$ bộ.</p>
+<p class="t">⚑ $g(0)=0.5$, $g'(0)=0.25$ = giá trị LỚN NHẤT của $g'$. $\theta^Tx=0$ ⇒ $h=0.5$, điểm nằm ĐÚNG trên biên; $|\theta^Tx|$ lớn ⇒ xa biên. Dự đoán: $z=\theta_0+\theta_1x_1+\theta_2x_2$ (nhớ $\theta_0$) → $h=g(z)$ → odds $=e^z$ → nhãn 1 nếu $z\ge0$.</p>
+<p class="t">⚑ $y=1$: Cost $=-\ln h$ ($-\ln0.9=0.1054$); $y=0$: Cost $=-\ln(1-h)$; tự tin mà sai ($h\to1$ khi $y=0$) ⇒ Cost $\to+\infty$. log là ln.</p></div>
 
 <h3>A5. Quá khớp, Regularization, Bias–Variance</h3>
 <div class="b"><p class="k">KH: $J_{train},J_{cv},J_{test}$ sai số tập huấn luyện / kiểm định / kiểm tra; $d$ bậc đa thức; $L=\mathrm{diag}(0,1,\dots,1)$ cỡ $(n+1)\times(n+1)$.</p>
@@ -128,21 +135,16 @@
 <table><tr><th></th><th>High bias (underfit)</th><th>High variance (overfit)</th></tr>
 <tr><td>Dấu hiệu</td><td>$J_{train}\approx J_{cv}$, cùng cao</td><td>$J_{train}\ll J_{cv}$</td></tr>
 <tr><td>Sửa</td><td>+ đặc trưng / đa thức, giảm $\lambda$</td><td>+ dữ liệu, tăng $\lambda$, bớt đặc trưng</td></tr></table>
-<p>$\lambda$ quá lớn ⇒ underfit. Learning curve sát nhau ở mức cao ⇒ thêm dữ liệu vô ích; khe hở lớn, $J_{cv}$ còn giảm ⇒ có ích. <span class="t">Chọn $\lambda,d$ bằng $J_{cv}$, KHÔNG bằng $J_{test}$.</span> Train học $\theta$ · CV chọn: $d^*=\arg\min_dJ_{cv}(d)$ · test chỉ báo cáo.</p></div>
+<p>$\lambda$ quá lớn ⇒ underfit. Learning curve sát nhau ở mức cao ⇒ thêm dữ liệu vô ích; khe hở lớn, $J_{cv}$ còn giảm ⇒ có ích. <span class="t">Chọn $\lambda,d$ bằng $J_{cv}$, KHÔNG bằng $J_{test}$.</span> Train học $\theta$ · CV chọn: $d^*=\arg\min_dJ_{cv}(d)$ · test chỉ báo cáo.</p>
+<p class="t">⚑ Không phạt $\theta_0$ vì nó chỉ dịch đồ thị lên/xuống, không làm mô hình uốn lượn. $\lambda$ cực lớn ($10^{10}$) ⇒ $\theta_1..\theta_n\approx0$, $h\approx\theta_0$ (đường ngang) ⇒ underfit. $J$ có phạt: $\frac1{2m}[\sum(h-y)^2+\lambda\sum_{j\ge1}\theta_j^2]$ — phạt nằm TRONG ngoặc.</p></div>
 
-<h3>A8. Support Vector Machine</h3>
-<div class="b"><p><b>Mục tiêu:</b> $\min_\theta C\sum_i\big[y^{(i)}\text{cost}_1(\theta^Tx^{(i)})+(1-y^{(i)})\text{cost}_0(\theta^Tx^{(i)})\big]+\dfrac12\sum_{j=1}^n\theta_j^2$</p>
-<p class="k">KH: $\text{cost}_1(z)=\max(0,1-z)$ (=0 khi $z\ge1$); $\text{cost}_0(z)=\max(0,1+z)$ (=0 khi $z\le-1$); $C\approx\dfrac1\lambda$; $y\in\{0,1\}$; $w,b$ pháp tuyến, hệ số tự do.</p>
-<p>Lề $=\dfrac2{\|w\|}$ · k/c $x$→siêu phẳng $=\dfrac{|w^Tx+b|}{\|w\|}$ · $|f(x)|\lt1$ ⇒ trong lề. Muốn $\theta^Tx\ge1$ nếu $y=1$, $\le-1$ nếu $y=0$ ⇒ lề lớn. $C$ lớn (≈$\lambda$ nhỏ) ⇒ lề hẹp, nhạy ngoại lai, variance cao; $C$ nhỏ ⇒ lề rộng, underfit.</p>
-<p><b>Kernel Gauss:</b> $f_i=\text{sim}(x,l^{(i)})=\exp\!\Big(-\dfrac{\|x-l^{(i)}\|^2}{2\sigma^2}\Big)$; $\hat y=1\iff\theta^Tf=\theta_0+\sum_i\theta_if_i\ge0$</p>
-<p class="k">KH: $l^{(i)}$ landmark (= các $x^{(i)}$ ⇒ $m$ đặc trưng $f$); gần ⇒ $f\approx1$, xa ⇒ $f\approx0$.</p>
-<p>$\sigma^2$ lớn ⇒ mượt, bias↑ variance↓; nhỏ ⇒ ngược lại. Chuẩn hóa đặc trưng trước kernel Gauss. Tách tuyến tính: 1D = 1 ngưỡng, 2D = đường thẳng, nD = siêu phẳng. <span class="g">$n\gg m$ ⇒ logistic/SVM tuyến tính; $n$ nhỏ, $m$ vừa ⇒ Gauss; $m$ rất lớn ⇒ thêm đặc trưng + tuyến tính.</span></p></div>
 <h3>A6. Mạng nơ-ron: biểu diễn & lan truyền tiến</h3>
 <div class="b"><p class="k">KH: $a^{(l)}$ kích hoạt lớp $l$; $s_l$ số nơ-ron lớp $l$ (không tính bias); $\Theta^{(l)}\in\mathbb R^{s_{l+1}\times(s_l+1)}$ trọng số $l\to l+1$, cột đầu = bias; $g$ hàm kích hoạt; $L$ số lớp.</p>
 <p>$a^{(1)}=x$; $z^{(l+1)}=\Theta^{(l)}a^{(l)}$ (thêm $a_0^{(l)}=1$, tức $\Theta^{(l)}[1;a^{(l)}]$); $a^{(l+1)}=g(z^{(l+1)})$; $h_\Theta(x)=a^{(L)}$</p>
 <p class="g"><b>Số tham số</b> $=\sum_{l=1}^{L-1}(s_l+1)s_{l+1}$ (400–25–10: 10025+260=10285)</p>
 <p>Cổng $h=g(\theta_0+\theta_1x_1+\theta_2x_2)$, $g\approx1$ khi $z\gg0$: AND $(-30,20,20)$, OR $(-10,20,20)$, NOR $(10,-20,-20)$, NOT $(10,-20)$; XNOR = OR(AND, NOR). XOR cần lớp ẩn. Không phi tuyến ⇒ nhiều lớp = 1 lớp.</p>
-<p class="t">$\Theta$ cỡ (số nơ-ron lớp sau) × (lớp trước + 1). Sigmoid $g'\le0.25$ ⇒ mạng sâu dễ vanishing gradient.</p></div>
+<p class="t">$\Theta$ cỡ (số nơ-ron lớp sau) × (lớp trước + 1). Sigmoid $g'\le0.25$ ⇒ mạng sâu dễ vanishing gradient.</p>
+<p class="t">⚑ VD 4–6–3: $\Theta^{(1)}$ $6\times5$, $\Theta^{(2)}$ $3\times7$. XNOR 2–2–1: $g(\ge10)\approx1$, $g(\le-10)\approx0$; hàng 1 của $\Theta^{(1)}$ = AND, hàng 2 = NOR, $\Theta^{(2)}$ = OR ⇒ $(0,0)\to1,(0,1)\to0,(1,0)\to0,(1,1)\to1$.</p></div>
 
 </div></section>
 
@@ -155,8 +157,18 @@
 <p>$\delta^{(L)}=a^{(L)}-y$ · $\delta^{(l)}=(\Theta^{(l)})^T\delta^{(l+1)}\odot g'(z^{(l)})$, sigmoid: $g'(z^{(l)})=a^{(l)}\odot(1-a^{(l)})$ (bỏ thành phần bias; không có $\delta^{(1)}$)</p>
 <p>$\dfrac{\partial L}{\partial\Theta^{(l)}_{ij}}=a^{(l)}_j\delta^{(l+1)}_i$ (lớp 1: $a_j=x_j$) · $\Delta^{(l)}_{ij}{+}{=}\,a^{(l)}_j\delta^{(l+1)}_i$ · $D^{(l)}_{ij}=\frac1m\Delta^{(l)}_{ij}+\frac\lambda m\Theta^{(l)}_{ij}$ ($j\ne0$), $\frac1m\Delta^{(l)}_{ij}$ ($j=0$)</p>
 <p><b>Grad check:</b> $\dfrac{\partial J}{\partial\theta_i}\approx\dfrac{J(\theta+\varepsilon e_i)-J(\theta-\varepsilon e_i)}{2\varepsilon}$, $\varepsilon\approx10^{-4}$, xong thì tắt.</p>
-<p class="t">Khởi tạo toàn 0 ⇒ nơ-ron ẩn giống nhau ⇒ $\Theta^{(l)}_{ij}\sim U[-\varepsilon_{init},\varepsilon_{init}]$. ReLU có $z\lt0$ ⇒ $g'=0$ ⇒ gradient vào &amp; ra $=0$. Qua $n$ lớp sigmoid $\prod g'\le0.25^n$ ($0.25^{10}\approx9.54\cdot10^{-7}$; $0.5^{10}$ là bẫy).</p></div>
+<p class="t">Khởi tạo toàn 0 ⇒ nơ-ron ẩn giống nhau ⇒ $\Theta^{(l)}_{ij}\sim U[-\varepsilon_{init},\varepsilon_{init}]$. ReLU có $z\lt0$ ⇒ $g'=0$ ⇒ gradient vào &amp; ra $=0$. Qua $n$ lớp sigmoid $\prod g'\le0.25^n$ ($0.25^{10}\approx9.54\cdot10^{-7}$; $0.5^{10}$ là bẫy).</p>
+<p class="t">⚑ $J(\Theta)$ không lồi nhưng vẫn khả vi ⇒ GD có thể dừng ở cực tiểu địa phương, thường vẫn tốt. Bỏ $\delta_0$ vì $a_0=1$ là hằng, không có $z$; trọng số ĐI RA từ bias vẫn có gradient $\delta_i^{(l+1)}\cdot1$. Grad check: $2\times$#tham số lần tính $J$ (10 000 ⇒ 20 000).</p>
+<p class="t">⚑ Thứ tự 2–2–1: $z^{(2)}=\Theta^{(1)}[1;x]$ → $a^{(2)}=g(z^{(2)})$ → $h=g(\Theta^{(2)}[1;a^{(2)}])$ → $\delta^{(3)}=h-y$ → $\delta^{(2)}_i=\Theta^{(2)}_{1i}\delta^{(3)}a_i(1-a_i)$ (cột $i\ge1$, bỏ cột 0) → $\frac{\partial L}{\partial\Theta^{(2)}_{1j}}=\delta^{(3)}a^{(2)}_j$ ($a_0=1$) → $\frac{\partial L}{\partial\Theta^{(1)}_{ij}}=\delta^{(2)}_ix_j$. Chỉ số $j=0$ là cột bias.</p></div>
 
+<h3>A8. Support Vector Machine</h3>
+<div class="b"><p><b>Mục tiêu:</b> $\min_\theta C\sum_i\big[y^{(i)}\text{cost}_1(\theta^Tx^{(i)})+(1-y^{(i)})\text{cost}_0(\theta^Tx^{(i)})\big]+\dfrac12\sum_{j=1}^n\theta_j^2$</p>
+<p class="k">KH: $\text{cost}_1(z)=\max(0,1-z)$ (=0 khi $z\ge1$); $\text{cost}_0(z)=\max(0,1+z)$ (=0 khi $z\le-1$); $C\approx\dfrac1\lambda$; $y\in\{0,1\}$; $w,b$ pháp tuyến, hệ số tự do.</p>
+<p>Lề $=\dfrac2{\|w\|}$ · k/c $x$→siêu phẳng $=\dfrac{|w^Tx+b|}{\|w\|}$ · $|f(x)|\lt1$ ⇒ trong lề. Muốn $\theta^Tx\ge1$ nếu $y=1$, $\le-1$ nếu $y=0$ ⇒ lề lớn. $C$ lớn (≈$\lambda$ nhỏ) ⇒ lề hẹp, nhạy ngoại lai, variance cao; $C$ nhỏ ⇒ lề rộng, underfit.</p>
+<p><b>Kernel Gauss:</b> $f_i=\text{sim}(x,l^{(i)})=\exp\!\Big(-\dfrac{\|x-l^{(i)}\|^2}{2\sigma^2}\Big)$; $\hat y=1\iff\theta^Tf=\theta_0+\sum_i\theta_if_i\ge0$</p>
+<p class="k">KH: $l^{(i)}$ landmark (= các $x^{(i)}$ ⇒ $m$ đặc trưng $f$); gần ⇒ $f\approx1$, xa ⇒ $f\approx0$.</p>
+<p>$\sigma^2$ lớn ⇒ mượt, bias↑ variance↓; nhỏ ⇒ ngược lại. Chuẩn hóa đặc trưng trước kernel Gauss. Tách tuyến tính: 1D = 1 ngưỡng, 2D = đường thẳng, nD = siêu phẳng. <span class="g">$n\gg m$ ⇒ logistic/SVM tuyến tính; $n$ nhỏ, $m$ vừa ⇒ Gauss; $m$ rất lớn ⇒ thêm đặc trưng + tuyến tính.</span></p>
+<p class="t">⚑ Kernel: nhãn 1 khi $\theta^Tf\ge\mathbf 0$ (ngưỡng 0, KHÔNG phải 0.5). Nhân đôi $C$ ≈ chia đôi $\lambda$ (ít regularization). $\text{cost}_1(0.5)=0.5$: đúng phía nhưng trong lề vẫn phạt. Ngưỡng slide: $n\ge m$ (vd $n$=10 000, $m$=10–1000) ⇒ tuyến tính; $n$=1–1000, $m$=10–10 000 ⇒ Gauss (vd $n$=50, $m$=5000); $m$=50 000+ ⇒ thêm đặc trưng + tuyến tính.</p></div>
 <div class="tch">THẦY LÂN (B1–B7)</div>
 <div class="b kbox"><b>KH Lân:</b> $w$ trọng số, $b$ bias · $\sigma$ sigmoid · $\eta$ tốc độ học · $\mathcal L$ mất mát · $g_t=\nabla_\theta L_t$ gradient bước $t$ · $N$ số mẫu (B4) · vectơ là vectơ CỘT.</div>
 
@@ -188,6 +200,11 @@
 <p><b>Adam+L2:</b> $g\leftarrow g+\lambda\theta$ (bị chia $\sqrt{\hat v}$) · <b>AdamW:</b> $\theta\leftarrow\theta-\eta\Big(\dfrac{\hat m_t}{\sqrt{\hat v_t+\epsilon}}+\lambda\theta\Big)$</p>
 <p>Early stopping (dừng khi loss validation hết giảm), dropout, BatchNorm, gradient clipping. Xavier $\mathrm{Var}=\dfrac1{n_{in}}$, He $\dfrac2{n_{in}}$.</p></div>
 
+</div></section>
+
+<!-- ===================== TỜ 2 – MẶT TRƯỚC ===================== -->
+<section class="sheet"><span class="lab">Tờ 2 · mặt trước</span><div class="cols">
+
 <h3>B7. Mạng nơ-ron tích chập – CNN</h3>
 <div class="b"><p class="k">KH: ảnh vào $N\times N\times D$; bộ lọc $F\times F\times D$; $K$ số bộ lọc (= kênh ra); $S$ stride; $P$ padding; ra $M\times M\times K$; $C$ số kênh; $L$ số lớp.</p>
 <p><b>Tích chập</b> (cross-correlation, KHÔNG lật): $Y_{ij}=\sum_{u,v}X_{i+u,j+v}K_{uv}$</p>
@@ -195,20 +212,6 @@
 <p class="g">3 lớp 3×3 ≡ RF 7×7 nhưng $27C^2\lt49C^2$, thêm phi tuyến.</p>
 <p><b>Pooling</b> $F\times F$: $Y^{max}_{ij}=\max_{\text{khối}}X_{uv}$, $Y^{avg}_{ij}=\frac1{F^2}\sum_{\text{khối}}X_{uv}$; ra $\frac{N-F}S+1$, 0 tham số, giữ số kênh. Ngược: max → $\frac{\partial L}{\partial x_i}=\frac{\partial L}{\partial y}$ nếu $i=\arg\max$, 0 còn lại; avg → chia đều $\frac{g}{F^2}$.</p>
 <p><b>Conv 1×1:</b> $(D+1)K$ tham số. <span class="d">◇ Depthwise separable: $F^2D+DK$ so với $F^2DK$. Flatten→FC $(HWC)n+n$; GAP→FC $Cn+n$.</span> Đẳng biến $f(T_sx)=T_sf(x)$; bất biến $f(T_sx)=f(x)$ gần đúng sau pooling; không với phép quay ($T_s$: dịch $s$ pixel). LeNet, AlexNet (ReLU, dropout), VGG, GoogLeNet, ResNet (skip). <span class="t">Quên +1 bias.</span></p></div>
-<h3>Số & checklist bẫy</h3>
-<div class="b"><p>$e\approx2.71828$, $e^2\approx7.389$, $e^{0.8}\approx2.2255$, $\ln2\approx0.6931$, $\ln300\approx5.7038$, $\sigma(\pm4.6)\approx0.99/0.01$.</p>
-<ul>
-<li>$\frac1{2m}$ hay $\frac12$; $\lambda$ hay $\frac\lambda2$; Gini dạng ½ hay không; số tham số có +1 bias.</li>
-<li>Softmax: $\partial L/\partial a$ cộng qua mọi lớp ra. Max-pool ngược ≠ avg-pool.</li>
-<li>Markov: giải hệ. HMM: chuỗi hợp lệ $\pi_{q_1}\prod a\gt0$ (Bakis: ít hơn $N^T$ nhiều). $\psi$ không nhân $b$, $\delta$ có nhân $b$; $\xi$ chia $P(O)=\sum_i\alpha_t(i)\beta_t(i)$.</li>
-<li>Bayes nhiều HMM: nhân tiên nghiệm rồi chuẩn hóa. Giữ nhiều chữ số ở giữa, làm tròn 4 chữ số ở bước cuối.</li>
-</ul></div>
-
-</div></section>
-
-<!-- ===================== TỜ 2 – MẶT TRƯỚC ===================== -->
-<section class="sheet"><span class="lab">Tờ 2 · mặt trước</span><div class="cols">
-
 <h3>B1. Chuỗi Markov (Lân)</h3>
 <div class="b"><p class="k">KH: $X_n$ trạng thái bước $n$; $P=(P_{ij})$; $p(n)$ phân phối bước $n$, $p_i(0)=P[X_0=i]$; $\pi$ phân phối dừng; $m_i$ thời gian quay lại TB; $D$ tập đích; $a$ trạng thái hấp thụ đích.</p>
 <p><b>Tính Markov:</b> $P(X_{n+1}=j|X_n=i,X_{n-1},..,X_0)=P(X_{n+1}=j|X_n=i)=P_{ij}$, $\sum_jP_{ij}=1$</p>
@@ -326,6 +329,15 @@
 <div class="b"><p class="k">KH: $x$ điểm cần đoán; $z$ điểm huấn luyện; $N$ số điểm; $D$ số chiều; $K$ số láng giềng.</p>
 <p>$d(x,z)=\sqrt{\sum_j(x_j-z_j)^2}$; $\hat y$ = đa số nhãn của $K$ điểm gần nhất. Vét cạn $O(ND)$/truy vấn; KD-Tree (chia theo trục, $D$ thấp), Ball-Tree (chia theo siêu cầu). $K=1$: lỗi train 0, variance cao; $K$↑: mượt, bias↑; $K=N$ ⇒ $\hat y=\arg\max_c\#\{i:y_i=c\}$ mọi điểm. <span class="t">Phải chuẩn hóa (thang đo lớn lấn át khoảng cách); $D$ rất cao ⇒ cây tìm kiếm mất hiệu quả (lời nguyền số chiều).</span></p>
 <p><b>PCA</b> <span class="d">◇</span>: giữ $k$ nhỏ nhất với $\frac{\sum_{i\le k}\lambda_i}{\sum_{i\le n}\lambda_i}\ge0.9$ ($\lambda_i$ trị riêng hiệp phương sai, giảm dần = phương sai theo thành phần chính $i$).</p></div>
+
+<h3>Số & checklist bẫy</h3>
+<div class="b"><p>$e\approx2.71828$, $e^2\approx7.389$, $e^{0.8}\approx2.2255$, $\ln2\approx0.6931$, $\ln300\approx5.7038$, $\sigma(\pm4.6)\approx0.99/0.01$.</p>
+<ul>
+<li>$\frac1{2m}$ hay $\frac12$; $\lambda$ hay $\frac\lambda2$; Gini dạng ½ hay không; số tham số có +1 bias.</li>
+<li>Softmax: $\partial L/\partial a$ cộng qua mọi lớp ra. Max-pool ngược ≠ avg-pool.</li>
+<li>Markov: giải hệ. HMM: chuỗi hợp lệ $\pi_{q_1}\prod a\gt0$ (Bakis: ít hơn $N^T$ nhiều). $\psi$ không nhân $b$, $\delta$ có nhân $b$; $\xi$ chia $P(O)=\sum_i\alpha_t(i)\beta_t(i)$.</li>
+<li>Bayes nhiều HMM: nhân tiên nghiệm rồi chuẩn hóa. Giữ nhiều chữ số ở giữa, làm tròn 4 chữ số ở bước cuối.</li>
+</ul></div>
 
 </div></section>
 </div>

@@ -57,13 +57,13 @@
 
 <details class="topic" id="lt-A1" open><summary>A1. Tổng quan học máy (B1 – ghi chép buổi 1)</summary><div class="body">
 <div class="lesson"><div class="lesson-h">📖 Hiểu từ đầu đến cuối</div>
-<section class="step"><h4 class="step-h"><span>1</span>Vì sao cần học máy?</h4>
+<section class="step" id="lt-A1-s1"><h4 class="step-h"><span>1</span>Vì sao cần học máy?</h4>
 <p>Thử viết chương trình nhận ra chữ "a" viết tay: nét cong bao nhiêu, nghiêng bao nhiêu thì là "a"? Mỗi người viết một kiểu, nên luật viết tay sẽ không bao giờ đủ. <b>Học máy</b> (Machine Learning) đổi cách làm. Thay vì người viết luật, ta đưa cho máy <b>dữ liệu</b>. Máy dùng một <b>mô hình</b> (phương thức học) để rút ra quy luật. Sau khi huấn luyện, máy có được <b>tri thức</b> (knowledge) và dùng tri thức đó để xử lý dữ liệu mới.</p>
 <div class="formula">Dữ liệu nghiên cứu → Mô hình (phương thức) → Máy đã huấn luyện, có <b>knowledge</b></div>
 <p>Phần Thầy Trang gồm: cây quyết định, hồi quy tuyến tính và logistic, mạng nơ-ron, SVM. Tài liệu tham khảo: machinelearningcoban.com.</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>2</span>Học máy nằm ở đâu giữa các ngành gần nó</h4>
+<section class="step" id="lt-A1-s2"><h4 class="step-h"><span>2</span>Học máy nằm ở đâu giữa các ngành gần nó</h4>
 <p>Các lĩnh vực Machine Learning, Statistics (thống kê), Pattern Recognition, Neural Computation và Data Mining <b>giao nhau</b>, và tất cả đều nằm trong <b>Artificial Intelligence</b> (trí tuệ nhân tạo). Ba thuật ngữ hay bị lẫn với nhau:</p>
 <ul>
 <li><b>Pattern recognition</b> (nhận dạng mẫu): nhận ra một mẫu thuộc loại nào. Mô hình cần knowledge, và knowledge đó học được nhờ machine learning.</li>
@@ -72,7 +72,7 @@
 </ul>
 </section>
 
-<section class="step"><h4 class="step-h"><span>3</span>Hai kiểu học chính: có nhãn và không nhãn</h4>
+<section class="step" id="lt-A1-s3"><h4 class="step-h"><span>3</span>Hai kiểu học chính: có nhãn và không nhãn</h4>
 <p><b>Học có giám sát</b> (supervised learning): mỗi mẫu huấn luyện là một cặp $(x,y)$, gồm đầu vào $x$ và đáp án $y$. Máy học một ánh xạ $h: x\mapsto y$, gọi là <b>giả thuyết</b> hay mô hình. Tùy loại đáp án:</p>
 <ul>
 <li>$y$ <b>rời rạc</b> (thư rác / thư thường) thì gọi là bài <b>phân lớp</b> (classification);</li>
@@ -82,7 +82,7 @@
 <div class="sym"><b>Ký hiệu.</b> $x$: vector đặc trưng của một mẫu. $y$: nhãn. $m$: số mẫu huấn luyện. $(x^{(i)},y^{(i)})$: mẫu thứ $i$.</div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>4</span>Một hệ nhận dạng chạy qua những khâu nào</h4>
+<section class="step" id="lt-A1-s4"><h4 class="step-h"><span>4</span>Một hệ nhận dạng chạy qua những khâu nào</h4>
 <p>Trong thực tế, mô hình học chỉ là một khâu trong cả một dây chuyền:</p>
 <div class="formula">Input → Sensing → Pre-processing → Segmentation &amp; labeling → <b>Feature extraction</b> → Post-processing → Classification/Recognition → Decision <span class="fnote">(thứ tự theo slide)</span></div>
 <ul>
@@ -97,11 +97,11 @@
 <figure class="fig" data-fig="pipeline" ><figcaption>Học có giám sát: cho máy xem ví dụ có đáp án, rồi kiểm tra trên dữ liệu nó chưa từng thấy.</figcaption></figure>
 </section>
 
-<section class="step"><h4 class="step-h"><span>5</span>Phân lớp nhìn bằng hình học: chia không gian đặc trưng</h4>
+<section class="step" id="lt-A1-s5"><h4 class="step-h"><span>5</span>Phân lớp nhìn bằng hình học: chia không gian đặc trưng</h4>
 <p>Mỗi mẫu là một điểm $x$ trong <b>không gian đặc trưng</b>. Một bộ phân lớp thực chất là cách <b>chia không gian này thành các vùng quyết định</b> $R_1,R_2,\dots$: điểm rơi vào vùng $R_k$ thì được gán lớp $k$. Đường ranh giữa các vùng gọi là <b>biên quyết định</b>. Biên có thể <b>tuyến tính</b> (đường thẳng, mặt phẳng), như hồi quy logistic hay SVM tuyến tính, hoặc <b>cong</b>, như mạng nơ-ron, SVM dùng kernel hay KNN.</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>6</span>Tiêu chuẩn thật sự: tổng quát hóa</h4>
+<section class="step" id="lt-A1-s6"><h4 class="step-h"><span>6</span>Tiêu chuẩn thật sự: tổng quát hóa</h4>
 <p>Học thuộc dữ liệu cũ thì chưa đủ. Mục tiêu là làm đúng trên dữ liệu <b>chưa từng thấy</b>; khả năng đó gọi là <b>tổng quát hóa</b> (generalization). Vì vậy dữ liệu được chia thành ba phần:</p>
 <ul>
 <li><b>tập huấn luyện</b> (train): để học;</li>
@@ -118,7 +118,7 @@
 
 <details class="topic" id="lt-A2"><summary>A2. Cây quyết định (B2 – Chương 5)</summary><div class="body">
 <div class="lesson"><div class="lesson-h">📖 Hiểu từ đầu đến cuối</div>
-<section class="step"><h4 class="step-h"><span>1</span>Bài toán: học ra một chuỗi câu hỏi "nếu… thì…"</h4>
+<section class="step" id="lt-A2-s1"><h4 class="step-h"><span>1</span>Bài toán: học ra một chuỗi câu hỏi "nếu… thì…"</h4>
 <p>Dữ liệu là một bảng: mỗi dòng là một mẫu, mỗi cột là một <b>thuộc tính</b> (attribute) như Trời, Gió, Độ ẩm, và cột cuối là <b>nhãn lớp</b> $\omega$ (Có đi chơi / Không). Ta muốn máy học ra một bộ luật mà người đọc được bằng mắt. <b>Cây quyết định</b> (decision tree) chính là bộ luật đó vẽ thành cây:</p>
 <ul>
 <li><b>nút trong</b> = một câu hỏi về một thuộc tính ("Trời = ?");</li>
@@ -129,7 +129,7 @@
 <p>Với thuộc tính số, câu hỏi thường có dạng <b>song song trục</b> (axis-parallel) $x_i\le c$, cắt không gian bằng các đường thẳng đứng hoặc nằm ngang. Dạng tổng quát hơn là <b>phân chia xiên</b> (oblique) $\sum_i a_ix_i\le c$, cắt bằng đường nghiêng: linh hoạt hơn nhưng khó tìm và khó đọc hơn.</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>2</span>Câu hỏi then chốt: hỏi thuộc tính nào trước?</h4>
+<section class="step" id="lt-A2-s2"><h4 class="step-h"><span>2</span>Câu hỏi then chốt: hỏi thuộc tính nào trước?</h4>
 <p>Một câu hỏi tốt là câu hỏi chia xong thì mỗi nhóm <b>gần như chỉ còn một lớp</b>. Một nhóm như vậy gọi là <b>thuần</b> (pure). Muốn so sánh các câu hỏi, ta cần một con số đo xem một nút <b>lẫn lộn</b> tới mức nào. Con số đó gọi là <b>độ vẩn đục</b> (impurity) $i(N)$. Có ba cách đo:</p>
 <div class="formula">$$\text{Entropy: } i(N)=-\sum_j P(\omega_j)\log_2P(\omega_j)$$
 $$\text{Gini (slide): } i(N)=\sum_{i\ne j}P(\omega_i)P(\omega_j)=\tfrac12\Big[1-\sum_jP(\omega_j)^2\Big]$$
@@ -145,7 +145,7 @@ $$\text{Misclassification: } i(N)=1-\max_jP(\omega_j)$$</div>
 <figure class="fig" data-fig="entropy" ><figcaption>Kéo thanh trượt: nút càng lẫn lộn thì Entropy và Gini càng cao; nút toàn một màu thì bằng 0.</figcaption></figure>
 </section>
 
-<section class="step"><h4 class="step-h"><span>3</span>Chấm điểm một phép chia: Information Gain</h4>
+<section class="step" id="lt-A2-s3"><h4 class="step-h"><span>3</span>Chấm điểm một phép chia: Information Gain</h4>
 <p>Chia nút $T$ theo thuộc tính $a$ sẽ được các nút con $T_v$, mỗi giá trị $v$ của $a$ cho một nút con. Độ vẩn đục "sau khi chia" là <b>trung bình có trọng số</b> độ vẩn đục của các con. Nhánh nào nhiều mẫu hơn thì có trọng lượng lớn hơn. Phần độ vẩn đục giảm được slide gọi là <b>mức giảm vẩn đục</b> $\Delta i(N)$; khi đo bằng entropy, nó chính là <b>độ lợi thông tin</b> (Information Gain):</p>
 <div class="formula">$$\Delta i(N)=i(N)-P_L\,i(N_L)-(1-P_L)\,i(N_R)$$
 $$\text{Gain}(T,a)=i(T)-\sum_v\frac{|T_v|}{|T|}\,i(T_v)$$
@@ -165,7 +165,7 @@ $$\text{Gini}_{split}(T,a)=\sum_v\frac{|T_v|}{|T|}\,\text{Gini}(T_v)$$</div>
 </ul></div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>4</span>Dựng cả cây: thuật toán ID3</h4>
+<section class="step" id="lt-A2-s4"><h4 class="step-h"><span>4</span>Dựng cả cây: thuật toán ID3</h4>
 <p><b>ID3</b> lặp lại bước 3 một cách <b>đệ quy</b>:</p>
 <ol>
 <li>Tại nút hiện tại, tính Gain cho mọi thuộc tính còn lại.</li>
@@ -180,7 +180,7 @@ $$\text{Gini}_{split}(T,a)=\sum_v\frac{|T_v|}{|T|}\,\text{Gini}(T_v)$$</div>
 <p>Trong ví dụ trên, nhánh Nắng đã thuần nên thành lá "Có" ngay. Nhánh Mưa (1 Có, 4 Không) còn lẫn, nên tiếp tục hỏi thuộc tính khác.</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>5</span>Một lỗ hổng của Gain, và cách C4.5 vá nó</h4>
+<section class="step" id="lt-A2-s5"><h4 class="step-h"><span>5</span>Một lỗ hổng của Gain, và cách C4.5 vá nó</h4>
 <p>Giả sử có cột <b>Mã khách hàng</b>, mỗi mẫu một mã khác nhau. Chia theo cột này được 8 nhánh, mỗi nhánh 1 mẫu nên thuần tuyệt đối. Gain $=1$, cao nhất có thể, nhưng câu hỏi này <b>không dùng được</b> cho khách hàng mới. Như vậy Information Gain <b>thiên vị thuộc tính có nhiều giá trị</b>.</p>
 <p><b>C4.5</b> sửa bằng cách chia Gain cho "độ phân mảnh" của chính phép chia:</p>
 <div class="formula">$$\text{GainRatio}(T,a)=\frac{\text{Gain}(T,a)}{\text{SplitInfo}(T,a)}$$
@@ -194,7 +194,7 @@ $$\text{SplitInfo}(T,a)=-\sum_v\frac{|T_v|}{|T|}\log_2\frac{|T_v|}{|T|}$$</div>
 </ul></div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>6</span>Cây quá sâu thì học thuộc cả nhiễu: quá khớp và tỉa cây</h4>
+<section class="step" id="lt-A2-s6"><h4 class="step-h"><span>6</span>Cây quá sâu thì học thuộc cả nhiễu: quá khớp và tỉa cây</h4>
 <p>Nếu cứ chia mãi tới khi mọi lá đều thuần, cây sẽ khớp cả những mẫu nhiễu. Khi đó sai số trên tập train tiếp tục giảm, nhưng sai số trên dữ liệu mới lại <b>tăng</b>. Đó là <b>quá khớp</b> (overfitting). Có hai cách chống quá khớp:</p>
 <ul>
 <li><b>Tiền tỉa</b> (pre-pruning, early stopping): dừng chia <b>ngay trong lúc dựng cây</b>, khi Gain nhỏ hơn một ngưỡng, khi nút có quá ít mẫu, hoặc khi đã chạm độ sâu tối đa. Cách này nhanh, nhưng có thể dừng quá sớm.</li>
@@ -211,7 +211,7 @@ $$\text{SplitInfo}(T,a)=-\sum_v\frac{|T_v|}{|T|}\log_2\frac{|T_v|}{|T|}$$</div>
 
 <details class="topic" id="lt-A3"><summary>A3. Hồi quy tuyến tính (B3)</summary><div class="body">
 <div class="lesson"><div class="lesson-h">📖 Hiểu từ đầu đến cuối</div>
-<section class="step"><h4 class="step-h"><span>1</span>Bài toán: đoán một con số từ các đặc trưng</h4>
+<section class="step" id="lt-A3-s1"><h4 class="step-h"><span>1</span>Bài toán: đoán một con số từ các đặc trưng</h4>
 <p>Muốn đoán giá nhà $y$ từ các đặc trưng $x_1$ (diện tích), $x_2$ (số phòng), …, $x_n$. Giả thuyết đơn giản nhất là giá nhà bằng một <b>tổng có trọng số</b> của các đặc trưng, cộng thêm một hằng số:</p>
 <div class="formula">$$h_\theta(x)=\theta_0+\theta_1x_1+\dots+\theta_nx_n=\theta^Tx\quad(\text{quy ước } x_0=1)$$</div>
 <div class="sym"><b>Ký hiệu.</b>
@@ -221,13 +221,13 @@ $$\text{SplitInfo}(T,a)=-\sum_v\frac{|T_v|}{|T|}\log_2\frac{|T_v|}{|T|}$$</div>
 </ul></div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>2</span>Chấm điểm một bộ $\theta$: hàm chi phí MSE</h4>
+<section class="step" id="lt-A3-s2"><h4 class="step-h"><span>2</span>Chấm điểm một bộ $\theta$: hàm chi phí MSE</h4>
 <p>Mỗi bộ $\theta$ là một đường (hay mặt phẳng). Để so sánh các bộ $\theta$, ta đo xem đường <b>lệch khỏi dữ liệu</b> bao nhiêu. Với mỗi mẫu, sai số là $h_\theta(x^{(i)})-y^{(i)}$. Ta bình phương sai số lên (để số âm không triệt tiêu số dương, và phạt nặng sai số lớn), rồi lấy trung bình:</p>
 <div class="formula">$$J(\theta)=\frac{1}{2m}\sum_{i=1}^{m}\big(h_\theta(x^{(i)})-y^{(i)}\big)^2$$</div>
 <div class="sym">$J$ là <b>hàm chi phí</b> (cost function), dạng trung bình bình phương sai số (MSE). Hệ số $\tfrac12$ chỉ để đạo hàm gọn hơn. Với hồi quy tuyến tính, $J$ là <b>hàm lồi</b> (hình cái bát), nên chỉ có một đáy duy nhất là <b>cực tiểu toàn cục</b>.</div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>3</span>Tìm đáy bát bằng cách đi từng bước: gradient descent</h4>
+<section class="step" id="lt-A3-s3"><h4 class="step-h"><span>3</span>Tìm đáy bát bằng cách đi từng bước: gradient descent</h4>
 <p>Đứng ở một điểm trên mặt bát, đạo hàm $\partial J/\partial\theta_j$ cho biết hướng dốc lên. Ta bước <b>ngược chiều</b> đạo hàm một đoạn tỉ lệ với $\alpha$, rồi lặp lại:</p>
 <div class="formula">$$\theta_j := \theta_j - \alpha\,\frac{\partial J}{\partial\theta_j}= \theta_j - \alpha\,\frac{1}{m}\sum_{i=1}^{m}\big(h_\theta(x^{(i)})-y^{(i)}\big)x_j^{(i)}$$</div>
 <div class="sym"><b>Ký hiệu.</b>
@@ -247,7 +247,7 @@ $$\text{SplitInfo}(T,a)=-\sum_v\frac{|T_v|}{|T|}\log_2\frac{|T_v|}{|T|}$$</div>
 <figure class="fig" data-fig="gd" ><figcaption>Gradient descent trên J(θ) = (θ − 3)² + 1, xuất phát ở θ = −1. Thử α = 0.1, 0.5, 0.95 rồi 1.05.</figcaption></figure>
 </section>
 
-<section class="step"><h4 class="step-h"><span>4</span>Làm cho cái bát tròn lại: chuẩn hóa đặc trưng</h4>
+<section class="step" id="lt-A3-s4"><h4 class="step-h"><span>4</span>Làm cho cái bát tròn lại: chuẩn hóa đặc trưng</h4>
 <p>Nếu diện tích nằm trong khoảng 0–2000 mà số phòng chỉ 1–5, cái bát sẽ bị kéo dài thành một <b>khe hẹp</b>, và gradient descent đi zig-zag rất lâu. Ta đưa các đặc trưng về cùng thang đo, khoảng $[-1,1]$:</p>
 <div class="formula">$$\text{Mean normalization: } x'=\frac{x-\mu}{s}$$
 $$\text{Min-max: } x'=\frac{x-\min}{\max-\min}\in[0,1]$$</div>
@@ -255,7 +255,7 @@ $$\text{Min-max: } x'=\frac{x-\min}{\max-\min}\in[0,1]$$</div>
 <div class="calc"><b>Tính tay.</b> Ba giá trị 100, 200, 300: $\mu=200$, $s=300-100=200$, nên $x'=-0.5,\ 0,\ 0.5$.</div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>5</span>Đi tắt bằng đại số: phương trình chuẩn</h4>
+<section class="step" id="lt-A3-s5"><h4 class="step-h"><span>5</span>Đi tắt bằng đại số: phương trình chuẩn</h4>
 <p>Đáy bát là nơi mọi đạo hàm bằng 0. Giải hệ phương trình đó ra trực tiếp:</p>
 <div class="formula">$$\theta=(X^TX)^{-1}X^Ty$$</div>
 <div class="sym"><b>Ký hiệu.</b> $X$: ma trận $m\times(n+1)$, mỗi hàng là một mẫu (cột đầu toàn số 1). $y$: vector $m$ nhãn.</div>
@@ -270,7 +270,7 @@ $$\text{Min-max: } x'=\frac{x-\min}{\max-\min}\in[0,1]$$</div>
 <p>Cách xử lý: bỏ bớt đặc trưng, dùng regularization, hoặc dùng giả nghịch đảo (pinv).</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>6</span>Muốn đường cong? Hồi quy đa thức</h4>
+<section class="step" id="lt-A3-s6"><h4 class="step-h"><span>6</span>Muốn đường cong? Hồi quy đa thức</h4>
 <p>Tạo thêm đặc trưng mới từ đặc trưng cũ: $x,\ x^2,\ x^3,\ \sqrt{x}$… Khi đó $h_\theta$ cong theo $x$, nhưng vẫn <b>tuyến tính theo $\theta$</b>. Vì vậy mọi công thức ở trên vẫn dùng được nguyên vẹn. Lưu ý: $x^3$ có thể rất lớn so với $x$, nên ở đây <b>rất cần</b> chuẩn hóa đặc trưng.</p>
 </section>
 </div>
@@ -283,20 +283,20 @@ $$\text{Min-max: } x'=\frac{x-\min}{\max-\min}\in[0,1]$$</div>
 
 <details class="topic" id="lt-A4"><summary>A4. Hồi quy logistic (B4)</summary><div class="body">
 <div class="lesson"><div class="lesson-h">📖 Hiểu từ đầu đến cuối</div>
-<section class="step"><h4 class="step-h"><span>1</span>Bài toán: trả lời có/không, kèm mức độ chắc chắn</h4>
+<section class="step" id="lt-A4-s1"><h4 class="step-h"><span>1</span>Bài toán: trả lời có/không, kèm mức độ chắc chắn</h4>
 <p>Nhãn bây giờ là $y\in\{0,1\}$ (thư rác hay không). Nếu dùng nguyên đường thẳng $\theta^Tx$ của A3, đầu ra có thể là $-3$ hay $7$, chẳng phải xác suất. Ta vẫn giữ <b>điểm số tuyến tính</b> $z=\theta^Tx$, nhưng đưa nó qua <b>hàm sigmoid</b> (hàm logistic) $g$ để ép về khoảng $(0,1)$:</p>
 <div class="formula">$$h_\theta(x)=g(\theta^Tx)=\frac{1}{1+e^{-\theta^Tx}}$$
 $$h_\theta(x)=P(y=1\mid x;\theta)$$</div>
 <div class="sym">$h_\theta(x)$ được hiểu là <b>xác suất mẫu thuộc lớp 1</b>. Ba tính chất của $g$: $z\to-\infty$ thì $g\to0$; $z\to+\infty$ thì $g\to1$; $g(0)=0.5$. Đạo hàm của nó rất gọn: $g'(z)=g(z)\big(1-g(z)\big)$.</div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>2</span>Ranh giới giữa hai lớp: biên quyết định</h4>
+<section class="step" id="lt-A4-s2"><h4 class="step-h"><span>2</span>Ranh giới giữa hai lớp: biên quyết định</h4>
 <p>Ta dự đoán $y=1$ khi $h\ge0.5$, tức khi $\theta^Tx\ge0$. Vậy ranh giới giữa hai lớp là tập điểm $\theta^Tx=0$, gọi là <b>biên quyết định</b> (decision boundary). Với đặc trưng gốc thì biên là đường thẳng. Nếu thêm đặc trưng đa thức ($x_1^2$, $x_1x_2$…) thì biên có thể <b>cong</b>, ví dụ thành đường tròn.</p>
 <p>Ở hình dưới, kéo $\theta_0$ để dời biên, kéo $\theta_1$ để đường cong dốc hơn (mô hình tự tin hơn).</p>
 <figure class="fig" data-fig="sigmoid" ><figcaption>Kéo θ₀, θ₁ để dời và bẻ đường cong; vạch cam là nơi xác suất = 0.5, tức biên quyết định.</figcaption></figure>
 </section>
 
-<section class="step"><h4 class="step-h"><span>3</span>Đọc ý nghĩa của hệ số: odds và log-odds</h4>
+<section class="step" id="lt-A4-s3"><h4 class="step-h"><span>3</span>Đọc ý nghĩa của hệ số: odds và log-odds</h4>
 <p>Từ $h=g(\theta^Tx)$, biến đổi ngược lại sẽ được:</p>
 <div class="formula">$$\text{odds}=\frac{h}{1-h}=e^{\theta^Tx}$$
 $$\text{log-odds}=\log\frac{h}{1-h}=\theta^Tx$$</div>
@@ -305,20 +305,20 @@ $$\text{log-odds}=\log\frac{h}{1-h}=\theta^Tx$$</div>
 <div class="calc"><b>Tính tay.</b> $z=-2+0.8x$. Khi $x$ tăng 1, odds được nhân với $e^{0.8}\approx2.23$ lần.</div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>4</span>Hàm chi phí: cross-entropy</h4>
+<section class="step" id="lt-A4-s4"><h4 class="step-h"><span>4</span>Hàm chi phí: cross-entropy</h4>
 <p>Có thể dùng lại MSE của A3 không? Không nên: khi ghép với sigmoid, MSE tạo ra một $J$ <b>không lồi</b>, có nhiều cực tiểu địa phương. Thay vào đó, ta phạt theo kiểu "đoán sai mà còn tự tin thì bị phạt rất nặng":</p>
 <div class="formula">$$\text{Cost}(h,y)=\begin{cases}-\log h & \text{nếu } y=1\\ -\log(1-h) & \text{nếu } y=0\end{cases}$$
 $$J(\theta)=-\frac1m\sum_{i=1}^{m}\Big[y^{(i)}\log h^{(i)}+(1-y^{(i)})\log(1-h^{(i)})\Big]$$</div>
 <div class="sym"><b>Ký hiệu.</b> $h^{(i)}=h_\theta(x^{(i)})$. Gộp hai trường hợp thành một dòng: khi $y=1$ thì chỉ còn vế đầu, khi $y=0$ thì chỉ còn vế sau. Ví dụ: $y=1$ mà $h=0.01$ thì cost $=-\log0.01\approx4.6$, rất lớn. $J$ này <b>lồi</b>.</div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>5</span>Gradient: trông y hệt hồi quy tuyến tính</h4>
+<section class="step" id="lt-A4-s5"><h4 class="step-h"><span>5</span>Gradient: trông y hệt hồi quy tuyến tính</h4>
 <div class="formula">$$\frac{\partial J}{\partial\theta_j}=\frac1m\sum_{i=1}^{m}\big(h_\theta(x^{(i)})-y^{(i)}\big)x_j^{(i)}$$</div>
 <p>Nhờ $g'=g(1-g)$, mọi thừa số rút gọn hết, chỉ còn "sai số × đầu vào". Công thức <b>giống hệt</b> A3, chỉ khác ở chỗ $h$ bây giờ là sigmoid. Vì vậy phép cập nhật gradient descent cũng y như cũ.</p>
 <p>Ngoài gradient descent còn có các thuật toán tối ưu nâng cao: <b>Conjugate gradient, BFGS, L-BFGS</b>. Chúng không cần chọn $\alpha$ và thường hội tụ nhanh hơn.</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>6</span>Nhiều hơn hai lớp: one-vs-all</h4>
+<section class="step" id="lt-A4-s6"><h4 class="step-h"><span>6</span>Nhiều hơn hai lớp: one-vs-all</h4>
 <p>Với $K$ lớp, ta huấn luyện $K$ bộ phân lớp nhị phân $h^{(k)}$. Bộ thứ $k$ học "lớp $k$ hay không phải lớp $k$". Khi gặp mẫu mới, cho cả $K$ bộ chấm điểm rồi chọn lớp có xác suất cao nhất: $\arg\max_k h^{(k)}(x)$.</p>
 </section>
 </div>
@@ -331,7 +331,7 @@ $$J(\theta)=-\frac1m\sum_{i=1}^{m}\Big[y^{(i)}\log h^{(i)}+(1-y^{(i)})\log(1-h^{
 
 <details class="topic" id="lt-A5"><summary>A5. Quá khớp, Regularization, Bias–Variance, Learning curve (B4)</summary><div class="body">
 <div class="lesson"><div class="lesson-h">📖 Hiểu từ đầu đến cuối</div>
-<section class="step"><h4 class="step-h"><span>1</span>Hai cách học hỏng: quá đơn giản và quá "thuộc bài"</h4>
+<section class="step" id="lt-A5-s1"><h4 class="step-h"><span>1</span>Hai cách học hỏng: quá đơn giản và quá "thuộc bài"</h4>
 <p>Có 10 điểm dữ liệu nằm theo một đường cong. Ta thử hai mô hình:</p>
 <ul>
 <li><b>Đường thẳng</b> (bậc 1): không đủ linh hoạt để uốn theo dữ liệu, nên sai cả trên dữ liệu đã học lẫn dữ liệu mới. Đây là <b>underfitting</b>, hay <b>bias cao</b> (high bias): mô hình có một "định kiến" quá cứng.</li>
@@ -340,7 +340,7 @@ $$J(\theta)=-\frac1m\sum_{i=1}^{m}\Big[y^{(i)}\log h^{(i)}+(1-y^{(i)})\log(1-h^{
 <p>Có hai cách chống quá khớp: <b>giảm số đặc trưng</b>, hoặc <b>regularization</b> (giữ đủ đặc trưng nhưng phạt các $\theta$ lớn).</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>2</span>Regularization: cộng "tiền phạt" vào hàm chi phí</h4>
+<section class="step" id="lt-A5-s2"><h4 class="step-h"><span>2</span>Regularization: cộng "tiền phạt" vào hàm chi phí</h4>
 <p>Đường cong uốn éo là do các hệ số $\theta_j$ phình to. Ta cộng vào $J$ một khoản phạt tỉ lệ với $\sum\theta_j^2$, nên mô hình phải cân nhắc giữa "khớp dữ liệu" và "giữ hệ số nhỏ":</p>
 <div class="formula">$$J(\theta)=\frac{1}{2m}\Big[\sum_{i=1}^m(h_\theta(x^{(i)})-y^{(i)})^2+\lambda\sum_{j=1}^{n}\theta_j^2\Big]$$</div>
 <div class="sym"><b>Ký hiệu.</b> $\lambda$: độ mạnh của khoản phạt (tham số regularization). Tổng phạt bắt đầu từ $j=1$, nghĩa là <b>không phạt $\theta_0$</b>, vì hệ số tự do chỉ dịch đường lên xuống chứ không làm nó uốn éo.</div>
@@ -355,7 +355,7 @@ $$L=\mathrm{diag}(0,1,\dots,1)$$</div>
 <div class="formula">$$J(\theta)=-\frac1m\sum_i[\dots]+\frac{\lambda}{2m}\sum_{j=1}^n\theta_j^2$$</div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>3</span>Chọn $\lambda$ bao nhiêu?</h4>
+<section class="step" id="lt-A5-s3"><h4 class="step-h"><span>3</span>Chọn $\lambda$ bao nhiêu?</h4>
 <ul>
 <li><b>$\lambda$ quá lớn</b>: mọi $\theta_j\approx0$, chỉ còn $h\approx\theta_0$ là một đường nằm ngang. Mô hình thành <b>underfit</b>.</li>
 <li><b>$\lambda$ quá nhỏ</b> (gần 0): coi như không phạt, nên vẫn có thể <b>overfit</b>.</li>
@@ -364,7 +364,7 @@ $$L=\mathrm{diag}(0,1,\dots,1)$$</div>
 <figure class="fig" data-fig="fit" ><figcaption>Chấm tròn: dữ liệu train; vuông: dữ liệu cross-validation. Tăng bậc tới 9 rồi tăng λ để xem mô hình "bị kéo về".</figcaption></figure>
 </section>
 
-<section class="step"><h4 class="step-h"><span>4</span>Chẩn đoán bằng hai con số: $J_{train}$ và $J_{cv}$</h4>
+<section class="step" id="lt-A5-s4"><h4 class="step-h"><span>4</span>Chẩn đoán bằng hai con số: $J_{train}$ và $J_{cv}$</h4>
 <p class="fnote">Phần này là bổ sung: slide Regularization chỉ nêu underfit/high bias và overfit/high variance. Learning curve và $J_{cv}$ không có trong slide nhưng có ở Câu 3 đề thi thử.</p>
 <p>Chia dữ liệu thành ba tập: train, cross-validation (cv) và test. Tính <b>sai số</b> trên tập train và tập cv (dùng công thức MSE, <b>không</b> cộng khoản phạt):</p>
 <div class="tbl"><table>
@@ -380,7 +380,7 @@ $$L=\mathrm{diag}(0,1,\dots,1)$$</div>
 </ul></div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>5</span>Đường cong theo độ phức tạp và quy tắc chọn mô hình</h4>
+<section class="step" id="lt-A5-s5"><h4 class="step-h"><span>5</span>Đường cong theo độ phức tạp và quy tắc chọn mô hình</h4>
 <ul>
 <li><b>Theo bậc đa thức $d$</b>: $J_{train}$ giảm dần, còn $J_{cv}$ có hình <b>chữ U</b>. Đáy chữ U là bậc tốt nhất.</li>
 <li><b>Theo $\lambda$</b>: $J_{train}$ tăng dần, còn $J_{cv}$ cũng có hình <b>chữ U</b>.</li>
@@ -397,11 +397,11 @@ $$L=\mathrm{diag}(0,1,\dots,1)$$</div>
 
 <details class="topic" id="lt-A6"><summary>A6. Mạng nơ-ron: biểu diễn &amp; lan truyền tiến (B5 – Lecture 8)</summary><div class="body">
 <div class="lesson"><div class="lesson-h">📖 Hiểu từ đầu đến cuối</div>
-<section class="step"><h4 class="step-h"><span>1</span>Vì sao cần mạng nơ-ron?</h4>
+<section class="step" id="lt-A6-s1"><h4 class="step-h"><span>1</span>Vì sao cần mạng nơ-ron?</h4>
 <p>Hồi quy logistic chỉ vẽ được <b>biên thẳng</b>. Muốn biên cong thì phải tự thêm đặc trưng đa thức, mà với nhiều đặc trưng thì số tổ hợp bùng nổ. Bài kinh điển là <b>XNOR</b> (bằng 1 khi hai đầu vào giống nhau): bốn điểm (0,0), (1,1) thuộc lớp 1 và (0,1), (1,0) thuộc lớp 0 nằm chéo nhau, <b>không đường thẳng nào tách được</b>. Mạng nơ-ron giải quyết bằng cách tự <b>tạo đặc trưng mới</b> ở các lớp ẩn.</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>2</span>Một nơ-ron chính là một hồi quy logistic</h4>
+<section class="step" id="lt-A6-s2"><h4 class="step-h"><span>2</span>Một nơ-ron chính là một hồi quy logistic</h4>
 <p>Mỗi nơ-ron nhận các đầu vào, tính tổng có trọng số cộng bias, rồi đưa qua <b>hàm kích hoạt</b> $g$. Với $g$ là sigmoid, đó chính là hồi quy logistic của A4. Chọn trọng số khéo léo thì một nơ-ron làm được các cổng logic. Mẹo tính nhanh: $g(4.6)\approx0.99$, nên điểm số $z$ từ $+10$ trở lên coi như ra 1, từ $-10$ trở xuống coi như ra 0.</p>
 <table><tr><th>Cổng</th><th>Trọng số $(\theta_0,\theta_1,\theta_2)$</th></tr>
 <tr><td>AND</td><td>$(-30, 20, 20)$</td></tr><tr><td>OR</td><td>$(-10, 20, 20)$</td></tr>
@@ -409,7 +409,7 @@ $$L=\mathrm{diag}(0,1,\dots,1)$$</div>
 <div class="calc"><b>Tính tay</b> với cổng AND, đầu vào $(1,1)$: $z=-30+20+20=10$, nên $g(10)\approx1$. Đầu vào $(1,0)$: $z=-10$, nên $g\approx0$. Đúng bảng chân trị của AND.</div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>3</span>Ghép nhiều nơ-ron thành lớp: giải được XNOR</h4>
+<section class="step" id="lt-A6-s3"><h4 class="step-h"><span>3</span>Ghép nhiều nơ-ron thành lớp: giải được XNOR</h4>
 <p>Một nơ-ron không làm được XNOR. Nhưng hai nơ-ron ở <b>lớp ẩn</b> thì làm được: $a_1$ = AND (cả hai bằng 1), $a_2$ = NOR (cả hai bằng 0). Đến lớp ra, chỉ cần $\text{OR}(a_1,a_2)$. Nói cách khác, lớp ẩn đã biến bài toán khó thành bài toán dễ.</p>
 <div class="calc"><b>Tính tay</b> 4 trường hợp $(a_1,a_2)\to$ đầu ra:
 <ul>
@@ -422,7 +422,7 @@ $$L=\mathrm{diag}(0,1,\dots,1)$$</div>
 <p>Bài phân loại $K$ lớp thì dùng $K$ nơ-ron đầu ra, và nhãn được mã hóa <b>one-hot</b>. Ví dụ lớp 3 trong 4 lớp là $y=(0,0,1,0)$.</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>4</span>Viết gọn bằng ma trận: lan truyền tiến</h4>
+<section class="step" id="lt-A6-s4"><h4 class="step-h"><span>4</span>Viết gọn bằng ma trận: lan truyền tiến</h4>
 <div class="formula">$$a^{(1)}=x$$
 $$z^{(j+1)}=\Theta^{(j)}a^{(j)}\ \ (\text{thêm }a_0^{(j)}=1)$$
 $$a^{(j+1)}=g(z^{(j+1)})$$
@@ -437,12 +437,12 @@ $$h_\Theta(x)=a^{(L)}$$</div>
 </ul></div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>5</span>Đếm tham số (câu hay ra thi)</h4>
+<section class="step" id="lt-A6-s5"><h4 class="step-h"><span>5</span>Đếm tham số (câu hay ra thi)</h4>
 <div class="formula">$$\#\text{tham số của mạng } s_1-s_2-\dots-s_L=\sum_{l=1}^{L-1}(s_l+1)\,s_{l+1}$$</div>
 <div class="calc"><b>Tính tay</b> với mạng 400–25–10: $(400+1)\cdot25+(25+1)\cdot10=10025+260=\mathbf{10\,285}$.</div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>6</span>Chọn hàm kích hoạt</h4>
+<section class="step" id="lt-A6-s6"><h4 class="step-h"><span>6</span>Chọn hàm kích hoạt</h4>
 <table><tr><th>Hàm</th><th>$g(z)$</th><th>$g'(z)$</th></tr>
 <tr><td>Sigmoid</td><td>$1/(1+e^{-z})$</td><td>$g(1-g)$, lớn nhất chỉ 0.25</td></tr>
 <tr><td>tanh</td><td>$(e^z-e^{-z})/(e^z+e^{-z})$</td><td>$1-g^2$</td></tr>
@@ -462,7 +462,7 @@ $$h_\Theta(x)=a^{(L)}$$</div>
 
 <details class="topic" id="lt-A7"><summary>A7. Mạng nơ-ron: hàm chi phí &amp; lan truyền ngược (B5 – Lecture 9)</summary><div class="body">
 <div class="lesson"><div class="lesson-h">📖 Hiểu từ đầu đến cuối</div>
-<section class="step"><h4 class="step-h"><span>1</span>Hàm chi phí của cả mạng</h4>
+<section class="step" id="lt-A7-s1"><h4 class="step-h"><span>1</span>Hàm chi phí của cả mạng</h4>
 <p>Đầu ra của mạng có $K$ nơ-ron sigmoid, mỗi nơ-ron giống một hồi quy logistic. Vì vậy chi phí là cross-entropy của A4, <b>cộng qua cả $K$ đầu ra</b>, cộng thêm khoản phạt regularization của A5 trên mọi trọng số (trừ bias):</p>
 <div class="formula">$$J(\Theta)=-\frac1m\sum_{i=1}^m\sum_{k=1}^K\Big[y_k^{(i)}\log(h_\Theta(x^{(i)}))_k$$
 $$+(1-y_k^{(i)})\log(1-(h_\Theta(x^{(i)}))_k)\Big]$$
@@ -470,12 +470,12 @@ $$+\frac{\lambda}{2m}\sum_{l}\sum_{i}\sum_{j\ge1}\big(\Theta_{ij}^{(l)}\big)^2$$
 <div class="sym"><b>Ký hiệu.</b> $K$: số lớp đầu ra. $y_k^{(i)}$: thành phần thứ $k$ của nhãn one-hot. $(h_\Theta(x))_k$: đầu ra thứ $k$. Điều kiện $j\ge1$ nghĩa là không phạt cột bias. $J$ của mạng nơ-ron <b>không lồi</b>, nên gradient descent có thể dừng ở cực tiểu địa phương, nhưng thường vẫn đủ tốt.</div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>2</span>Vấn đề: tính gradient cho hàng nghìn trọng số</h4>
+<section class="step" id="lt-A7-s2"><h4 class="step-h"><span>2</span>Vấn đề: tính gradient cho hàng nghìn trọng số</h4>
 <p>Cách ngây thơ là nhích từng trọng số một chút rồi đo $J$ thay đổi bao nhiêu. Cách này phải chạy lại cả mạng cho <b>mỗi</b> trọng số, quá chậm. <b>Lan truyền ngược</b> (backpropagation) tính được toàn bộ gradient chỉ với một lượt đi tới và một lượt đi lùi.</p>
 <p>Ý tưởng: định nghĩa <b>lỗi</b> $\delta_i^{(l)}$ của từng nơ-ron. Ở lớp ra, lỗi rất rõ ràng. Ở các lớp ẩn, lỗi được <b>chia ngược</b> về theo đúng các trọng số đã dùng khi đi tới: nơ-ron nào góp phần nhiều vào kết quả thì gánh nhiều lỗi.</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>3</span>Thuật toán cho một mẫu</h4>
+<section class="step" id="lt-A7-s3"><h4 class="step-h"><span>3</span>Thuật toán cho một mẫu</h4>
 <div class="formula">
 <b>1.</b> Lan truyền tiến, tính mọi $z^{(l)}$ và $a^{(l)}$.<br>
 <b>2.</b> Lớp ra (sigmoid hoặc softmax, đi với cross-entropy): $$\delta^{(L)}=a^{(L)}-y$$
@@ -496,7 +496,7 @@ $$+\frac{\lambda}{2m}\sum_{l}\sum_{i}\sum_{j\ge1}\big(\Theta_{ij}^{(l)}\big)^2$$
 </ol></div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>4</span>Ba kỹ thuật đi kèm</h4>
+<section class="step" id="lt-A7-s4"><h4 class="step-h"><span>4</span>Ba kỹ thuật đi kèm</h4>
 <ul>
 <li><b>Gradient checking.</b> Kiểm tra lại code backprop bằng đạo hàm số: $$\frac{\partial J}{\partial\theta}\approx\frac{J(\theta+\varepsilon)-J(\theta-\varepsilon)}{2\varepsilon}$$
 $$\varepsilon\approx10^{-4}$$ Cách này rất chậm, nên kiểm tra xong phải <b>tắt</b> khi huấn luyện.</li>
@@ -516,7 +516,7 @@ $$\varepsilon\approx10^{-4}$$ Cách này rất chậm, nên kiểm tra xong ph�
 
 <details class="topic" id="lt-A8"><summary>A8. Support Vector Machine (B5 – Lecture 12)</summary><div class="body">
 <div class="lesson"><div class="lesson-h">📖 Hiểu từ đầu đến cuối</div>
-<section class="step"><h4 class="step-h"><span>1</span>Vấn đề: nhiều đường tách được, chọn đường nào?</h4>
+<section class="step" id="lt-A8-s1"><h4 class="step-h"><span>1</span>Vấn đề: nhiều đường tách được, chọn đường nào?</h4>
 <p>Hai nhóm điểm tách được bằng vô số đường thẳng. Hồi quy logistic chỉ đòi $\theta^Tx\ge0$ với lớp 1, nên chấp nhận cả những đường đi sát mép dữ liệu. Đường như vậy chỉ cần dữ liệu mới lệch đi một chút là phân sai. <b>SVM</b> (Support Vector Machine) đòi hỏi nhiều hơn: điểm phải nằm <b>cách xa biên một khoảng an toàn</b>.</p>
 <ul>
 <li>$\theta^Tx\ge1$ khi $y=1$;</li>
@@ -525,7 +525,7 @@ $$\varepsilon\approx10^{-4}$$ Cách này rất chậm, nên kiểm tra xong ph�
 <p>Vì vậy SVM còn được gọi là <b>bộ phân lớp lề lớn</b> (large margin classifier).</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>2</span>Hàm mục tiêu: hinge loss</h4>
+<section class="step" id="lt-A8-s2"><h4 class="step-h"><span>2</span>Hàm mục tiêu: hinge loss</h4>
 <p>SVM thay hai đường cong $-\log h$ và $-\log(1-h)$ của logistic bằng hai đường gãy khúc, gọi là <b>hinge loss</b>. Mất mát bằng 0 khi điểm đã ở xa biên ($z\ge1$ hoặc $z\le-1$), và tăng tuyến tính khi điểm lấn vào lề:</p>
 <div class="formula">$$\text{cost}_1(z)=\max(0,1-z)$$
 $$\text{cost}_0(z)=\max(0,1+z)$$
@@ -534,7 +534,7 @@ $$+\frac12\sum_{j=1}^n\theta_j^2$$</div>
 <div class="sym"><b>Ký hiệu.</b> $z=\theta^Tx$. $C$: trọng số của phần sai số, đóng vai trò $\approx1/\lambda$. Ở đây thay vì nhân $\lambda$ vào khoản phạt, ta nhân $C$ vào phần sai số. $C$ lớn nghĩa là rất ghét điểm vi phạm.</div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>3</span>Nhìn bằng hình học: lề và support vector</h4>
+<section class="step" id="lt-A8-s3"><h4 class="step-h"><span>3</span>Nhìn bằng hình học: lề và support vector</h4>
 <p>Viết lại dưới dạng $w^Tx+b$, ta có ba siêu phẳng:</p>
 <ul>
 <li><b>siêu phẳng quyết định</b>: $w^Tx+b=0$;</li>
@@ -549,14 +549,14 @@ $$\text{khoảng cách từ }x\text{ tới siêu phẳng}=\frac{|w^Tx+b|}{\|w\|}
 <figure class="fig" data-fig="svm" ><figcaption>Xoay đường phân cách: có nhiều hướng tách được, nhưng chỉ một hướng cho lề rộng nhất. Vòng cam là các support vector.</figcaption></figure>
 </section>
 
-<section class="step"><h4 class="step-h"><span>4</span>Biên cong: kernel Gaussian</h4>
+<section class="step" id="lt-A8-s4"><h4 class="step-h"><span>4</span>Biên cong: kernel Gaussian</h4>
 <p>Khi dữ liệu không tách được bằng đường thẳng, ta tạo đặc trưng mới bằng cách đo <b>độ giống</b> giữa $x$ và các điểm mốc (landmark) $l^{(i)}$:</p>
 <div class="formula">$$f_i=\text{sim}(x,l^{(i)})=\exp\Big(-\frac{\|x-l^{(i)}\|^2}{2\sigma^2}\Big)$$</div>
 <div class="sym"><b>Ý nghĩa.</b> Nếu $x\approx l$ thì $f\approx1$; nếu $x$ ở xa $l$ thì $f\approx0$. $\sigma^2$ là "bán kính ảnh hưởng" của mỗi mốc. Thông thường lấy chính các mẫu train làm mốc: $l^{(i)}=x^{(i)}$, tức có $m$ mốc.</div>
 <p>Dự đoán $y=1$ nếu $\theta^Tf\ge0$. Biên bây giờ có thể cong tùy ý, vì nó được ghép từ các "vùng ảnh hưởng" quanh từng mốc. <b>Phải chuẩn hóa đặc trưng</b> trước khi dùng kernel, nếu không thì đặc trưng có thang đo lớn sẽ lấn át khoảng cách $\|x-l\|$.</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>5</span>Chỉnh hai núm $C$ và $\sigma^2$</h4>
+<section class="step" id="lt-A8-s5"><h4 class="step-h"><span>5</span>Chỉnh hai núm $C$ và $\sigma^2$</h4>
 <table><tr><th>Tham số</th><th>Lớn</th><th>Nhỏ</th></tr>
 <tr><td>$C$</td><td>bias thấp, variance cao (dễ overfit, nhạy với outlier)</td><td>bias cao, variance thấp</td></tr>
 <tr><td>$\sigma^2$</td><td>$f$ thay đổi mượt, nên bias cao, variance thấp</td><td>$f$ thay đổi gắt, nên bias thấp, variance cao</td></tr></table>
@@ -582,14 +582,14 @@ $$\text{khoảng cách từ }x\text{ tới siêu phẳng}=\frac{|w^Tx+b|}{\|w\|}
 
 <details class="topic" id="lt-B1" open><summary>B1. Chuỗi Markov (B6 – slide 1–31, 40–47)</summary><div class="body">
 <div class="lesson"><div class="lesson-h">📖 Hiểu từ đầu đến cuối</div>
-<section class="step"><h4 class="step-h"><span>1</span>Ý tưởng: tương lai chỉ phụ thuộc hiện tại</h4>
+<section class="step" id="lt-B1-s1"><h4 class="step-h"><span>1</span>Ý tưởng: tương lai chỉ phụ thuộc hiện tại</h4>
 <p>Thời tiết ngày mai phụ thuộc nhiều vào hôm nay, hầu như không phụ thuộc vào tuần trước. <b>Chuỗi Markov</b> lấy đúng giả thiết đó làm luật, gọi là <b>tính Markov</b>:</p>
 <div class="formula">$$P(X_{n+1}=j\mid X_n=i,X_{n-1},\dots,X_0)$$
 $$=P(X_{n+1}=j\mid X_n=i)=P_{ij}$$</div>
 <div class="sym"><b>Ký hiệu.</b> $X_n$: trạng thái tại bước $n$. $P_{ij}$: xác suất chuyển từ $i$ sang $j$ trong một bước. Các $P_{ij}$ xếp thành <b>ma trận chuyển</b> $P=(P_{ij})$, với $P_{ij}\ge0$ và mỗi <b>hàng</b> cộng lại bằng 1 (đang ở $i$ thì bước sau chắc chắn phải đi đâu đó).</div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>2</span>Đi nhiều bước: Chapman–Kolmogorov</h4>
+<section class="step" id="lt-B1-s2"><h4 class="step-h"><span>2</span>Đi nhiều bước: Chapman–Kolmogorov</h4>
 <p>Muốn đi từ $i$ tới $j$ trong $m+n$ bước, ta phải đi qua một trạng thái trung gian $k$ nào đó sau $m$ bước. Cộng qua mọi $k$:</p>
 <div class="formula">$$P_{ij}^{(m+n)}=\sum_k P_{ik}^{(m)}P_{kj}^{(n)}$$
 $$P^{(m+n)}=P^{(m)}P^{(n)}\ \Rightarrow\ P^{(n)}=P^n$$</div>
@@ -599,7 +599,7 @@ $$P^{(m+n)}=P^{(m)}P^{(n)}\ \Rightarrow\ P^{(n)}=P^n$$</div>
 <figure class="fig" data-fig="markov" data-names="Nắng,Mưa" data-p12="0.1" data-p21="0.4"><figcaption>Bấm "Bước +1" nhiều lần: dù xuất phát từ Nắng hay Mưa, các cột đều dần chạm vạch xanh lá π*.</figcaption></figure>
 </section>
 
-<section class="step"><h4 class="step-h"><span>3</span>Phân loại trạng thái: đi tới đâu, có quay lại không</h4>
+<section class="step" id="lt-B1-s3"><h4 class="step-h"><span>3</span>Phân loại trạng thái: đi tới đâu, có quay lại không</h4>
 <ul>
 <li>$j$ <b>đến được</b> từ $i$ nếu $P_{ij}^{(n)}\gt0$ với một $n$ nào đó. $i$ và $j$ <b>liên thông</b> (communicate) nếu đến được nhau. Quan hệ liên thông chia các trạng thái thành từng lớp. Chuỗi chỉ có một lớp gọi là <b>tối giản</b> (irreducible).</li>
 <li><b>Hồi quy</b> (recurrent): xuất phát từ $i$ thì chắc chắn quay lại $i$, tức $f_{ii}=1$, tương đương $\sum_n P_{ii}^{(n)}=\infty$. <b>Tạm thời</b> (transient): $f_{ii}\lt1$, có khả năng đi luôn không về. Hồi quy hay tạm thời là tính chất chung của <b>cả lớp</b>. Chuỗi hữu hạn có ít nhất một trạng thái hồi quy.</li>
@@ -610,7 +610,7 @@ $$P^{(m+n)}=P^{(m)}P^{(n)}\ \Rightarrow\ P^{(n)}=P^n$$</div>
 </ul>
 </section>
 
-<section class="step"><h4 class="step-h"><span>4</span>Trạng thái cân bằng: phân phối dừng</h4>
+<section class="step" id="lt-B1-s4"><h4 class="step-h"><span>4</span>Trạng thái cân bằng: phân phối dừng</h4>
 <p>Chuỗi ergodic chạy đủ lâu sẽ "quên" điểm xuất phát và ổn định ở một phân phối $\pi$. Phân phối này không đổi khi đi thêm một bước nữa:</p>
 <div class="formula">$$\pi_j=\sum_i\pi_iP_{ij}\ \ (\forall j),\qquad \sum_j\pi_j=1$$
 $$\text{dạng cột: }\pi=P^T\pi\ \ \Leftrightarrow\ \ \text{dạng hàng: }\pi^TP=\pi^T$$
@@ -628,7 +628,7 @@ $$\pi_2=\frac{P_{12}}{P_{12}+P_{21}}$$</div>
 <p><b>Bẫy:</b> có phân phối dừng chưa chắc đã hội tụ tới nó. Chuỗi luân phiên A→B→A (chu kỳ 2) có $\pi=(0.5,0.5)$ nhưng dao động mãi.</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>5</span>Bao lâu thì tới đích? Phân tích bước đầu</h4>
+<section class="step" id="lt-B1-s5"><h4 class="step-h"><span>5</span>Bao lâu thì tới đích? Phân tích bước đầu</h4>
 <p>Gọi $h_i$ là số bước trung bình để đi từ $i$ tới tập đích $D$. Từ $i$ ta đi <b>một bước</b> (tốn 1), sang $j$ với xác suất $P_{ij}$, rồi từ $j$ còn tốn trung bình $h_j$ bước nữa:</p>
 <div class="formula">$$h_i=1+\sum_{j\notin D}P_{ij}h_j\quad(i\notin D)$$
 $$h_i=0\quad(i\in D)$$</div>
@@ -638,7 +638,7 @@ $$h_i=0\quad(i\in D)$$</div>
 <div class="calc"><b>Tính tay.</b> Mỗi bước rời đi với $p=0.25$, nên ở lại trung bình $1/0.25=4$ bước.</div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>6</span>Ví dụ kinh điển: Gambler's ruin</h4>
+<section class="step" id="lt-B1-s6"><h4 class="step-h"><span>6</span>Ví dụ kinh điển: Gambler's ruin</h4>
 <p>Một người chơi mỗi ván thắng $+1$ với xác suất $p$, thua $-1$ với xác suất $q=1-p$. Cuộc chơi dừng khi tiền về $0$ (phá sản) hoặc đạt $N$. Xác suất đạt $N$ khi xuất phát với $i$ đồng (giải từ phương trình bước đầu ở trên):</p>
 <div class="formula">$$P_i=\begin{cases}\dfrac{1-(q/p)^i}{1-(q/p)^N}& p\ne\tfrac12\\[2mm]\dfrac iN & p=\tfrac12\end{cases}$$</div>
 <div class="calc"><b>Tính tay.</b> $p=0.6$, $q/p=2/3$, $i=2$, $N=4$: $$P_2=\frac{1-(2/3)^2}{1-(2/3)^4}=\frac{0.5556}{0.8025}\approx0.692$$ Với $p=\tfrac12$ thì $P_2=2/4=0.5$.</div>
@@ -653,7 +653,7 @@ $$h_i=0\quad(i\in D)$$</div>
 
 <details class="topic" id="lt-B2" open><summary>B2. Mô hình Markov ẩn – HMM (B6, B7)</summary><div class="body">
 <div class="lesson"><div class="lesson-h">📖 Hiểu từ đầu đến cuối</div>
-<section class="step"><h4 class="step-h"><span>1</span>Khi trạng thái bị giấu đi</h4>
+<section class="step" id="lt-B2-s1"><h4 class="step-h"><span>1</span>Khi trạng thái bị giấu đi</h4>
 <p>Ở chuỗi Markov (B1), ta nhìn thấy trực tiếp trạng thái. Thực tế thường chỉ thấy <b>dấu hiệu</b>: bác sĩ không thấy bệnh, chỉ thấy triệu chứng; ta không biết server có quá tải hay không, chỉ đo được độ trễ. <b>Mô hình Markov ẩn</b> (HMM) có hai tầng:</p>
 <ul>
 <li>tầng trên là chuỗi Markov <b>ẩn</b> $q_1,q_2,\dots$;</li>
@@ -674,7 +674,7 @@ $$b_j(k)=P(O_t=v_k\mid q_t=s_j)$$</div>
 <figure class="fig" data-fig="hmm" ><figcaption>Hàng trên bị giấu, ta chỉ thấy hàng dưới. Bấm để mở một kịch bản trạng thái ẩn có thể đã xảy ra.</figcaption></figure>
 </section>
 
-<section class="step"><h4 class="step-h"><span>2</span>Ba câu hỏi về một HMM</h4>
+<section class="step" id="lt-B2-s2"><h4 class="step-h"><span>2</span>Ba câu hỏi về một HMM</h4>
 <table><tr><th>Bài toán</th><th>Câu hỏi</th><th>Thuật toán</th></tr>
 <tr><td>1. Đánh giá (evaluation)</td><td>$P(O\mid\lambda)$: chuỗi quan sát hợp với mô hình tới đâu?</td><td>Forward (hoặc Backward)</td></tr>
 <tr><td>2. Giải mã (decoding)</td><td>$Q^*=\arg\max_Q P(Q\mid O,\lambda)$: chuỗi trạng thái ẩn nào hợp lý nhất?</td><td>Viterbi</td></tr>
@@ -684,7 +684,7 @@ $$b_j(k)=P(O_t=v_k\mid q_t=s_j)$$</div>
 <p>Dưới đây tính tay trên ví dụ server: $\pi=(0.6,0.4)$, $A=\begin{bmatrix}0.8&0.2\\0.3&0.7\end{bmatrix}$, $b_N(L)=0.9$, $b_N(H)=0.1$, $b_O(L)=0.2$, $b_O(H)=0.8$, với chuỗi quan sát $O=(L,H,H)$.</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>3</span>Forward và Backward (bài toán 1)</h4>
+<section class="step" id="lt-B2-s3"><h4 class="step-h"><span>3</span>Forward và Backward (bài toán 1)</h4>
 <p>$\alpha_t(i)$ gom tổng xác suất của <b>mọi</b> đường đi tới trạng thái $s_i$ ở thời điểm $t$ (phần quá khứ). $\beta_t(i)$ gom phần tương lai:</p>
 <div class="formula">$$\alpha_t(i)=P(O_1\dots O_t,q_t=s_i\mid\lambda)$$
 $$\alpha_1(i)=\pi_ib_i(O_1),\quad \alpha_t(i)=\Big[\sum_{k=1}^{N}\alpha_{t-1}(k)a_{ki}\Big]b_i(O_t)$$
@@ -703,7 +703,7 @@ $$P(O\mid\lambda)=\sum_i\pi_ib_i(O_1)\beta_1(i)$$</div>
 <p>Cách tính từng ô được trình bày chi tiết ở mục D3.</p></div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>4</span>Viterbi (bài toán 2): đổi tổng thành max</h4>
+<section class="step" id="lt-B2-s4"><h4 class="step-h"><span>4</span>Viterbi (bài toán 2): đổi tổng thành max</h4>
 <p>Muốn tìm <b>một</b> đường tốt nhất chứ không cần cộng tất cả các đường, ta thay $\sum$ bằng $\max$. Đồng thời ghi lại "tốt nhất đến từ đâu" vào $\phi$ để cuối cùng lần ngược:</p>
 <div class="formula">$$\delta_1(i)=\pi_ib_i(O_1),\quad \phi_1(i)=0$$
 $$\delta_t(i)=\max_k[\delta_{t-1}(k)a_{ki}]\,b_i(O_t)$$
@@ -726,7 +726,7 @@ $$\phi_t(i)=\arg\max_k[\delta_{t-1}(k)a_{ki}]$$</div>
 </ul></div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>5</span>Baum–Welch (bài toán 3): đoán mềm rồi đếm</h4>
+<section class="step" id="lt-B2-s5"><h4 class="step-h"><span>5</span>Baum–Welch (bài toán 3): đoán mềm rồi đếm</h4>
 <p>Nếu biết trạng thái thật thì ước lượng tham số chỉ là <b>đếm</b>. Vì trạng thái bị giấu, ta dùng mô hình hiện tại để tính <b>xác suất</b> của trạng thái và của từng cặp chuyển (bước E):</p>
 <div class="formula">$$\gamma_t(i)=\frac{\alpha_t(i)\beta_t(i)}{P(O\mid\lambda)}$$
 $$\xi_t(i,j)=\frac{\alpha_t(i)a_{ij}b_j(O_{t+1})\beta_{t+1}(j)}{P(O\mid\lambda)}$$
@@ -739,7 +739,7 @@ $$\hat b_j(k)=\frac{\sum_{t:O_t=v_k}\gamma_t(j)}{\sum_{t=1}^{T}\gamma_t(j)}$$</d
 <p>Mỗi vòng lặp EM làm $P(O\mid\lambda)$ <b>không giảm</b>, nhưng chỉ hội tụ tới cực đại <b>địa phương</b>, nên kết quả phụ thuộc vào cách khởi tạo (xem D5).</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>6</span>Vấn đề số học: tràn số dưới (underflow)</h4>
+<section class="step" id="lt-B2-s6"><h4 class="step-h"><span>6</span>Vấn đề số học: tràn số dưới (underflow)</h4>
 <p>$\alpha$ và $\delta$ là tích của rất nhiều số nhỏ hơn 1, nên giảm theo cấp số nhân. Với $T$ vài trăm, máy tính làm tròn chúng thành 0. Cách xử lý:</p>
 <ul>
 <li><b>Viterbi</b>: làm việc với $\log\delta$. Phép nhân thành phép cộng, còn $\max$ giữ nguyên vì $\log$ là hàm đồng biến.</li>
@@ -757,12 +757,12 @@ $$\hat b_j(k)=\frac{\sum_{t:O_t=v_k}\gamma_t(j)}{\sum_{t=1}^{T}\gamma_t(j)}$$</d
 
 <details class="topic" id="lt-B3"><summary>B3. Ứng dụng HMM – Gán nhãn từ loại (B7 – Chapter 6)</summary><div class="body">
 <div class="lesson"><div class="lesson-h">📖 Hiểu từ đầu đến cuối</div>
-<section class="step"><h4 class="step-h"><span>1</span>Bài toán: gán nhãn từ loại</h4>
+<section class="step" id="lt-B3-s1"><h4 class="step-h"><span>1</span>Bài toán: gán nhãn từ loại</h4>
 <p>Từ "can" là động từ khuyết thiếu ("có thể"), động từ ("đóng hộp") hay danh từ ("cái lon")? Đứng riêng thì không biết, nhưng trong câu "they can fish" thì đoán được ngay. <b>Gán nhãn từ loại</b> (POS tagging) chọn cho mỗi từ $w_i$ một nhãn $t_i$ (N, V, MD, PRO…) sao cho <b>cả câu</b> hợp lý nhất.</p>
 <p>Đây chính là một HMM (B2): <b>nhãn là trạng thái ẩn</b>, <b>từ là quan sát</b>.</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>2</span>Hai loại xác suất, đều ước lượng bằng cách đếm</h4>
+<section class="step" id="lt-B3-s2"><h4 class="step-h"><span>2</span>Hai loại xác suất, đều ước lượng bằng cách đếm</h4>
 <p>Ước lượng hợp lý cực đại (MLE) cho xác suất một sự kiện $e$ chính là tần suất: $P(e)\approx\dfrac{\text{count}(e)}{N}$. Áp dụng cho hai loại xác suất của HMM:</p>
 <div class="formula">$$\text{Bigram nhãn (xác suất chuyển): }P(t_i\mid t_{i-1})\approx\frac{C(t_{i-1},t_i)}{C(t_{i-1})}$$
 $$\text{Xác suất sinh từ (lexical generation): }P(w\mid t)\approx\frac{C(w,t)}{C(t)}$$</div>
@@ -770,7 +770,7 @@ $$\text{Xác suất sinh từ (lexical generation): }P(w\mid t)\approx\frac{C(w,
 <div class="calc"><b>Tính tay.</b> Nhãn N xuất hiện 200 lần, trong đó cặp (N, V) xuất hiện 50 lần, nên $P(V\mid N)=50/200=0.25$.</div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>3</span>Dữ liệu thưa: số đếm 0 phá hỏng cả câu</h4>
+<section class="step" id="lt-B3-s3"><h4 class="step-h"><span>3</span>Dữ liệu thưa: số đếm 0 phá hỏng cả câu</h4>
 <p>Kho ngữ liệu dù lớn đến đâu vẫn thiếu nhiều cặp hợp lệ. Một cặp chưa từng gặp có xác suất 0, và chỉ một thừa số 0 là <b>cả tích bằng 0</b>. Slide xử lý bằng cách cộng 0.5 vào mọi số đếm trước khi chia:</p>
 <div class="formula">$$V_i=x_i+0.5$$</div>
 <div class="calc"><b>Tính tay.</b> Ba khả năng có số đếm 0, 2, 8 (tổng 10).
@@ -780,7 +780,7 @@ $$\text{Xác suất sinh từ (lexical generation): }P(w\mid t)\approx\frac{C(w,
 </ul></div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>4</span>Chọn chuỗi nhãn tốt nhất: Viterbi</h4>
+<section class="step" id="lt-B3-s4"><h4 class="step-h"><span>4</span>Chọn chuỗi nhãn tốt nhất: Viterbi</h4>
 <div class="formula">$$\hat t_{1..n}=\arg\max_{t_1..t_n}\prod_{i=1}^n P(t_i\mid t_{i-1})\,P(w_i\mid t_i)$$</div>
 <div class="sym">Mỗi thừa số gồm hai phần: "nhãn này có hợp sau nhãn trước không" × "nhãn này có hay sinh ra từ này không". $t_0$ là nhãn bắt đầu câu.</div>
 <p>Đây đúng là bài toán <b>giải mã</b> HMM, nên dùng <b>Viterbi</b> (B2, D4). Khác với việc chọn nhãn riêng cho từng từ, Viterbi xét cả câu cùng lúc.</p>
@@ -788,7 +788,7 @@ $$\text{Xác suất sinh từ (lexical generation): }P(w\mid t)\approx\frac{C(w,
 <figure class="fig" data-fig="pos" ><figcaption>Mỗi từ có vài nhãn khả dĩ; Viterbi chọn chuỗi nhãn hợp lý nhất cho cả câu.</figcaption></figure>
 </section>
 
-<section class="step"><h4 class="step-h"><span>5</span>Phần giới thiệu: mô hình ngôn ngữ và độ tương đồng</h4>
+<section class="step" id="lt-B3-s5"><h4 class="step-h"><span>5</span>Phần giới thiệu: mô hình ngôn ngữ và độ tương đồng</h4>
 <ul>
 <li><b>Mô hình ngôn ngữ $n$-gram</b>: xác suất một từ chỉ phụ thuộc $n-1$ từ đứng trước. Đây cũng là một giả thiết kiểu Markov.</li>
 <li><b>Độ tương đồng cosin</b> giữa hai vector từ: $\cos(v,w)=\dfrac{v\cdot w}{\|v\|\|w\|}$. Giá trị gần 1 nghĩa là hai vector cùng hướng, hai từ có nghĩa gần nhau.</li>
@@ -804,11 +804,11 @@ $$\text{Xác suất sinh từ (lexical generation): }P(w\mid t)\approx\frac{C(w,
 
 <details class="topic" id="lt-B4"><summary>B4. Hồi quy tuyến tính &amp; logistic theo góc nhìn xác suất (B8)</summary><div class="body">
 <div class="lesson"><div class="lesson-h">📖 Hiểu từ đầu đến cuối</div>
-<section class="step"><h4 class="step-h"><span>1</span>Câu hỏi: hàm mất mát từ đâu ra?</h4>
+<section class="step" id="lt-B4-s1"><h4 class="step-h"><span>1</span>Câu hỏi: hàm mất mát từ đâu ra?</h4>
 <p>Ở phần Thầy Trang, MSE và cross-entropy được đưa ra như công thức cho sẵn. Thầy Lân trả lời câu hỏi <b>tại sao</b>: cả hai đều sinh ra từ cùng một nguyên tắc, <b>ước lượng hợp lý cực đại</b> (Maximum Likelihood Estimation, MLE). Nguyên tắc là: giả sử dữ liệu được sinh ra theo một mô hình xác suất, rồi chọn tham số làm cho dữ liệu đã quan sát có <b>khả năng xảy ra cao nhất</b>.</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>2</span>Hồi quy tuyến tính = MLE với nhiễu Gauss</h4>
+<section class="step" id="lt-B4-s2"><h4 class="step-h"><span>2</span>Hồi quy tuyến tính = MLE với nhiễu Gauss</h4>
 <p>Giả sử mỗi điểm dữ liệu bằng đường thẳng cộng một nhiễu Gauss:</p>
 <div class="formula">$$t=\hat y(x,w)+\epsilon=w^Tx+\epsilon$$
 $$\epsilon\sim\mathcal N(0,\sigma^2),\qquad \beta=\frac1{\sigma^2}$$
@@ -828,7 +828,7 @@ $$w^{(t)}=w^{(t-1)}-\eta\,\Delta W_B$$</div>
 <p>Muốn mô hình phi tuyến, ta biến đổi đặc trưng thành $\phi(x)$ (đa thức, RBF), rồi hồi quy tuyến tính trên $\phi(x)$.</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>3</span>Chống quá khớp và đánh giá</h4>
+<section class="step" id="lt-B4-s3"><h4 class="step-h"><span>3</span>Chống quá khớp và đánh giá</h4>
 <ul>
 <li><b>Ridge</b> (phạt L2): $L(w)=\dfrac12\sum_{n=1}^N[t_n-w^Tx_n]^2+\dfrac\lambda2w^Tw$ ⇒ $w_{ridge}=(\lambda I+X^TX)^{-1}X^Tt$ ($\lambda$: hệ số weight decay; $I$: ma trận đơn vị $M\times M$). Cách này <b>co nhỏ</b> mọi trọng số. Về mặt xác suất, nó tương đương với việc tin trước rằng trọng số nên nhỏ.</li>
 <li><b>Lasso</b> (phạt L1): đẩy nhiều trọng số về <b>đúng 0</b>, tạo nghiệm thưa, đồng thời chọn luôn đặc trưng.</li>
@@ -843,7 +843,7 @@ $$w^{(t)}=w^{(t-1)}-\eta\,\Delta W_B$$</div>
 </ul></div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>4</span>Hồi quy logistic = MLE với nhãn Bernoulli</h4>
+<section class="step" id="lt-B4-s4"><h4 class="step-h"><span>4</span>Hồi quy logistic = MLE với nhãn Bernoulli</h4>
 <p>Với nhãn 0/1, giả sử mỗi nhãn là một lần "tung đồng xu" có xác suất ra 1 là $\hat y_n$:</p>
 <div class="formula">$$\hat y\triangleq p(C_1\mid x,w)=\sigma(w^Tx)=\frac1{1+\exp(-w^Tx)}$$
 $$p(t\mid X,w)=\prod_{n=1}^N\hat y_n^{\,y_n}(1-\hat y_n)^{1-y_n}$$
@@ -858,7 +858,7 @@ $$\text{cả tập: }\nabla_wL=\sum_n(\hat y_n-y_n)x_n=X^T(\hat y-y)$$</div>
 <p>Khác với hồi quy tuyến tính, logistic <b>không có nghiệm dạng đóng</b>, vì sigmoid phi tuyến nên đặt gradient bằng 0 không giải ra được. Phải dùng gradient descent hoặc phương pháp Newton.</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>5</span>Nhiều lớp: softmax</h4>
+<section class="step" id="lt-B4-s5"><h4 class="step-h"><span>5</span>Nhiều lớp: softmax</h4>
 <p>Với $K$ lớp, mô hình tính một điểm số (logit) $z_k$ cho mỗi lớp, rồi đổi thành xác suất bằng <b>softmax</b>:</p>
 <div class="formula">$$\hat p_k=P(y=k\mid x)=\frac{\exp(w_k^Tx+b_k)}{\sum_{j=1}^K\exp(w_j^Tx+b_j)}$$
 $$z_k=w_k^Tx+b_k$$
@@ -877,7 +877,7 @@ $$\frac{\partial L}{\partial z_k}=\hat p_k-\mathbb I\{y=k\}\quad(\text{1 mẫu; 
 
 <details class="topic" id="lt-B5"><summary>B5. Multilayer Perceptron (B8)</summary><div class="body">
 <div class="lesson"><div class="lesson-h">📖 Hiểu từ đầu đến cuối</div>
-<section class="step"><h4 class="step-h"><span>1</span>Vấn đề: mô hình tuyến tính chỉ vẽ được biên thẳng</h4>
+<section class="step" id="lt-B5-s1"><h4 class="step-h"><span>1</span>Vấn đề: mô hình tuyến tính chỉ vẽ được biên thẳng</h4>
 <p>Muốn biên cong thì trước đây phải tự nghĩ ra đặc trưng ($x^2$, $x_1x_2$, RBF…), vừa tốn công vừa chưa chắc đúng. <b>MLP</b> (Multilayer Perceptron) giao luôn việc đó cho máy. Một MLP gồm hai phần:</p>
 <ul>
 <li><b>bộ biến đổi đặc trưng</b>: các lớp ẩn, mỗi lớp là một phép tuyến tính (Linear) rồi qua một hàm kích hoạt phi tuyến;</li>
@@ -886,7 +886,7 @@ $$\frac{\partial L}{\partial z_k}=\hat p_k-\mathbb I\{y=k\}\quad(\text{1 mẫu; 
 <p>Các lớp ẩn biến đổi dữ liệu tới khi nó tách được bằng đường thẳng; khi đó lớp cuối chỉ cần làm một việc dễ.</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>2</span>Một lớp kết nối đầy đủ (fully connected)</h4>
+<section class="step" id="lt-B5-s2"><h4 class="step-h"><span>2</span>Một lớp kết nối đầy đủ (fully connected)</h4>
 <div class="formula">$$h^{(l)}=\phi\big(W^{(l)}h^{(l-1)}+b^{(l)}\big),\quad l=1,\dots,L,\qquad h^{(0)}=x$$
 $$\text{Lớp FC: }W\in\mathbb R^{M\times N}\ (N\text{ vào},\ M\text{ ra})$$
 $$Y=XW^T+\mathbf 1b^T\in\mathbb R^{B\times M}$$
@@ -896,17 +896,17 @@ $$\#\text{tham số}=M\times N+M=(N+1)\,M$$</div>
 <figure class="fig" data-fig="mlpcount" data-layers="784,128,10"><figcaption>Gõ số nơ-ron từng lớp (ví dụ 400,25,10 hoặc 784,128,10) để đếm tham số như trong đề.</figcaption></figure>
 </section>
 
-<section class="step"><h4 class="step-h"><span>3</span>Vì sao bắt buộc phải có phi tuyến?</h4>
+<section class="step" id="lt-B5-s3"><h4 class="step-h"><span>3</span>Vì sao bắt buộc phải có phi tuyến?</h4>
 <p>Nếu bỏ hàm kích hoạt, hai lớp liên tiếp chỉ là:</p>
 <div class="formula">$$W_2(W_1x)=(W_2W_1)x$$</div>
 <p>tức vẫn là <b>một</b> phép tuyến tính. Xếp chồng bao nhiêu lớp tuyến tính cũng không vẽ được biên cong. Chính hàm phi tuyến mới làm cho chiều sâu có ý nghĩa.</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>4</span>MLP mạnh tới đâu: định lý xấp xỉ vạn năng</h4>
+<section class="step" id="lt-B5-s4"><h4 class="step-h"><span>4</span>MLP mạnh tới đâu: định lý xấp xỉ vạn năng</h4>
 <p>Chỉ cần <b>một lớp ẩn đủ rộng</b> là xấp xỉ được mọi hàm liên tục trên một miền compact (đóng và bị chặn). Nhưng định lý chỉ nói "<b>biểu diễn được</b>", không nói "<b>học được dễ dàng</b>" hay cần bao nhiêu nơ-ron. Trong thực tế, mạng sâu thường học hiệu quả hơn mạng chỉ rộng.</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>5</span>Huấn luyện: lan truyền ngược bằng chain rule</h4>
+<section class="step" id="lt-B5-s5"><h4 class="step-h"><span>5</span>Huấn luyện: lan truyền ngược bằng chain rule</h4>
 <p class="note">◇ Slide MLP của thầy Lân chỉ nói "tính $\nabla_\theta L$ bằng backpropagation" (slide TrainingANN), không ghi công thức ma trận. Dạng dưới là cùng thuật toán A7 viết bằng ký hiệu $W,h,\phi$.</p>
 <div class="formula">$$\frac{\partial L}{\partial W^{(l)}}=\delta^{(l)}(h^{(l-1)})^T$$
 $$\delta^{(l-1)}=(W^{(l)})^T\delta^{(l)}\odot\phi'(z^{(l-1)})$$</div>
@@ -922,7 +922,7 @@ $$\delta^{(l-1)}=(W^{(l)})^T\delta^{(l)}\odot\phi'(z^{(l-1)})$$</div>
 
 <details class="topic" id="lt-B6"><summary>B6. Huấn luyện mạng nơ-ron – thuật toán tối ưu (B8 – TrainingANN)</summary><div class="body">
 <div class="lesson"><div class="lesson-h">📖 Hiểu từ đầu đến cuối</div>
-<section class="step"><h4 class="step-h"><span>1</span>Từ gradient descent sang mini-batch SGD</h4>
+<section class="step" id="lt-B6-s1"><h4 class="step-h"><span>1</span>Từ gradient descent sang mini-batch SGD</h4>
 <p>Gradient descent thuần tính gradient trên <b>toàn bộ</b> dữ liệu cho mỗi bước, quá chậm khi có hàng triệu mẫu. <b>Mini-batch SGD</b> chỉ lấy một nhóm nhỏ $B$ mẫu để <b>ước lượng</b> gradient:</p>
 <div class="formula">$$g=\frac1B\sum_{i\in batch}\nabla\ell_i$$
 $$\theta\leftarrow\theta-\eta\,g$$</div>
@@ -933,7 +933,7 @@ $$\theta\leftarrow\theta-\eta\,g$$</div>
 </ul>
 </section>
 
-<section class="step"><h4 class="step-h"><span>2</span>Vấn đề khe hẹp, và Momentum</h4>
+<section class="step" id="lt-B6-s2"><h4 class="step-h"><span>2</span>Vấn đề khe hẹp, và Momentum</h4>
 <p>Mặt lỗi thường là một <b>khe hẹp</b>: dốc đứng theo một chiều, thoải theo chiều kia. SGD cứ đập qua đập lại giữa hai vách mà tiến rất chậm dọc theo đáy khe. <b>Momentum</b> cho tham số một "vận tốc" $v$ có quán tính:</p>
 <div class="formula">$$v_t=\mu v_{t-1}+g_t$$
 $$\theta\leftarrow\theta-\eta v_t$$
@@ -943,7 +943,7 @@ $$(\mu\approx0.9)$$</div>
 <figure class="fig" data-fig="optim" ><figcaption>Cùng xuất phát, cùng một "khe hẹp": GD đi zig-zag, Momentum lấy đà, Adam tự chỉnh bước theo từng trục.</figcaption></figure>
 </section>
 
-<section class="step"><h4 class="step-h"><span>3</span>Tốc độ học riêng cho từng tham số: AdaGrad và RMSProp</h4>
+<section class="step" id="lt-B6-s3"><h4 class="step-h"><span>3</span>Tốc độ học riêng cho từng tham số: AdaGrad và RMSProp</h4>
 <p>Chiều nào có gradient lớn (dốc) thì nên bước nhỏ lại, chiều nào thoải thì bước dài ra. Muốn vậy, ta chia gradient cho căn của "độ lớn gradient đã gặp":</p>
 <div class="formula">$$\text{AdaGrad: } G_t=G_{t-1}+g_t^2$$
 $$\theta\leftarrow\theta-\frac{\eta}{\sqrt{G_t+\epsilon}}g_t$$
@@ -953,7 +953,7 @@ $$\theta\leftarrow\theta-\frac{\eta}{\sqrt{s_t+\epsilon}}g_t$$</div>
 <p><b>Khác biệt:</b> AdaGrad <b>cộng dồn mãi</b>, nên $G$ chỉ tăng, tốc độ học giảm dần về 0 và thuật toán có thể dừng quá sớm. RMSProp dùng <b>trung bình trượt</b>, nên "quên" các gradient cũ và không bị như vậy.</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>4</span>Gộp cả hai ý: Adam và các biến thể</h4>
+<section class="step" id="lt-B6-s4"><h4 class="step-h"><span>4</span>Gộp cả hai ý: Adam và các biến thể</h4>
 <div class="formula">$$m_t=\beta_1m_{t-1}+(1-\beta_1)g_t$$
 $$v_t=\beta_2v_{t-1}+(1-\beta_2)g_t^2$$
 $$\hat m_t=\frac{m_t}{1-\beta_1^t}$$
@@ -981,7 +981,7 @@ $$\theta\leftarrow\theta-\eta\frac{\hat m_t}{\sqrt{\hat v_t+\epsilon}}$$</div>
 </ul>
 </section>
 
-<section class="step"><h4 class="step-h"><span>5</span>Các kỹ thuật huấn luyện đi kèm</h4>
+<section class="step" id="lt-B6-s5"><h4 class="step-h"><span>5</span>Các kỹ thuật huấn luyện đi kèm</h4>
 <ul>
 <li><b>Lịch tốc độ học</b>: step decay, cosine, warm-up (bắt đầu nhỏ rồi tăng dần).</li>
 <li><b>Early stopping</b>: dừng khi loss trên tập <b>validation</b> không giảm nữa, để không overfit.</li>
@@ -1001,7 +1001,7 @@ $$\theta\leftarrow\theta-\eta\frac{\hat m_t}{\sqrt{\hat v_t+\epsilon}}$$</div>
 
 <details class="topic" id="lt-B7"><summary>B7. Mạng nơ-ron tích chập – CNN (B9 – Lecture 7)</summary><div class="body">
 <div class="lesson"><div class="lesson-h">📖 Hiểu từ đầu đến cuối</div>
-<section class="step"><h4 class="step-h"><span>1</span>Vì sao MLP không hợp với ảnh</h4>
+<section class="step" id="lt-B7-s1"><h4 class="step-h"><span>1</span>Vì sao MLP không hợp với ảnh</h4>
 <p>Một ảnh $224\times224\times3$ có hơn 150 nghìn giá trị. Nối đầy đủ tới chỉ 1000 nơ-ron đã cần 150 triệu trọng số. Hơn nữa, con mèo ở góc trái hay góc phải vẫn là con mèo, không lý gì phải học riêng cho từng vị trí. <b>CNN</b> (mạng nơ-ron tích chập) giải quyết cả hai vấn đề bằng hai ý:</p>
 <ul>
 <li><b>kết nối cục bộ</b>: mỗi nơ-ron chỉ nhìn một vùng nhỏ của ảnh;</li>
@@ -1010,14 +1010,14 @@ $$\theta\leftarrow\theta-\eta\frac{\hat m_t}{\sqrt{\hat v_t+\epsilon}}$$</div>
 <p>Kết quả là mạng có <b>ít tham số</b> và <b>bất biến với dịch chuyển</b> (đối tượng dời chỗ thì vẫn nhận ra).</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>2</span>Phép "tích chập" thực ra làm gì</h4>
+<section class="step" id="lt-B7-s2"><h4 class="step-h"><span>2</span>Phép "tích chập" thực ra làm gì</h4>
 <div class="formula">$$Y[i,j]=\sum_{u,v}X[i+u,\,j+v]\,K[u,v]$$</div>
 <div class="sym"><b>Ký hiệu.</b> $X$: ảnh vào. $K$: bộ lọc (kernel). $Y$: bản đồ đặc trưng (feature map). Ta đặt bộ lọc lên một ô của ảnh, nhân từng cặp phần tử rồi cộng lại, sau đó trượt sang ô kế tiếp. Lưu ý: trong CNN, phép này thực chất là <b>tương quan chéo</b> (cross-correlation), vì không lật bộ lọc như phép tích chập trong toán.</div>
 <p>Ở hình dưới, bộ lọc $[-1\ 0\ 1]$ chỉ cho số lớn ở chỗ <b>chuyển từ tối sang sáng</b>, tức là một máy dò cạnh dọc.</p>
 <figure class="fig" data-fig="conv" ><figcaption>Bấm "Trượt" để xem bộ lọc 3×3 đi qua ảnh; máy tính bên dưới cho kích thước đầu ra và số tham số.</figcaption></figure>
 </section>
 
-<section class="step"><h4 class="step-h"><span>3</span>Kích thước đầu ra và số tham số</h4>
+<section class="step" id="lt-B7-s3"><h4 class="step-h"><span>3</span>Kích thước đầu ra và số tham số</h4>
 <div class="formula">$$M=\frac{N-F+2P}{S}+1$$
 $$\#\text{tham số lớp conv}=(F\cdot F\cdot D+1)\cdot K$$</div>
 <div class="sym"><b>Ký hiệu.</b>
@@ -1037,7 +1037,7 @@ $$\#\text{tham số lớp conv}=(F\cdot F\cdot D+1)\cdot K$$</div>
 </ul></div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>4</span>Pooling và conv $1\times1$</h4>
+<section class="step" id="lt-B7-s4"><h4 class="step-h"><span>4</span>Pooling và conv $1\times1$</h4>
 <ul>
 <li><b>Pooling</b> (max hoặc average) $2\times2$, stride 2: giảm một nửa chiều rộng và chiều cao. Pooling <b>không có tham số</b> và <b>giữ nguyên số kênh</b>.</li>
 <li><b>Conv $1\times1$</b> (phần bổ sung, từ đề thi): giữ nguyên $H\times W$, chỉ đổi số kênh. Thường dùng để giảm chiều, như trong GoogLeNet/Inception. Số tham số là $(D+1)K$.</li>
@@ -1045,13 +1045,13 @@ $$\#\text{tham số lớp conv}=(F\cdot F\cdot D+1)\cdot K$$</div>
 <div class="calc"><b>Tính tay.</b> Conv $1\times1$ từ 256 kênh xuống 64 kênh: $(256+1)\cdot64=16\,448$ tham số.</div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>5</span>Xếp chồng lớp: vùng tiếp nhận lớn dần</h4>
+<section class="step" id="lt-B7-s5"><h4 class="step-h"><span>5</span>Xếp chồng lớp: vùng tiếp nhận lớn dần</h4>
 <p><b>Vùng tiếp nhận</b> (receptive field) là kích thước vùng ảnh gốc mà một nơ-ron "nhìn thấy". Với $L$ lớp conv $F\times F$, stride 1, xếp chồng nhau:</p>
 <div class="formula">$$\text{vùng tiếp nhận}=1+L(F-1)$$</div>
 <div class="calc"><b>Tính tay.</b> Ba lớp $3\times3$ cho vùng $1+3\cdot2=7$, tức bằng một lớp $7\times7$. Nhưng ba lớp $3\times3$ chỉ cần $27C^2$ trọng số, so với $49C^2$ của một lớp $7\times7$ (với $C$ kênh vào và ra), và còn có thêm phi tuyến giữa các lớp. Đây là ý tưởng của VGG.</div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>6</span>Kiến trúc kinh điển và mạng học được gì</h4>
+<section class="step" id="lt-B7-s6"><h4 class="step-h"><span>6</span>Kiến trúc kinh điển và mạng học được gì</h4>
 <ul>
 <li><b>LeNet-5</b>.</li>
 <li><b>AlexNet</b>: dùng ReLU, dropout, huấn luyện trên GPU.</li>
@@ -1114,7 +1114,7 @@ $$\pi=(0.6,\ 0.4),\qquad A=\begin{bmatrix}0.8&0.2\\0.3&0.7\end{bmatrix},\qquad B
 
 <details class="topic" id="lt-D1" open><summary>D1. Chuỗi Markov (HMM-1 §1)</summary><div class="body">
 <div class="lesson"><div class="lesson-h">📖 Hiểu từ đầu đến cuối</div>
-<section class="step"><h4 class="step-h"><span>1</span>Mô hình: tương lai chỉ phụ thuộc hiện tại</h4>
+<section class="step" id="lt-D1-s1"><h4 class="step-h"><span>1</span>Mô hình: tương lai chỉ phụ thuộc hiện tại</h4>
 <p>Trước khi "giấu" trạng thái đi để thành HMM, cần hiểu trạng thái tự chuyển động thế nào. Ví dụ một server: đang <b>Normal</b> thì mỗi phút có 20% khả năng chuyển sang <b>Overloaded</b>; đang quá tải thì có 30% khả năng hồi lại. Đây là <b>chuỗi Markov bậc 1, thuần nhất</b>:</p>
 <div class="formula">$$P(q_{t+1}=j\mid q_1,\dots,q_t=i)$$
 $$=P(q_{t+1}=j\mid q_t=i)=p_{ij}$$
@@ -1122,7 +1122,7 @@ $$P=\begin{bmatrix}0.8&0.2\\0.3&0.7\end{bmatrix}$$</div>
 <div class="sym"><b>Ký hiệu.</b> $q_t$: trạng thái tại thời điểm $t$. <b>Bậc 1</b>: chỉ nhìn một bước về trước. <b>Thuần nhất</b>: $p_{ij}$ không đổi theo thời gian. $P$ là <b>ma trận ngẫu nhiên hàng</b> (row-stochastic): $p_{ij}\ge0$ và mỗi hàng cộng lại bằng 1. Hàng 1 ứng với Normal.</div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>2</span>Phân phối sau $n$ bước</h4>
+<section class="step" id="lt-D1-s2"><h4 class="step-h"><span>2</span>Phân phối sau $n$ bước</h4>
 <p>Nếu biết phân phối ban đầu $\mu^{(0)}$, viết dưới dạng <b>vector hàng</b>, thì:</p>
 <div class="formula">$$\mu^{(n)}=\mu^{(0)}P^n$$</div>
 <div class="sym">Theo Chapman–Kolmogorov, xác suất đi từ $i$ tới $j$ trong đúng $n$ bước là phần tử $(i,j)$ của $P^n$.</div>
@@ -1135,19 +1135,19 @@ $$P=\begin{bmatrix}0.8&0.2\\0.3&0.7\end{bmatrix}$$</div>
 <figure class="fig" data-fig="markov" data-names="Normal,Overl." data-p12="0.2" data-p21="0.3"><figcaption>Ví dụ server: p(N→O) = 0.2, p(O→N) = 0.3. Về lâu dài server ở Normal 60% thời gian.</figcaption></figure>
 </section>
 
-<section class="step"><h4 class="step-h"><span>3</span>Trạng thái cân bằng: phân phối dừng</h4>
+<section class="step" id="lt-D1-s3"><h4 class="step-h"><span>3</span>Trạng thái cân bằng: phân phối dừng</h4>
 <div class="formula">$$\pi^*P=\pi^*$$
 $$\sum_i\pi^*_i=1$$</div>
 <p>$\pi^*$ là phân phối không đổi khi đi thêm một bước. Với hai trạng thái, dùng mẹo "lượng chảy đi bằng lượng chảy về": $\pi_1^*p_{12}=\pi_2^*p_{21}$.</p>
 <div class="calc"><b>Tính tay.</b> $0.2\,\pi_N=0.3\,\pi_O$ và $\pi_N+\pi_O=1$, nên $\pi^*=(0.6;\ 0.4)$. Về lâu dài server ở trạng thái Normal 60% thời gian.</div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>4</span>Khi nào chắc chắn hội tụ: định lý ergodic</h4>
+<section class="step" id="lt-D1-s4"><h4 class="step-h"><span>4</span>Khi nào chắc chắn hội tụ: định lý ergodic</h4>
 <p>Chuỗi hữu hạn vừa <b>tối giản</b> (từ trạng thái nào cũng đi tới được mọi trạng thái khác) vừa <b>không tuần hoàn</b>, tức $d(i)=\gcd\{n:(P^n)_{ii}\gt0\}=1$, thì $\mu^{(0)}P^n\to\pi^*$ <b>với mọi</b> $\mu^{(0)}$.</p>
 <p><b>Phản ví dụ:</b> $P=\begin{bmatrix}0&1\\1&0\end{bmatrix}$ có $\pi^*=(0.5,0.5)$. Nhưng nếu xuất phát $(1,0)$ thì phân phối nhảy $(0,1)$, $(1,0)$, $(0,1)$… mãi mãi, vì chu kỳ $d=2$.</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>5</span>Bao lâu thì tới đích: phân tích bước đầu</h4>
+<section class="step" id="lt-D1-s5"><h4 class="step-h"><span>5</span>Bao lâu thì tới đích: phân tích bước đầu</h4>
 <p>Gọi $h_i$ là số bước kỳ vọng để đi từ $i$ tới tập đích $D$ (ví dụ trạng thái "hỏng"). Đi một bước tốn 1, rồi cộng phần còn lại tính trung bình theo nơi vừa tới:</p>
 <div class="formula">$$h_i=0\ \ (i\in D)$$
 $$h_i=1+\sum_{j\notin D}p_{ij}h_j\ \ (i\notin D)$$</div>
@@ -1160,7 +1160,7 @@ $$h_i=1+\sum_{j\notin D}p_{ij}h_j\ \ (i\notin D)$$</div>
 <p>Ví dụ chuỗi hỏng hóc 3 trạng thái trong slide cho kết quả $h_1=4.5$, $h_0=6.5$.</p></div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>6</span>Nhớ hai bước: Markov bậc 2</h4>
+<section class="step" id="lt-D1-s6"><h4 class="step-h"><span>6</span>Nhớ hai bước: Markov bậc 2</h4>
 <p>Nếu trạng thái sau phụ thuộc <b>hai</b> trạng thái trước, tức $P(q_{t+1}\mid q_1..q_t)=P(q_{t+1}\mid q_{t-1},q_t)$, ta đưa về bậc 1 bằng cách coi <b>cặp</b> $(q_{t-1},q_t)$ là một <b>siêu trạng thái</b>. Có $N^2$ siêu trạng thái.</p>
 <p>Mỗi siêu trạng thái $(u,v)$ chỉ có $N$ trạng thái kế tiếp hợp lệ, có dạng $(v,w)$. Vì vậy Forward và Viterbi tốn $O(TN^3)$, thay vì $O(TN^4)$ nếu làm ngây thơ trên $N^2$ trạng thái.</p>
 <div class="calc"><b>Tính tay.</b> Server $N=2$: có 4 siêu trạng thái NN, NO, ON, OO. Từ NO chỉ đi được tới ON hoặc OO.</div>
@@ -1175,7 +1175,7 @@ $$h_i=1+\sum_{j\notin D}p_{ij}h_j\ \ (i\notin D)$$</div>
 
 <details class="topic" id="lt-D2" open><summary>D2. Mô hình HMM (HMM-1 §2)</summary><div class="body">
 <div class="lesson"><div class="lesson-h">📖 Hiểu từ đầu đến cuối</div>
-<section class="step"><h4 class="step-h"><span>1</span>Giấu trạng thái đi: chỉ thấy dấu hiệu</h4>
+<section class="step" id="lt-D2-s1"><h4 class="step-h"><span>1</span>Giấu trạng thái đi: chỉ thấy dấu hiệu</h4>
 <p>Ta chỉ đo được <b>độ trễ</b>: L (thấp) hoặc H (cao), còn server đang Normal hay Overloaded thì không nhìn thấy. HMM mô tả tình huống này bằng ba thành phần:</p>
 <div class="formula">$$\lambda=(\pi,A,B)$$
 $$\pi_i=P(q_1=i)$$
@@ -1190,7 +1190,7 @@ $$b_j(k)=P(o_t=v_k\mid q_t=j)$$</div>
 <figure class="fig" data-fig="hmm" ><figcaption>Mô hình λ = (π, A, B): A cho trạng thái tự chuyển, B cho trạng thái "phát" ra quan sát.</figcaption></figure>
 </section>
 
-<section class="step"><h4 class="step-h"><span>2</span>Hai giả thiết làm mọi thứ tính được</h4>
+<section class="step" id="lt-D2-s2"><h4 class="step-h"><span>2</span>Hai giả thiết làm mọi thứ tính được</h4>
 <ol>
 <li><b>Chuyển trạng thái là Markov bậc 1</b>: $P(q_t\mid q_{1:t-1},o_{1:t-1})=P(q_t\mid q_{t-1})$.</li>
 <li><b>Quan sát chỉ phụ thuộc trạng thái hiện tại</b>: $P(o_t\mid q_{1:T},o_{\ne t})=P(o_t\mid q_t)$.</li>
@@ -1201,14 +1201,14 @@ $$b_j(k)=P(o_t=v_k\mid q_t=j)$$</div>
 <p><b>Lưu ý quan trọng:</b> các quan sát $o_1..o_T$ <b>không</b> độc lập với nhau, và cũng <b>không</b> tạo thành một chuỗi Markov. Chúng liên hệ với nhau qua chuỗi ẩn. Chỉ khi <b>đã biết</b> trạng thái thì quá khứ mới tách khỏi tương lai (d-separation). Ví dụ $o_3\perp o_1\mid q_2$.</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>3</span>Đếm tham số</h4>
+<section class="step" id="lt-D2-s3"><h4 class="step-h"><span>3</span>Đếm tham số</h4>
 <div class="formula">$$\#\text{tham số tự do}=(N-1)+N(N-1)+N(M-1)$$
 $$=N^2+NM-N-1$$</div>
 <div class="sym">Ba số hạng ứng với $\pi$, $A$, $B$. Mỗi phân phối xác suất mất 1 bậc tự do vì các xác suất phải cộng lại bằng 1. <i>Slide trang 13 ghi rút gọn là "$N^2+NM-1$"; khai triển lại thì thiếu $-N$. Ví dụ 17 của slide là đúng.</i></div>
 <div class="calc"><b>Tính tay.</b> $N=3$, $M=4$: $2+6+9=17$ tham số. Server $N=M=2$: $1+2+2=5$ tham số.</div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>4</span>$\pi$, $A$, $B$ nghĩa là gì trong từng lĩnh vực</h4>
+<section class="step" id="lt-D2-s4"><h4 class="step-h"><span>4</span>$\pi$, $A$, $B$ nghĩa là gì trong từng lĩnh vực</h4>
 <div class="tbl"><table><tr><th>Lĩnh vực</th><th>Trạng thái ẩn</th><th>Quan sát</th><th>Ý nghĩa A và B</th></tr>
 <tr><td>Nhận dạng giọng nói</td><td>Đơn vị âm vị con</td><td>Vector MFCC đã lượng tử hóa</td><td>A: thời lượng và thứ tự âm vị (trái→phải). B: phổ âm thanh của từng đơn vị</td></tr>
 <tr><td>Tin sinh học (CpG island)</td><td>CpG island / nền</td><td>Nucleotide {A,C,G,T}</td><td>A: phân bố độ dài island. B: tần suất C/G cao bên trong island</td></tr>
@@ -1217,7 +1217,7 @@ $$=N^2+NM-N-1$$</div>
 <p>$a_{ij}=0$ nghĩa là <b>cấm</b> chuyển trực tiếp $i\to j$, ví dụ mô hình <b>Bakis</b> trái→phải trong nhận dạng giọng nói. Trong Baum–Welch, các số 0 cấu trúc này được giữ nguyên mãi.</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>5</span>Ba bài toán (Rabiner 1989)</h4>
+<section class="step" id="lt-D2-s5"><h4 class="step-h"><span>5</span>Ba bài toán (Rabiner 1989)</h4>
 <ol>
 <li><b>Đánh giá</b> $P(O\mid\lambda)$: dùng Forward–Backward, chi phí $O(TN^2)$. Dùng để phân lớp: $\arg\max_c P(O\mid\lambda^{(c)})$, tức chuỗi hợp với mô hình nào nhất thì thuộc lớp đó (mục D3).</li>
 <li><b>Giải mã</b> $Q^*=\arg\max_QP(Q\mid O,\lambda)$: dùng Viterbi hoặc Posterior decoding (mục D4).</li>
@@ -1235,7 +1235,7 @@ $$=N^2+NM-N-1$$</div>
 
 <details class="topic" id="lt-D3" open><summary>D3. Đánh giá: Forward, Backward, dữ liệu khuyết (HMM-1 §3)</summary><div class="body">
 <div class="lesson"><div class="lesson-h">📖 Hiểu từ đầu đến cuối</div>
-<section class="step"><h4 class="step-h"><span>1</span>Bài toán đánh giá: chuỗi quan sát này "hợp" với mô hình tới mức nào?</h4>
+<section class="step" id="lt-D3-s1"><h4 class="step-h"><span>1</span>Bài toán đánh giá: chuỗi quan sát này "hợp" với mô hình tới mức nào?</h4>
 <p>Cho một HMM $\lambda=(\pi,A,B)$ và một chuỗi quan sát $O=(o_1,\dots,o_T)$. Câu hỏi là tính $P(O\mid\lambda)$, tức xác suất mô hình sinh ra đúng chuỗi này. Con số này dùng để so sánh các mô hình: chuỗi mới hợp với mô hình nào nhất thì xếp vào mô hình đó. Nó cũng là bước nền cho Viterbi (D4) và Baum–Welch (D5).</p>
 <p>Ví dụ dùng xuyên suốt là một <b>server</b> với $N=2$ trạng thái ẩn: Normal ($N$) và Overloaded ($O$). Quan sát là độ trễ: L (thấp) hoặc H (cao).</p>
 <div class="formula">$$\pi=(0.6,\ 0.4)$$
@@ -1253,7 +1253,7 @@ $$b_N(L)=0.9,\ b_N(H)=0.1,\ b_O(L)=0.2,\ b_O(H)=0.8$$</div>
 <p>Có $N^T$ chuỗi, mỗi chuỗi cần khoảng $2T$ phép nhân, nên chi phí cỡ $O(T\,N^T)$, tăng theo hàm mũ. Với $O=(L,H,H)$ thì mới có $2^3=8$ đường, nhưng với $T=100$ thì không máy nào chạy nổi.</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>2</span>Ý tưởng Forward: gộp các đường có chung đoạn đầu</h4>
+<section class="step" id="lt-D3-s2"><h4 class="step-h"><span>2</span>Ý tưởng Forward: gộp các đường có chung đoạn đầu</h4>
 <p>Tám đường kia trùng nhau rất nhiều ở đoạn đầu. Thay vì nhớ từng đường, tại mỗi thời điểm $t$ ta chỉ cần nhớ, với <b>mỗi</b> trạng thái $j$, <b>tổng xác suất của mọi đường đi tới $j$</b>. Đó là <b>biến tiến</b> (forward variable):</p>
 <div class="formula">$$\alpha_t(j)=P(o_1,\dots,o_t,\ q_t=j\mid\lambda)$$</div>
 <div class="sym">Đọc là: xác suất <b>đồng thời</b> "đã thấy $t$ quan sát đầu tiên" <b>và</b> "đang ở trạng thái $j$ lúc $t$". Đây là xác suất đồng thời, chưa phải xác suất có điều kiện, nên các $\alpha_t(j)$ <b>không</b> cộng lại bằng 1.</div>
@@ -1265,7 +1265,7 @@ $$\underbrace{P(O\mid\lambda)=\sum_{j=1}^{N}\alpha_T(j)}_{\text{kết thúc}}$$<
 <figure class="fig" data-fig="trellis" data-mode="sum" data-obs="L,H,H"><figcaption>Tự thêm quan sát L/H và xem từng ô α được cộng dồn; số trong ô là α_t(j).</figcaption></figure>
 </section>
 
-<section class="step"><h4 class="step-h"><span>3</span>Tính tay Forward với $O=(L,H,H)$</h4>
+<section class="step" id="lt-D3-s3"><h4 class="step-h"><span>3</span>Tính tay Forward với $O=(L,H,H)$</h4>
 <div class="calc">
 <ul>
 <li><b>$t=1$</b> (quan sát L):
@@ -1287,7 +1287,7 @@ $$\underbrace{P(O\mid\lambda)=\sum_{j=1}^{N}\alpha_T(j)}_{\text{kết thúc}}$$<
 </ul></div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>4</span>Backward: thêm phần "tương lai"</h4>
+<section class="step" id="lt-D3-s4"><h4 class="step-h"><span>4</span>Backward: thêm phần "tương lai"</h4>
 <p>$\alpha_t(i)$ mới biết <b>quá khứ</b>. Muốn trả lời "lúc $t$ server ở trạng thái nào, khi đã thấy <b>cả</b> chuỗi?" thì còn cần các quan sát <b>sau</b> $t$. Ta định nghĩa <b>biến lùi</b> (backward variable), tính từ phải sang trái:</p>
 <div class="formula">$$\beta_t(i)=P(o_{t+1},\dots,o_T\mid q_t=i,\lambda)$$
 $$\beta_T(i)=1$$
@@ -1304,7 +1304,7 @@ $$\beta_t(i)=\sum_{j=1}^{N}a_{ij}\,b_j(o_{t+1})\,\beta_{t+1}(j)$$</div>
 </ul></div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>5</span>Ghép quá khứ với tương lai: bất biến và $\gamma$</h4>
+<section class="step" id="lt-D3-s5"><h4 class="step-h"><span>5</span>Ghép quá khứ với tương lai: bất biến và $\gamma$</h4>
 <p>Tích $\alpha_t(i)\beta_t(i)$ bằng tổng xác suất của mọi đường <b>đi qua ô $(t,i)$</b>. Ở bất kỳ thời điểm nào, mỗi đường đều phải đi qua đúng một trạng thái, nên cộng theo $i$ luôn ra cùng một kết quả là $P(O\mid\lambda)$. Chia cho $P(O\mid\lambda)$ thì được <b>xác suất hậu nghiệm</b> của trạng thái:</p>
 <div class="formula">$$P(O\mid\lambda)=\sum_{i}\alpha_t(i)\,\beta_t(i)\quad\text{với mọi }t$$
 $$\gamma_t(i)=P(q_t=i\mid O,\lambda)=\frac{\alpha_t(i)\,\beta_t(i)}{P(O\mid\lambda)}$$</div>
@@ -1320,7 +1320,7 @@ $$\gamma_t(i)=P(q_t=i\mid O,\lambda)=\frac{\alpha_t(i)\,\beta_t(i)}{P(O\mid\lamb
 <p><b>Bẫy:</b> riêng $\sum_i\alpha_t(i)$ <b>chỉ</b> bằng $P(O\mid\lambda)$ khi $t=T$, vì với $t\lt T$ nó mới tính phần quá khứ.</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>6</span>Quan sát bị khuyết: lề hóa chính xác (marginalization)</h4>
+<section class="step" id="lt-D3-s6"><h4 class="step-h"><span>6</span>Quan sát bị khuyết: lề hóa chính xác (marginalization)</h4>
 <p>Nếu phút thứ 2 mất dữ liệu ($o_2=\,?$), cách đúng là cộng xác suất qua <b>mọi giá trị</b> mà $o_2$ có thể nhận. Vì $\sum_{k=1}^{M}b_j(v_k)=1$ (mỗi trạng thái chắc chắn phát ra <b>một</b> ký hiệu nào đó), phép cộng này rút gọn thành:</p>
 <div class="formula">$$o_t=\,?\ \Longrightarrow\ \boxed{b_j(?)=1\ \ \forall j}$$<p>Áp dụng trong cả Forward lẫn Backward.</p></div>
 <div class="sym">$v_1..v_M$: bảng ký hiệu quan sát ($M=2$: L và H). Kết quả thu được là $P(O_{obs}\mid\lambda)$ chính xác, chi phí vẫn $O(TN^2)$, và không cần điền giá trị giả.</div>
@@ -1343,7 +1343,7 @@ $$\gamma_t(i)=P(q_t=i\mid O,\lambda)=\frac{\alpha_t(i)\,\beta_t(i)}{P(O\mid\lamb
 
 <details class="topic" id="lt-D4" open><summary>D4. Giải mã: Viterbi, log-space, Posterior decoding (HMM-1 §4)</summary><div class="body">
 <div class="lesson"><div class="lesson-h">📖 Hiểu từ đầu đến cuối</div>
-<section class="step"><h4 class="step-h"><span>1</span>Bài toán giải mã: server đã ở trạng thái nào?</h4>
+<section class="step" id="lt-D4-s1"><h4 class="step-h"><span>1</span>Bài toán giải mã: server đã ở trạng thái nào?</h4>
 <p>Có chuỗi độ trễ $O=(L,H,H)$; câu hỏi là chuỗi trạng thái ẩn nào hợp lý nhất. "Hợp lý nhất" có hai cách hiểu, dẫn tới hai thuật toán khác nhau:</p>
 <table><tr><th></th><th>Viterbi (MAP toàn cục)</th><th>Posterior decoding</th></tr>
 <tr><td>Mục tiêu</td><td>$\arg\max_QP(Q\mid O,\lambda)=\arg\max_QP(O,Q\mid\lambda)$: <b>cả chuỗi</b> tốt nhất</td><td>$\hat q_t=\arg\max_i\gamma_t(i)$: chọn riêng tại từng $t$</td></tr>
@@ -1351,7 +1351,7 @@ $$\gamma_t(i)=P(q_t=i\mid O,\lambda)=\frac{\alpha_t(i)\,\beta_t(i)}{P(O\mid\lamb
 <tr><td>Đường đi hợp lệ?</td><td>Luôn hợp lệ</td><td><b>Có thể không hợp lệ</b> (đi qua $a_{ij}=0$)</td></tr></table>
 </section>
 
-<section class="step"><h4 class="step-h"><span>2</span>Viterbi: lưới của Forward, đổi "cộng" thành "max"</h4>
+<section class="step" id="lt-D4-s2"><h4 class="step-h"><span>2</span>Viterbi: lưới của Forward, đổi "cộng" thành "max"</h4>
 <p><b>Nguyên lý tối ưu Bellman:</b> nếu một đường là tối ưu khi kết thúc tại $(t,j)$, thì đoạn đầu của nó cũng tối ưu khi kết thúc tại đỉnh liền trước. Vì vậy ở mỗi ô chỉ cần giữ <b>một</b> ứng viên tốt nhất, kèm mũi tên ghi lại nó đến từ đâu:</p>
 <div class="formula">$$\delta_1(j)=\pi_jb_j(o_1)$$
 $$\delta_t(j)=\max_i[\delta_{t-1}(i)a_{ij}]\,b_j(o_t)$$
@@ -1370,7 +1370,7 @@ $$\psi_t(j)=\arg\max_i[\delta_{t-1}(i)a_{ij}]$$</div>
 <figure class="fig" data-fig="trellis" data-mode="max" data-obs="L,H,H"><figcaption>Đổi giữa Forward và Viterbi: cùng một lưới, chỉ đổi "cộng" thành "max" và nhớ mũi tên tốt nhất.</figcaption></figure>
 </section>
 
-<section class="step"><h4 class="step-h"><span>3</span>Viterbi trong không gian log</h4>
+<section class="step" id="lt-D4-s3"><h4 class="step-h"><span>3</span>Viterbi trong không gian log</h4>
 <p>Tích của hàng nghìn số nhỏ hơn 1 sẽ tràn số dưới: float64 chỉ biểu diễn được tới khoảng $2.2\times10^{-308}$, nên chuỗi $T\ge1000$ là gặp vấn đề. Lấy log thì tích thành tổng, còn $\max$ giữ nguyên vì log là hàm đồng biến:</p>
 <div class="formula">$$\tilde\delta_1(j)=\log\pi_j+\log b_j(o_1)$$
 $$\tilde\delta_t(j)=\max_i[\tilde\delta_{t-1}(i)+\log a_{ij}]+\log b_j(o_t)$$</div>
@@ -1378,7 +1378,7 @@ $$\tilde\delta_t(j)=\max_i[\tilde\delta_{t-1}(i)+\log a_{ij}]+\log b_j(o_t)$$</d
 <p>Forward thì có phép <b>tổng</b>, mà log của tổng không tách được, nên phải dùng log-sum-exp hoặc scaling (mục D6).</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>4</span>Bẫy của Posterior decoding</h4>
+<section class="step" id="lt-D4-s4"><h4 class="step-h"><span>4</span>Bẫy của Posterior decoding</h4>
 <p>Chọn riêng trạng thái tốt nhất ở từng thời điểm có thể ghép ra một chuỗi <b>không thể xảy ra</b>. Phản ví dụ trong slide:</p>
 <div class="formula">$$\pi=(0.4,0.3,0.3)$$
 $$A=\begin{bmatrix}0.5&0&0.5\\0&0.9&0.1\\0&0.9&0.1\end{bmatrix}\ (a_{12}=0)$$
@@ -1395,7 +1395,7 @@ $$O=(v_0,v_1)$$</div>
 <p><b>Forward và Viterbi là cùng một quy hoạch động trên hai semiring khác nhau</b>: tổng–tích và max–tích (hay max–cộng trong log).</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>5</span>Hai hệ quả hay ra thi</h4>
+<section class="step" id="lt-D4-s5"><h4 class="step-h"><span>5</span>Hai hệ quả hay ra thi</h4>
 <ul>
 <li><b>Thời gian lưu trú</b> trong trạng thái $i$ có phân phối hình học: $P(d)=a_{ii}^{d-1}(1-a_{ii})$, trung bình $E[d]=\dfrac1{1-a_{ii}}$. Ví dụ $a_{ii}=0.8$ thì ở lại trung bình $1/0.2=5$ bước.</li>
 <li><b>Theo dõi thời gian thực</b> thì chưa có tương lai, nên không dùng được Backward. Khi đó dùng <b>lọc</b> (filtering): $\alpha_t(i)/\sum_j\alpha_t(j)$, chứ không dùng $\gamma$.</li>
@@ -1411,14 +1411,14 @@ $$O=(v_0,v_1)$$</div>
 
 <details class="topic" id="lt-D5" open><summary>D5. Học: Baum–Welch (EM) và bẫy khởi tạo (HMM-2 §1)</summary><div class="body">
 <div class="lesson"><div class="lesson-h">📖 Hiểu từ đầu đến cuối</div>
-<section class="step"><h4 class="step-h"><span>1</span>Nếu biết trạng thái thì chỉ cần đếm</h4>
+<section class="step" id="lt-D5-s1"><h4 class="step-h"><span>1</span>Nếu biết trạng thái thì chỉ cần đếm</h4>
 <p>Khi có chuỗi trạng thái $Q$ (học có giám sát), ước lượng tham số chỉ là đếm tần suất:</p>
 <div class="formula">$$\hat a_{ij}=\frac{\#(i\to j)}{\#(i\to\cdot)}$$
 $$\hat b_j(k)=\frac{\#(j\text{ phát }v_k)}{\#(j)}$$</div>
 <div class="calc"><b>Tính tay.</b> Rời $i$ 10 lần, trong đó 7 lần sang $j$, nên $\hat a_{ij}=0.7$.</div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>2</span>Trạng thái bị ẩn: vì sao bài toán khó</h4>
+<section class="step" id="lt-D5-s2"><h4 class="step-h"><span>2</span>Trạng thái bị ẩn: vì sao bài toán khó</h4>
 <p>Khi không biết $Q$, ta phải cực đại hóa:</p>
 <div class="formula">$$\ell(\lambda)=\log\sum_QP(O,Q\mid\lambda)$$</div>
 <p>Tổng nằm <b>bên trong</b> log, nên đặt đạo hàm bằng 0 không giải ra nghiệm dạng đóng, và hàm này <b>không lồi</b>. <b>EM</b> đi đường vòng. Dùng bất đẳng thức Jensen, nó tạo một <b>cận dưới</b> của $\ell$, đó là hàm phụ:</p>
@@ -1427,7 +1427,7 @@ $$\hat b_j(k)=\frac{\#(j\text{ phát }v_k)}{\#(j)}$$</div>
 <p>Hiểu đơn giản: EM là vòng lặp "đoán mềm rồi đếm". <b>Baum–Welch</b> là EM áp dụng cho HMM.</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>3</span>Bước E: đoán mềm bằng Forward–Backward</h4>
+<section class="step" id="lt-D5-s3"><h4 class="step-h"><span>3</span>Bước E: đoán mềm bằng Forward–Backward</h4>
 <div class="formula">$$\gamma_t(i)=\frac{\alpha_t(i)\beta_t(i)}{P(O\mid\lambda)}$$
 $$\xi_t(i,j)=\frac{\alpha_t(i)\,a_{ij}\,b_j(o_{t+1})\,\beta_{t+1}(j)}{P(O\mid\lambda)}\quad(t\le T-1)$$
 $$\gamma_t(i)=\sum_j\xi_t(i,j)$$</div>
@@ -1439,7 +1439,7 @@ $$\gamma_t(i)=\sum_j\xi_t(i,j)$$</div>
 </ul></div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>4</span>Bước M: đếm bằng số đếm kỳ vọng</h4>
+<section class="step" id="lt-D5-s4"><h4 class="step-h"><span>4</span>Bước M: đếm bằng số đếm kỳ vọng</h4>
 <p>Công thức giống hệt bước 1, chỉ thay số đếm thật bằng số đếm kỳ vọng:</p>
 <div class="formula">$$\hat\pi_i=\gamma_1(i)$$
 $$\hat a_{ij}=\frac{\sum_{t=1}^{T-1}\xi_t(i,j)}{\sum_{t=1}^{T-1}\gamma_t(i)}$$
@@ -1457,7 +1457,7 @@ $$\hat b_j(k)=\frac{\sum_{t=1}^T\mathbb 1[o_t=v_k]\,\gamma_t(j)}{\sum_{t=1}^T\ga
 </ul></div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>5</span>Hội tụ, và các bẫy khởi tạo</h4>
+<section class="step" id="lt-D5-s5"><h4 class="step-h"><span>5</span>Hội tụ, và các bẫy khởi tạo</h4>
 <p>EM bảo đảm $\log P(O\mid\lambda^{(r+1)})\ge\log P(O\mid\lambda^{(r)})$. Nếu thấy log-likelihood giảm thì chắc chắn code có bug. Nhưng EM chỉ hội tụ tới một <b>điểm dừng</b> (cực đại địa phương hoặc điểm yên ngựa), không nhất thiết là cực đại toàn cục.</p>
 <figure class="fig" data-fig="em" ><figcaption>Baum–Welch chạy thật trên một chuỗi 18 quan sát: log-likelihood không bao giờ giảm. Thử khởi tạo đối xứng để thấy cái bẫy.</figcaption></figure>
 <ul>
@@ -1468,7 +1468,7 @@ $$\hat b_j(k)=\frac{\sum_{t=1}^T\mathbb 1[o_t=v_k]\,\gamma_t(j)}{\sum_{t=1}^T\ga
 </ul>
 </section>
 
-<section class="step"><h4 class="step-h"><span>6</span>Nhiều chuỗi huấn luyện, và Viterbi training</h4>
+<section class="step" id="lt-D5-s6"><h4 class="step-h"><span>6</span>Nhiều chuỗi huấn luyện, và Viterbi training</h4>
 <ul>
 <li><b>Nhiều chuỗi</b>: chạy Forward–Backward trên từng chuỗi, rồi <b>cộng</b> các số đếm kỳ vọng. Ví dụ $\hat\pi_i=\frac1R\sum_r\gamma_1^{(r)}(i)$ với $R$ chuỗi. <b>Không</b> nối các chuỗi thành một, vì làm vậy tạo ra những chuyển trạng thái giả ở chỗ nối.</li>
 <li><b>Viterbi training</b> (hard EM): thay vì đếm mềm theo $\gamma$, $\xi$, ta đếm cứng theo đường Viterbi. Cách này nhanh hơn, nhưng tối ưu $\max_QP(O,Q)$ chứ không phải $P(O)$.</li>
@@ -1484,12 +1484,12 @@ $$\hat b_j(k)=\frac{\sum_{t=1}^T\mathbb 1[o_t=v_k]\,\gamma_t(j)}{\sum_{t=1}^T\ga
 
 <details class="topic" id="lt-D6"><summary>D6. Ổn định số: scaling của Rabiner và log-sum-exp (HMM-2 §2)</summary><div class="body">
 <div class="lesson"><div class="lesson-h">📖 Hiểu từ đầu đến cuối</div>
-<section class="step"><h4 class="step-h"><span>1</span>Vấn đề: công thức đúng nhưng máy tính ra 0</h4>
+<section class="step" id="lt-D6-s1"><h4 class="step-h"><span>1</span>Vấn đề: công thức đúng nhưng máy tính ra 0</h4>
 <p>Mỗi $\alpha_t$ là tích của khoảng $2t$ số nhỏ hơn 1, nên giảm theo cấp số nhân. Float64 chỉ biểu diễn được số dương nhỏ nhất cỡ $10^{-308}$; nhỏ hơn nữa thì máy làm tròn thành <b>0.0</b>. Ví dụ Dishonest Casino trong slide: Forward không chuẩn hóa đã tràn về 0.0 khi $T=1500$. Sang Baum–Welch thì gặp phép chia $0/0$ và ra <b>NaN</b>. Đây là lỗi <b>số học</b>, không phải lỗi công thức.</p>
 <figure class="fig" data-fig="underflow" ><figcaption>Kéo T: xác suất thật vẫn tính được nhờ scaling, nhưng nhân thẳng trong máy thì sớm thành 0.</figcaption></figure>
 </section>
 
-<section class="step"><h4 class="step-h"><span>2</span>Cách 1: scaling của Rabiner</h4>
+<section class="step" id="lt-D6-s2"><h4 class="step-h"><span>2</span>Cách 1: scaling của Rabiner</h4>
 <p>Sau mỗi bước, chia cột $\alpha$ cho tổng của nó để cột luôn cộng lại bằng 1, và <b>ghi nhớ</b> hệ số đã dùng:</p>
 <div class="formula">$$\tilde\alpha_t(j)=\Big[\sum_i\hat\alpha_{t-1}(i)a_{ij}\Big]b_j(o_t)$$
 $$c_t=\frac1{\sum_j\tilde\alpha_t(j)}$$
@@ -1515,7 +1515,7 @@ $$\hat\beta_t(i)=c_t\sum_ja_{ij}b_j(o_{t+1})\hat\beta_{t+1}(j)$$</div>
 </ul>
 </section>
 
-<section class="step"><h4 class="step-h"><span>3</span>Cách 2: làm hẳn trong log, dùng log-sum-exp</h4>
+<section class="step" id="lt-D6-s3"><h4 class="step-h"><span>3</span>Cách 2: làm hẳn trong log, dùng log-sum-exp</h4>
 <p>Viterbi chỉ có max nên lấy log là xong (D4). Forward có phép <b>cộng</b>, mà $\log(a+b)$ không tách được. Mẹo là rút số lớn nhất ra ngoài trước khi lấy mũ:</p>
 <div class="formula">$$\mathrm{LSE}(x_1..x_N)=\log\sum_ie^{x_i}=m+\log\sum_ie^{x_i-m}$$
 $$m=\max_ix_i$$</div>
@@ -1523,7 +1523,7 @@ $$m=\max_ix_i$$</div>
 <div class="calc"><b>Tính tay.</b> $\mathrm{LSE}(-1000,-1001)=-1000+\log(1+e^{-1})=-1000+0.3133\approx-999.69$. Tính thẳng thì $e^{-1000}$ đã thành 0 nên ra $\log0$.</div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>4</span>Chọn cách nào?</h4>
+<section class="step" id="lt-D6-s4"><h4 class="step-h"><span>4</span>Chọn cách nào?</h4>
 <table><tr><th></th><th>Scaling $c_t$</th><th>Log-sum-exp</th></tr>
 <tr><td>Phép toán vòng trong</td><td>chỉ +, × (nhanh, hợp với BLAS)</td><td>exp và log tại mọi ô $(t,j)$ (chậm hơn)</td></tr>
 <tr><td>Xác suất 0</td><td>tự nhiên ($0\times x=0$)</td><td>cần xử lý riêng $-\infty$</td></tr>
@@ -1540,7 +1540,7 @@ $$m=\max_ix_i$$</div>
 
 <details class="topic" id="lt-D7"><summary>D7. Phát xạ liên tục, mở rộng cấu trúc, HMM trong ML hiện đại (HMM-2 §3–4)</summary><div class="body">
 <div class="lesson"><div class="lesson-h">📖 Hiểu từ đầu đến cuối</div>
-<section class="step"><h4 class="step-h"><span>1</span>Quan sát là số thực: Gaussian HMM</h4>
+<section class="step" id="lt-D7-s1"><h4 class="step-h"><span>1</span>Quan sát là số thực: Gaussian HMM</h4>
 <p>Độ trễ thật là 23 ms hay 71 ms, không chỉ là hai ký hiệu L/H. <b>Gaussian HMM</b> thay bảng phát xạ $B$ bằng một <b>phân phối chuẩn</b> (hình chuông) cho mỗi trạng thái:</p>
 <div class="formula">$$b_j(o_t)=\mathcal N(o_t\mid\mu_j,\Sigma_j)$$</div>
 <div class="sym"><b>Ký hiệu.</b> $\mu_j$: giá trị trung bình mà trạng thái $j$ hay phát ra. $\Sigma_j$: ma trận hiệp phương sai, là $\sigma_j^2$ nếu quan sát chỉ có một chiều. $b_j(o)$ bây giờ là <b>mật độ</b> xác suất, có thể lớn hơn 1.</div>
@@ -1548,7 +1548,7 @@ $$m=\max_ix_i$$</div>
 <p><b>GMM-HMM</b> dùng hỗn hợp nhiều hình chuông cho mỗi trạng thái: $b_j=\sum_mw_{jm}\mathcal N(\cdot)$. Đây là xương sống của nhận dạng giọng nói cổ điển.</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>2</span>Học Gaussian HMM: bước M thành trung bình có trọng số</h4>
+<section class="step" id="lt-D7-s2"><h4 class="step-h"><span>2</span>Học Gaussian HMM: bước M thành trung bình có trọng số</h4>
 <p>Bước E giữ nguyên ($\gamma$ tính bằng Forward–Backward). Bước M thay "đếm ký hiệu" bằng <b>trung bình và phương sai có trọng số</b> $\gamma$: mỗi quan sát đóng góp vào trạng thái $j$ theo mức độ nó "thuộc về" $j$:</p>
 <div class="formula">$$\hat\mu_j=\frac{\sum_t\gamma_t(j)\,o_t}{\sum_t\gamma_t(j)}$$
 $$\hat\Sigma_j=\frac{\sum_t\gamma_t(j)(o_t-\hat\mu_j)(o_t-\hat\mu_j)^T}{\sum_t\gamma_t(j)}$$</div>
@@ -1560,7 +1560,7 @@ $$\hat\Sigma_j=\frac{\sum_t\gamma_t(j)(o_t-\hat\mu_j)(o_t-\hat\mu_j)^T}{\sum_t\g
 <p><b>Bẫy suy biến:</b> nếu một hình chuông co lại quanh đúng một điểm ($\Sigma_j\to0$), đỉnh của nó cao vô hạn và likelihood $\to+\infty$. Mô hình "học thuộc" một điểm. Cách chữa là đặt <b>sàn phương sai</b>: dùng $\Sigma_j+\epsilon I$.</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>3</span>Vì sao HMM tốt hơn phân lớp từng khung riêng lẻ</h4>
+<section class="step" id="lt-D7-s3"><h4 class="step-h"><span>3</span>Vì sao HMM tốt hơn phân lớp từng khung riêng lẻ</h4>
 <p>Thí nghiệm trong slide: phân đoạn độ trễ server với hai chế độ có phân phối chồng lấn mạnh.</p>
 <ul>
 <li>Phân lớp từng khung riêng lẻ (không dùng $A$): đạt 77%.</li>
@@ -1569,7 +1569,7 @@ $$\hat\Sigma_j=\frac{\sum_t\gamma_t(j)(o_t-\hat\mu_j)(o_t-\hat\mu_j)^T}{\sum_t\g
 <p>Lý do: $\log a_{01}\ll\log a_{00}$, nên mỗi lần đổi trạng thái bị "phạt" nặng. Ma trận $A$ đóng vai trò <b>điều chuẩn theo thời gian</b>: một quan sát lạ đơn lẻ không đủ làm đổi trạng thái.</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>4</span>Mở rộng cấu trúc</h4>
+<section class="step" id="lt-D7-s4"><h4 class="step-h"><span>4</span>Mở rộng cấu trúc</h4>
 <ul>
 <li><b>Topology Bakis</b> (trái→phải): $a_{ij}=0$ nếu $j\lt i$ (không quay lui) hoặc $j\gt i+2$ (không nhảy quá 2 trạng thái).</li>
 <li><b>HSMM</b> (hidden semi-Markov): thời gian lưu trú của HMM thường luôn có phân phối hình học (D4). HSMM cho phép một <b>phân phối thời lượng tường minh</b>, đổi lại chi phí là $O(TN^2D_{max})$.</li>
@@ -1577,7 +1577,7 @@ $$\hat\Sigma_j=\frac{\sum_t\gamma_t(j)(o_t-\hat\mu_j)(o_t-\hat\mu_j)^T}{\sum_t\g
 </ul>
 </section>
 
-<section class="step"><h4 class="step-h"><span>5</span>HMM trong bức tranh hiện đại</h4>
+<section class="step" id="lt-D7-s5"><h4 class="step-h"><span>5</span>HMM trong bức tranh hiện đại</h4>
 <p><b>HMM (mô hình sinh, $P(O,Q)$) so với Linear-chain CRF (mô hình phân biệt, $P(Q\mid O)$):</b></p>
 <ul>
 <li><b>CRF</b>: huấn luyện là bài toán lồi, cho phép dùng đặc trưng chồng lấn trên toàn bộ $O$, vẫn giải mã bằng Viterbi, nhưng <b>cần dữ liệu có nhãn</b>.</li>
@@ -1597,7 +1597,7 @@ $$\hat\Sigma_j=\frac{\sum_t\gamma_t(j)(o_t-\hat\mu_j)(o_t-\hat\mu_j)^T}{\sum_t\g
 <tr><td>SSM (S4/Mamba)</td><td>$O(T)$</td><td>rất dài</td></tr></table>
 </section>
 
-<section class="step"><h4 class="step-h"><span>6</span>Chọn số trạng thái $N$: BIC</h4>
+<section class="step" id="lt-D7-s6"><h4 class="step-h"><span>6</span>Chọn số trạng thái $N$: BIC</h4>
 <p>Thêm trạng thái thì likelihood luôn tăng, nên không thể chọn $N$ chỉ dựa vào likelihood. Có hai cách: đo log-likelihood trên một tập dữ liệu giữ lại, hoặc dùng <b>BIC</b>, trong đó độ phức tạp bị phạt:</p>
 <div class="formula">$$\text{BIC}=-2\log P+p\log T$$</div>
 <div class="sym"><b>Ký hiệu.</b> $p$: số tham số tự do. $T$: độ dài dữ liệu. Chọn mô hình có BIC <b>nhỏ nhất</b>.</div>
@@ -1632,7 +1632,7 @@ $$\hat\Sigma_j=\frac{\sum_t\gamma_t(j)(o_t-\hat\mu_j)(o_t-\hat\mu_j)^T}{\sum_t\g
 
 <details class="topic" id="lt-E1"><summary>E1. SVM theo đề cương</summary><div class="body">
 <div class="lesson"><div class="lesson-h">📖 Hiểu từ đầu đến cuối</div>
-<section class="step"><h4 class="step-h"><span>1</span>Tách tuyến tính nghĩa là gì, theo số chiều</h4>
+<section class="step" id="lt-E1-s1"><h4 class="step-h"><span>1</span>Tách tuyến tính nghĩa là gì, theo số chiều</h4>
 <p>Biên quyết định tuyến tính là tập điểm $w^Tx+b=0$. Hình dạng của nó tùy theo số chiều:</p>
 <ul>
 <li>trong 1D, nó là <b>một điểm</b> (một ngưỡng);</li>
@@ -1642,7 +1642,7 @@ $$\hat\Sigma_j=\frac{\sum_t\gamma_t(j)(o_t-\hat\mu_j)(o_t-\hat\mu_j)^T}{\sum_t\g
 <div class="sym"><b>Ký hiệu.</b> $w$: vector pháp tuyến. $b$: hệ số tự do. Nhãn được mã hóa $y_i\in\{-1,+1\}$ để viết gộp hai lớp thành một điều kiện.</div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>2</span>Hard-margin SVM: lề lớn nhất, không chấp nhận lỗi</h4>
+<section class="step" id="lt-E1-s2"><h4 class="step-h"><span>2</span>Hard-margin SVM: lề lớn nhất, không chấp nhận lỗi</h4>
 <p>Hai siêu phẳng lề là $w^Tx+b=\pm1$. Độ rộng lề và khoảng cách từ một điểm tới siêu phẳng:</p>
 <div class="formula">$$\text{lề}=\frac{2}{\|w\|}$$
 $$d(x)=\frac{|w^Tx+b|}{\|w\|}$$</div>
@@ -1651,7 +1651,7 @@ $$d(x)=\frac{|w^Tx+b|}{\|w\|}$$</div>
 <div class="sym">$y_i(w^Tx_i+b)\ge1$ gộp hai điều kiện "$\ge1$ với lớp $+1$" và "$\le-1$ với lớp $-1$" vào một dòng.</div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>3</span>Soft-margin: cho phép vi phạm, nhưng phải trả giá</h4>
+<section class="step" id="lt-E1-s3"><h4 class="step-h"><span>3</span>Soft-margin: cho phép vi phạm, nhưng phải trả giá</h4>
 <p>Dữ liệu thật thường có vài điểm nhiễu nằm lấn sang phía bên kia. Khi đó hard-margin hoặc vô nghiệm, hoặc bị một điểm nhiễu kéo lệch biên. Ta cho mỗi điểm một <b>biến nới lỏng</b> $\xi_i\ge0$ để nó được phép vi phạm, nhưng cộng $C\xi_i$ vào chi phí:</p>
 <div class="formula">$$\min_{w,b,\xi}\ \frac12\|w\|^2+C\sum_i\xi_i$$
 $$\text{với điều kiện } y_i(w^Tx_i+b)\ge1-\xi_i,\ \ \xi_i\ge0$$</div>
@@ -1669,7 +1669,7 @@ $$\text{với điều kiện } y_i(w^Tx_i+b)\ge1-\xi_i,\ \ \xi_i\ge0$$</div>
 </ul></div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>4</span>Không tách thẳng được: nâng chiều và kernel</h4>
+<section class="step" id="lt-E1-s4"><h4 class="step-h"><span>4</span>Không tách thẳng được: nâng chiều và kernel</h4>
 <p>Dữ liệu 1D dạng "−, +, −" (lớp + nằm giữa) không tách được bằng một ngưỡng nào. Ánh xạ $x\mapsto(x,x^2)$ đẩy hai đầu lên cao, phần giữa nằm thấp, và khi đó một đường thẳng là tách được.</p>
 <figure class="fig" data-fig="kernel" ><figcaption>Trên trục x không ngưỡng nào tách được; nâng lên (x, x²) thì một đường thẳng là đủ.</figcaption></figure>
 <p><b>Kernel</b> làm phép nâng chiều này một cách ngầm: ta chỉ cần tính độ giống $K(x,z)$, không cần tính tọa độ mới. Kernel phổ biến nhất là RBF:</p>
@@ -1683,7 +1683,7 @@ $$\gamma=\frac1{2\sigma^2}$$</div>
 </ul>
 </section>
 
-<section class="step"><h4 class="step-h"><span>5</span>Hinge loss khác logistic loss ở đâu</h4>
+<section class="step" id="lt-E1-s5"><h4 class="step-h"><span>5</span>Hinge loss khác logistic loss ở đâu</h4>
 <div class="formula">$$\text{Hinge: }\max(0,\ 1-yf(x))$$
 $$\text{Logistic: }\log(1+e^{-yf(x)})$$</div>
 <ul>
@@ -1701,7 +1701,7 @@ $$\text{Logistic: }\log(1+e^{-yf(x)})$$</div>
 
 <details class="topic" id="lt-E2"><summary>E2. Logistic regression, đánh giá, hàm mất mát</summary><div class="body">
 <div class="lesson"><div class="lesson-h">📖 Hiểu từ đầu đến cuối</div>
-<section class="step"><h4 class="step-h"><span>1</span>Mô hình: tuyến tính trong log-odds</h4>
+<section class="step" id="lt-E2-s1"><h4 class="step-h"><span>1</span>Mô hình: tuyến tính trong log-odds</h4>
 <div class="formula">$$z=\log\frac{p}{1-p}=w^Tx+b$$
 $$\text{odds}=\frac{p}{1-p}=e^z$$</div>
 <div class="sym"><b>Ký hiệu.</b> $p=P(y=1\mid x)=\sigma(z)$. $z$: <b>logit</b>, tức log-odds. Odds là tỉ số "khả năng có / khả năng không".</div>
@@ -1710,7 +1710,7 @@ $$\text{odds}=\frac{p}{1-p}=e^z$$</div>
 <div class="calc"><b>Tính tay.</b> $w_j=0.5$, $\Delta=2$: odds ratio $=e^{1}\approx2.72$, tức odds tăng gần 2.7 lần.</div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>2</span>Đánh giá: vì sao accuracy chưa đủ</h4>
+<section class="step" id="lt-E2-s2"><h4 class="step-h"><span>2</span>Đánh giá: vì sao accuracy chưa đủ</h4>
 <p>Một mô hình bắt gian lận đạt accuracy 99% nghe rất tốt. Nhưng nếu 99% giao dịch vốn bình thường, thì mô hình <b>luôn</b> đoán "bình thường" cũng đạt 99% mà không bắt được vụ gian lận nào. Vì vậy ta đếm riêng từng loại kết quả:</p>
 <div class="sym"><b>Ký hiệu.</b> $TP$: thật là dương, đoán dương. $FP$: thật là âm, đoán dương (báo động giả). $FN$: thật là dương, đoán âm (bỏ sót).</div>
 <div class="formula">$$\text{Precision }P=\frac{TP}{TP+FP}$$
@@ -1731,7 +1731,7 @@ $$F_1=\frac{2PR}{P+R}$$</div>
 <figure class="fig" data-fig="pr" ><figcaption>Kéo ngưỡng: nâng ngưỡng thì Precision thường tăng còn Recall giảm. Accuracy bị lớp đông áp đảo.</figcaption></figure>
 </section>
 
-<section class="step"><h4 class="step-h"><span>3</span>Hàm mất mát: cross-entropy hay MSE?</h4>
+<section class="step" id="lt-E2-s3"><h4 class="step-h"><span>3</span>Hàm mất mát: cross-entropy hay MSE?</h4>
 <p>So sánh đạo hàm của hai hàm mất mát theo logit $z$:</p>
 <div class="formula">$$\text{CE: }L=-[y\log\sigma(z)+(1-y)\log(1-\sigma(z))]$$
 $$\Rightarrow\ \frac{\partial L}{\partial z}=\sigma(z)-y$$
@@ -1745,7 +1745,7 @@ $$\Rightarrow\ \frac{\partial L}{\partial z}=(\sigma-y)\,\sigma(1-\sigma)$$</div
 </ul></div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>4</span>Regularization L2</h4>
+<section class="step" id="lt-E2-s4"><h4 class="step-h"><span>4</span>Regularization L2</h4>
 <div class="formula">$$J+\frac{\lambda}{2}\|w\|^2\ \Rightarrow\ w\leftarrow(1-\eta\lambda)w-\eta\nabla J$$</div>
 <div class="sym">$\eta$: tốc độ học. $\lambda$: độ mạnh phạt. Mỗi bước, trọng số bị co lại theo tỉ lệ $(1-\eta\lambda)$ (<b>weight decay</b>), kéo về 0. Điều này giảm phương sai, tức giảm overfit.</div>
 </section>
@@ -1759,7 +1759,7 @@ $$\Rightarrow\ \frac{\partial L}{\partial z}=(\sigma-y)\,\sigma(1-\sigma)$$</div
 
 <details class="topic" id="lt-E3"><summary>E3. Naive Bayes</summary><div class="body">
 <div class="lesson"><div class="lesson-h">📖 Hiểu từ đầu đến cuối</div>
-<section class="step"><h4 class="step-h"><span>1</span>Khởi đầu: định lý Bayes</h4>
+<section class="step" id="lt-E3-s1"><h4 class="step-h"><span>1</span>Khởi đầu: định lý Bayes</h4>
 <p>Muốn biết thư thuộc lớp $c$ nào (rác hay thường) khi đã thấy nội dung $x$ của nó, ta đảo chiều xác suất bằng định lý Bayes:</p>
 <div class="formula">$$P(c\mid x)=\frac{P(x\mid c)P(c)}{P(x)}$$
 $$P(x)=\sum_{c'}P(x\mid c')P(c')$$</div>
@@ -1772,14 +1772,14 @@ $$P(x)=\sum_{c'}P(x\mid c')P(c')$$</div>
 </ul></div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>2</span>Giả định "ngây thơ"</h4>
+<section class="step" id="lt-E3-s2"><h4 class="step-h"><span>2</span>Giả định "ngây thơ"</h4>
 <p>$x=(x_1,\dots,x_d)$ có rất nhiều đặc trưng. Ước lượng $P(x\mid c)$ cho <b>mọi tổ hợp</b> đặc trưng thì không bao giờ đủ dữ liệu. Naive Bayes giả định rằng: khi đã biết lớp, các đặc trưng <b>độc lập</b> với nhau (độc lập có điều kiện):</p>
 <div class="formula">$$P(x_1..x_d\mid c)=\prod_iP(x_i\mid c)$$
 $$\hat c=\arg\max_c\Big[\log P(c)+\sum_i\log P(x_i\mid c)\Big]$$</div>
 <div class="sym">Mỗi $P(x_i\mid c)$ ước lượng riêng rất dễ, chỉ cần đếm. Lấy log để tích thành tổng, tránh tràn số khi có hàng nghìn từ.</div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>3</span>Áp dụng cho văn bản: Multinomial Naive Bayes</h4>
+<section class="step" id="lt-E3-s3"><h4 class="step-h"><span>3</span>Áp dụng cho văn bản: Multinomial Naive Bayes</h4>
 <div class="formula">$$P(c\mid d)\propto P(c)\prod_{w}P(w\mid c)^{n_w(d)}$$
 $$P(w\mid c)=\frac{\text{count}(w,c)+1}{\sum_{w'}\text{count}(w',c)+|V|}$$</div>
 <div class="sym"><b>Ký hiệu.</b> $d$: văn bản. $n_w(d)$: số lần từ $w$ xuất hiện trong $d$. $\text{count}(w,c)$: số lần $w$ xuất hiện trong mọi văn bản của lớp $c$. $|V|$: kích thước từ điển.</div>
@@ -1797,7 +1797,7 @@ $$P(w\mid c)=\frac{\text{count}(w,c)+1}{\sum_{w'}\text{count}(w',c)+|V|}$$</div>
 <figure class="fig" data-fig="nb" ><figcaption>Bấm các từ để soạn thư; tắt làm trơn rồi chọn "meeting" cùng "free" để thấy một số đếm 0 làm hỏng cả tích.</figcaption></figure>
 </section>
 
-<section class="step"><h4 class="step-h"><span>4</span>Cái giá của giả định ngây thơ</h4>
+<section class="step" id="lt-E3-s4"><h4 class="step-h"><span>4</span>Cái giá của giả định ngây thơ</h4>
 <p>Khi các đặc trưng thực ra có tương quan (ví dụ cùng một bằng chứng bị lặp lại), bằng chứng đó bị <b>nhân nhiều lần</b>. Hậu nghiệm bị đẩy về gần 0 hoặc 1, tức mô hình <b>quá tự tin</b> và xác suất kém hiệu chỉnh. Tuy vậy, <b>nhãn</b> dự đoán vẫn thường đúng, vì chỉ cần lớp đúng có điểm cao nhất.</p>
 </section>
 </div>
@@ -1810,13 +1810,13 @@ $$P(w\mid c)=\frac{\text{count}(w,c)+1}{\sum_{w'}\text{count}(w',c)+|V|}$$</div>
 
 <details class="topic" id="lt-E4"><summary>E4. K-Means</summary><div class="body">
 <div class="lesson"><div class="lesson-h">📖 Hiểu từ đầu đến cuối</div>
-<section class="step"><h4 class="step-h"><span>1</span>Bài toán: gom nhóm khi không có nhãn</h4>
+<section class="step" id="lt-E4-s1"><h4 class="step-h"><span>1</span>Bài toán: gom nhóm khi không có nhãn</h4>
 <p>Có $n$ điểm, không có đáp án; muốn chia chúng thành $K$ cụm sao cho các điểm trong cùng một cụm <b>gần nhau</b>. Để làm được, trước hết cần một con số đo "độ chặt" của một cách chia:</p>
 <div class="formula">$$\text{WCSS}=J(C,\mu)=\sum_{k=1}^K\sum_{x_i\in C_k}\|x_i-\mu_k\|^2$$</div>
 <div class="sym"><b>Ký hiệu.</b> $C_k$: tập điểm thuộc cụm $k$. $\mu_k$: <b>tâm</b> cụm $k$. WCSS (within-cluster sum of squares): tổng bình phương khoảng cách từ mỗi điểm tới tâm của cụm nó. WCSS càng nhỏ thì các cụm càng chặt.</div>
 </section>
 
-<section class="step"><h4 class="step-h"><span>2</span>Thuật toán Lloyd: lặp lại hai bước</h4>
+<section class="step" id="lt-E4-s2"><h4 class="step-h"><span>2</span>Thuật toán Lloyd: lặp lại hai bước</h4>
 <ol>
 <li><b>Gán</b>: mỗi điểm về cụm có tâm <b>gần nhất</b>. Khi tâm đứng yên, đây là cách tốt nhất để giảm $J$.</li>
 <li><b>Cập nhật</b>: dời mỗi tâm về <b>trung bình</b> các điểm trong cụm: $$\mu_k=\frac1{|C_k|}\sum_{x_i\in C_k}x_i$$ Khi cách gán đứng yên, đây là vị trí tốt nhất để giảm $J$, vì trung bình làm tổng bình phương khoảng cách nhỏ nhất.</li>
@@ -1830,7 +1830,7 @@ $$P(w\mid c)=\frac{\text{count}(w,c)+1}{\sum_{w'}\text{count}(w',c)+|V|}$$</div>
 <figure class="fig" data-fig="kmeans" ><figcaption>Bấm "Bước" để thấy hai pha luân phiên; WCSS chỉ giảm hoặc đứng yên. Khởi tạo lại vài lần để thấy kết quả có thể khác.</figcaption></figure>
 </section>
 
-<section class="step"><h4 class="step-h"><span>3</span>Vì sao chắc chắn dừng, nhưng chưa chắc tốt nhất</h4>
+<section class="step" id="lt-E4-s3"><h4 class="step-h"><span>3</span>Vì sao chắc chắn dừng, nhưng chưa chắc tốt nhất</h4>
 <ul>
 <li><b>Hội tụ sau hữu hạn bước</b>: chỉ có hữu hạn cách chia (không quá $K^n$). Mỗi bước, $J$ không tăng, và một cách chia không bao giờ lặp lại (trừ khi thuật toán đã đứng yên). Vì vậy thuật toán dừng sau hữu hạn vòng.</li>
 <li><b>Không lồi</b> theo phép gán cụm, nên chỉ đạt <b>cực tiểu địa phương</b>. Kết quả phụ thuộc vào cách thả tâm ban đầu. Ví dụ thả xấu: hai tâm cùng rơi vào một cụm thật, còn hai cụm thật khác bị gộp làm một.</li>
@@ -1838,7 +1838,7 @@ $$P(w\mid c)=\frac{\text{count}(w,c)+1}{\sum_{w'}\text{count}(w',c)+|V|}$$</div>
 </ul>
 </section>
 
-<section class="step"><h4 class="step-h"><span>4</span>Đổi thước đo khoảng cách: K-Medians</h4>
+<section class="step" id="lt-E4-s4"><h4 class="step-h"><span>4</span>Đổi thước đo khoảng cách: K-Medians</h4>
 <p>Nếu đo bằng khoảng cách L1 (Manhattan) thì cần tối thiểu $\sum_i|x_i-m|$. Giá trị $m$ tối ưu không còn là trung bình nữa, mà là <b>trung vị</b> (tính theo từng chiều). Bước cập nhật vì vậy đổi từ trung bình sang trung vị, gọi là <b>K-Medians</b>. Cách này bền hơn với ngoại lai.</p>
 <div class="calc"><b>Tính tay.</b> Cụm 1, 2, 6: trung vị $=2$. Tổng L1 $=1+0+4=5$, trong khi dùng $m=3$ thì tổng là $2+1+3=6$. Điểm ngoại lai 6 kéo trung bình đi xa, nhưng không kéo được trung vị.</div>
 </section>
@@ -1852,7 +1852,7 @@ $$P(w\mid c)=\frac{\text{count}(w,c)+1}{\sum_{w'}\text{count}(w',c)+|V|}$$</div>
 
 <details class="topic" id="lt-E5"><summary>E5. K-Nearest Neighbors</summary><div class="body">
 <div class="lesson"><div class="lesson-h">📖 Hiểu từ đầu đến cuối</div>
-<section class="step"><h4 class="step-h"><span>1</span>Ý tưởng: gần ai thì giống người đó</h4>
+<section class="step" id="lt-E5-s1"><h4 class="step-h"><span>1</span>Ý tưởng: gần ai thì giống người đó</h4>
 <p><b>KNN</b> (K-Nearest Neighbors) không có bước huấn luyện; nó chỉ <b>ghi nhớ</b> toàn bộ dữ liệu. Muốn đoán nhãn của một điểm mới $x$, ta tìm $K$ điểm gần nó nhất và cho chúng <b>bỏ phiếu</b>:</p>
 <div class="formula">$$d(x,z)=\sqrt{\sum_j(x_j-z_j)^2}$$
 $$\hat y=\text{nhãn chiếm đa số trong }K\text{ điểm gần nhất}$$</div>
@@ -1861,7 +1861,7 @@ $$\hat y=\text{nhãn chiếm đa số trong }K\text{ điểm gần nhất}$$</di
 <p><b>Phải chuẩn hóa đặc trưng.</b> Ví dụ thu nhập (tính bằng triệu, chênh lệch cỡ hàng chục) sẽ lấn át tuổi trong khoảng cách nếu để nguyên thang đo.</p>
 </section>
 
-<section class="step"><h4 class="step-h"><span>2</span>$K$ quyết định tính cách của mô hình</h4>
+<section class="step" id="lt-E5-s2"><h4 class="step-h"><span>2</span>$K$ quyết định tính cách của mô hình</h4>
 <ul>
 <li><b>$K=1$</b>: chỉ nghe điểm gần nhất. Biên quyết định rất gồ ghề, mỗi điểm nhiễu tạo ra một "hòn đảo" quanh nó: <b>variance cao</b>. <b>Lỗi huấn luyện bằng 0</b>, vì mỗi điểm là hàng xóm gần nhất của chính nó (trừ khi có điểm trùng mà mang nhãn khác).</li>
 <li><b>Tăng $K$</b>: biên mượt dần, lỗi huấn luyện tăng dần.</li>
@@ -1870,7 +1870,7 @@ $$\hat y=\text{nhãn chiếm đa số trong }K\text{ điểm gần nhất}$$</di
 <figure class="fig" data-fig="knn" ><figcaption>Bấm vào hình để đặt điểm cần đoán, kéo K: K = 1 tạo "đảo" quanh điểm nhiễu, K lớn làm biên mượt.</figcaption></figure>
 </section>
 
-<section class="step"><h4 class="step-h"><span>3</span>Chi phí tìm hàng xóm</h4>
+<section class="step" id="lt-E5-s3"><h4 class="step-h"><span>3</span>Chi phí tìm hàng xóm</h4>
 <ul>
 <li><b>Tìm tuần tự</b>: so sánh với từng điểm, tốn $O(N\cdot D)$ cho mỗi truy vấn.</li>
 <li><b>KD-Tree</b> (chia không gian lần lượt theo từng trục) và <b>Ball-Tree</b> (chia theo các siêu cầu): giảm xuống khoảng $O(\log N)$ trung bình khi số chiều thấp hoặc vừa. Ball-Tree thường tốt hơn KD-Tree khi $D$ lớn hơn.</li>

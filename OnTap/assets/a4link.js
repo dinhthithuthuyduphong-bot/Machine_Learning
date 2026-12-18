@@ -14,6 +14,7 @@
     for (let i = +n; i >= 1; i--) { const k = sec + '-' + i; if (window.A4[k] && isSym(k)) return k; }
     return null;
   }
+  window.a4Key = key;
   window.a4Ids = function (item) {
     const m = window.A4MAP || {};
     return (m[key(item)] || []).filter(id => window.A4 && window.A4[id]);

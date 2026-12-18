@@ -65,14 +65,9 @@
     E1:'E1. SVM',E2:'E2. Logistic, đánh giá',E3:'E3. Naive Bayes',E4:'E4. K-Means',E5:'E5. KNN'};
   const TEACHER = { A: 'Thầy Trang', B: 'Thầy Lân', D: 'Thầy Khương', E: 'đề cương HK252' };
   function hintHTML(item, label) {
-    // data/hintmap.js: bước lý thuyết khớp nội dung nhất (ưu tiên mục đã gộp: Khương > Trang)
-    const hm = window.HINTMAP && window.a4Key && window.HINTMAP[window.a4Key(item)];
-    if (hm) {
-      const step = hm.s.match(/-s(\d+)$/);
-      const where = `${THEORY[hm.r] || hm.r}${step ? ` › bước ${step[1]}: ${hm.t}` : ''}`;
-      const also = hm.o ? ` · bản gốc: <a href="index.html#lt-${hm.o}" target="_blank" rel="noopener">${THEORY[hm.o] || hm.o}</a> <span class="who">(${TEACHER[hm.o[0]] || ''})</span>` : '';
-      return `<div class="hint">📖 ${label || 'Đọc trước'}: <a href="index.html#${hm.s}" target="_blank" rel="noopener">${where}</a> <span class="who">(${TEACHER[hm.r[0]] || ''})</span>${hm.h ? ` — <i>${hm.h}</i>` : ''}${also}</div>`;
-    }
+    // ưu tiên chỉ tới tờ A4 (đúng các dòng dùng để giải)
+    const a4h = window.a4Hint ? window.a4Hint(item, label) : '';
+    if (a4h) return a4h;
     if (!item.hint) return '';
     const h = item.hint, rs = [].concat(h.r || []);
     const links = rs.map(r => `<a href="index.html#lt-${r}" target="_blank" rel="noopener">${THEORY[r] || r}</a> <span class="who">(${TEACHER[r[0]] || ''})</span>`).join(', ');

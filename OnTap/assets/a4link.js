@@ -25,6 +25,31 @@
     if (/^<li/.test(h)) h = '<ul>' + h + '</ul>';
     return `<div class="a4row${sym ? ' a4sym' : ''}"><div class="a4where">${sym ? (id === 'TA-1' || id === 'TD-1' ? '🔁 Quy đổi ký hiệu đề → tờ A4' : '🔤 Ký hiệu') : '📍'} <a href="to_a4.html#a4-${id}" target="_blank" rel="noopener">${u.f} · mục ${u.s}</a> <span class="a4id">[${id}]</span></div><div class="a4line">${h}</div></div>`;
   }
+  // Tên mục trên tờ A4 (lấy y từ tiêu đề trên to_a4.html)
+  const SECNAME = {"A1": "Tổng quan học máy", "A2": "Cây quyết định", "A3": "Hồi quy tuyến tính", "A4": "Hồi quy logistic, đánh giá phân lớp", "A5": "Quá khớp, Regularization, Bias–Variance", "A6": "Mạng nơ-ron: biểu diễn & lan truyền tiến", "A7": "Mạng nơ-ron: hàm chi phí & lan truyền ngược", "A8": "Support Vector Machine", "B6": "Huấn luyện mạng nơ-ron – thuật toán tối ưu", "B7": "Mạng nơ-ron tích chập – CNN", "D1": "Chuỗi Markov", "D2": "Mô hình HMM $\\lambda=(\\pi,A,B)$", "D3": "Đánh giá: Forward, Backward, dữ liệu khuyết", "D4": "Giải mã: Viterbi, log-space, Posterior decoding", "D5": "Học: Baum–Welch (EM) và bẫy khởi tạo", "D6": "Ổn định số: scaling & log-sum-exp", "D7": "Phát xạ liên tục, mở rộng, chọn mô hình, ứng dụng", "E3": "Naive Bayes", "E4": "K-Means", "E5": "K-Nearest Neighbors & PCA"};
+  // Tên dòng: chữ in đậm đầu dòng (tên công thức); không có thì lấy vài chữ đầu
+  function lineName(id) {
+    const h = window.A4[id].h, b = h.match(/<b>([\s\S]*?)<\/b>/);
+    if (b) return b[1].replace(/<[^>]+>/g, '').replace(/[:.\s]+$/, '');
+    const t = h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    const w = t.split(' '); let k = Math.min(6, w.length);
+    while (k < w.length && (w.slice(0, k).join(' ').split('$').length - 1) % 2) k++;   // không cắt ngang công thức $…$
+    return w.slice(0, k).join(' ') + (k < w.length ? '…' : '');
+  }
+  // Dòng "📖 Đọc trước": chỉ chỗ trên tờ A4 (mặt giấy · mục › tên công thức), link tới đúng dòng
+  window.a4Hint = function (item, label) {
+    const ids = window.a4Ids(item);
+    if (!ids.length) return '';
+    const groups = [];
+    ids.forEach(id => {
+      const u = window.A4[id], sec = id.split('-')[0];
+      let g = groups.find(g => g.sec === sec && g.f === u.f);
+      if (!g) groups.push(g = { sec, f: u.f, ids: [] });
+      g.ids.push(id);
+    });
+    const parts = groups.map(g => `<span class="a4hg">${g.f} · <b>${SECNAME[g.sec] ? g.sec + '. ' + SECNAME[g.sec] : window.A4[g.ids[0]].s}</b> › ${g.ids.map(id => `<a href="to_a4.html#a4-${id}" target="_blank" rel="noopener">${lineName(id)}</a>`).join(', ')}</span>`);
+    return `<div class="hint">📖 ${label || 'Đọc trước'} trên <a href="to_a4.html" target="_blank" rel="noopener">tờ A4</a>: ${parts.join(' · ')}</div>`;
+  };
   window.a4Block = function (item) {
     const ids = window.a4Ids(item);
     if (!ids.length) return '';
